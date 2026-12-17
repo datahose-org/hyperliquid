@@ -2636,19 +2636,3 @@ dependencies = [
  "cc",
  "pkg-config",
 ]
-
-[[patch.unused]]
-name = "datahose-hyperliquid"
-version = "1.0.0"
-
-[[patch.unused]]
-name = "datahose-hyperliquid-core"
-version = "1.0.0"
-
-[[patch.unused]]
-name = "datahose-hyperliquid"
-version = "1.0.0"
-
-[[patch.unused]]
-name = "datahose-hyperliquid-core"
-version = "1.0.0"
