@@ -1,0 +1,72 @@
+usage: datahose proxy [options]
+
+Serve the stream on this machine in Hyperliquid's WebSocket format, so programs
+written for Hyperliquid get Datahose data by changing one address: connect to
+ws://127.0.0.1:8765/ws instead of wss://api.hyperliquid.xyz/ws.
+
+It serves l2Book (100 levels by default instead of 20, or any number with
+"nLevels"), bbo and trades; with --streams l4 also l4Book and
+untriggeredOrders, every order with its owner. The markets are fixed when it
+starts (--coins); it starts once the books are loaded, and not at all if a
+market isn't in the stream. Only this machine can connect, unless --listen
+says otherwise; to anyone else it serves wss://, so it needs --tls-cert and
+--tls-key (or --insecure-plain, which leaves the data unencrypted). TLS
+doesn't limit who connects: anyone who reaches the port can use it, so open it
+only behind a firewall or VPN.
+
+Programs that read the order book over HTTP (POST /info, "l2Book") get it from
+the proxy too, 20 levels as from Hyperliquid; other requests go to Hyperliquid.
+
+examples:
+  datahose proxy --coins BTC,ETH
+  datahose proxy --streams l4 --coins BTC
+  datahose proxy --source sample --streams l4 --loop
+
+options:
+  -h, --help         show this help message and exit
+  --port PORT        port to serve on (default: 8765)
+  --listen ADDRESS   address to serve on; 0.0.0.0 opens it to the network
+                     (default: 127.0.0.1)
+  --tls-cert FILE    certificate (PEM) to serve wss:// with; needs --tls-key
+  --tls-key FILE     private key (PEM) of the certificate
+  --loop             play a replay again when it ends
+  --wait N           give up if the books aren't loaded within N seconds
+                     (default: 90)
+
+data source:
+  --source SOURCE    where the data comes from: 'live' (the Datahose stream),
+                     'cache' or 'cache:HOST:PORT' (a cache process, see
+                     'datahose cache'; on this machine unless you name a
+                     host), 'replay:FILE' (archive files from 'datahose
+                     record', comma-separated, or a folder of them) or
+                     'sample' (a short recording we publish, downloaded once;
+                     no token needed) (default: live)
+  --streams NAME     which stream: l2 (every price level) or l4 (every order,
+                     with its owner) (default: l2; for a replay, what the
+                     files hold)
+  --url URL          address of the live stream (default:
+                     wss://l2.datahose.org for l2, wss://l4.datahose.org for
+                     l4)
+  --coins LIST       only these markets, comma-separated, e.g. BTC,ETH (names
+                     are case-sensitive; default: all markets)
+  --no-route-search  don't look for a faster way into the network than the
+                     address DNS gives
+  --connect-ip IP    connect to this address first (DNS stays the fallback)
+  --slot NAME        with an API key: a name for this program's connection (up
+                     to 64 characters). Started again with the same name, it
+                     takes its old connection's place at once; two programs
+                     running with the same name push each other out (default:
+                     a new random name at every start)
+  --insecure-plain   allow unencrypted ws:// and http:// to and from addresses
+                     that aren't this machine; anyone on the way can read and
+                     change the data
+  --speed N          replay speed: 1 = as recorded, 10 = ten times faster, 0 =
+                     as fast as possible (default: 1)
+
+general options:
+  --chain NAME       which chain's data to use: hyperliquid (default: the only
+                     one installed)
+  -v, --verbose      show more of what is going on (-vv for everything)
+  -q, --quiet        show errors only
+  --log-file FILE    also write the log to FILE
+  --debug            show the full details when something goes wrong

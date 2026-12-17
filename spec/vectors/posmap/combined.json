@@ -1,0 +1,252 @@
+{
+ "description": "One connection with two streams, l2 and posmap (spec/posmap.md section 1; streams=l2,posmap), as a client sees it: joining both, PositionMap stalling upstream while L2 goes on, then L2 stalling while PositionMap goes on, and a resumed connection. Steps in order, each one input: \"message\" (a text message), \"binary\" (an L2 frame, base64; \"decoded\" shows what it holds), \"frame\" (an index into the frames of vectors/posmap/stream.json), \"fetched\" (the stream whose fetch ended, with \"document\": the L2 snapshot document, base64, or \"keyframe\": the keyframe of vectors/posmap/stream.json), or \"connected\" (\"resume\", l2.md rule 10). Then per stream the message reached (\"l2\", \"posmap\"; a fetch only its own): its \"action\" as in vectors/l2/stream.json and vectors/posmap/client.json, and its state afterwards: in sync its \"block\", waiting its \"buffer\", and \"status\", the state of its newest stream status on this connection while there is one. \"ack\": the block an ack sends now, the highest block received in either stream (l2.md rule 9).",
+ "steps": [
+  {
+   "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTI0NDU3MDA0MSwidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NTcuMTAwMDAwMDAwIiwic2VudCI6MTc5NjM0MjUxNzAwMX0K",
+   "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":1244570041,\"time\":\"2026-12-04T00:01:57.100000000\",\"sent\":1796342517001,\"coins\":{}}",
+   "l2": {
+    "action": "buffer",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "posmap": {
+    "action": "ignore",
+    "buffer": []
+   },
+   "ack": 1244570041
+  },
+  {
+   "frame": 0,
+   "l2": {
+    "action": "ignore",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "posmap": {
+    "action": "buffer",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "ack": 1244570041
+  },
+  {
+   "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.100000000\",\"sent\":1796342518000,\"url\":\"https://x/1244570040\"}",
+   "l2": {
+    "action": "fetch",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "posmap": {
+    "action": "ignore",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "ack": 1244570041
+  },
+  {
+   "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.100000000\",\"sent\":1796342518000,\"url\":\"https://x/1244570040\"}",
+   "l2": {
+    "action": "ignore",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "posmap": {
+    "action": "fetch",
+    "buffer": [
+     1244570041
+    ]
+   },
+   "ack": 1244570041
+  },
+  {
+   "fetched": "l2",
+   "document": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MTI0NDU3MDA0MCwidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NTYuMTAwMDAwMDAwIiwidiI6MiwiZW5jIjoienN0ZCIsImlkeCI6W1siQlRDIiwwLDUxXV19Cii1L/0gKlEBAHsiYiI6W1siMTAwLjAiLCIxLjAiLDFdXSwiYSI6W10sImMiOjQ5MDIyfQ==",
+   "decoded": "{\"type\":\"l2_snapshot\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+   "l2": {
+    "action": "snapshot",
+    "applied": [
+     1244570041
+    ],
+    "block": 1244570041
+   },
+   "ack": 1244570041
+  },
+  {
+   "fetched": "posmap",
+   "document": "keyframe",
+   "posmap": {
+    "action": "keyframe",
+    "applied": [
+     1244570041
+    ],
+    "block": 1244570041
+   },
+   "ack": 1244570041
+  },
+  {
+   "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"delayed\",\"delayedS\":6,\"sent\":1796342519000}",
+   "l2": {
+    "action": "ignore",
+    "block": 1244570041
+   },
+   "posmap": {
+    "action": "status",
+    "block": 1244570041,
+    "status": "delayed"
+   },
+   "ack": 1244570041
+  },
+  {
+   "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTI0NDU3MDA0MiwidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NTguMTAwMDAwMDAwIiwic2VudCI6MTc5NjM0MjUxNzAwMn0K",
+   "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":1244570042,\"time\":\"2026-12-04T00:01:58.100000000\",\"sent\":1796342517002,\"coins\":{}}",
+   "l2": {
+    "action": "apply",
+    "block": 1244570042
+   },
+   "posmap": {
+    "action": "ignore",
+    "block": 1244570041,
+    "status": "delayed"
+   },
+   "ack": 1244570042
+  },
+  {
+   "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTI0NDU3MDA0MywidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NTkuMTAwMDAwMDAwIiwic2VudCI6MTc5NjM0MjUxNzAwM30K",
+   "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":1244570043,\"time\":\"2026-12-04T00:01:59.100000000\",\"sent\":1796342517003,\"coins\":{}}",
+   "l2": {
+    "action": "apply",
+    "block": 1244570043
+   },
+   "posmap": {
+    "action": "ignore",
+    "block": 1244570041,
+    "status": "delayed"
+   },
+   "ack": 1244570043
+  },
+  {
+   "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"recovered\",\"delayedS\":6,\"sent\":1796342519000}",
+   "l2": {
+    "action": "ignore",
+    "block": 1244570043
+   },
+   "posmap": {
+    "action": "status",
+    "block": 1244570041,
+    "status": "recovered"
+   },
+   "ack": 1244570043
+  },
+  {
+   "frame": 1,
+   "l2": {
+    "action": "ignore",
+    "block": 1244570043
+   },
+   "posmap": {
+    "action": "apply",
+    "block": 1244570042,
+    "status": "recovered"
+   },
+   "ack": 1244570043
+  },
+  {
+   "frame": 2,
+   "l2": {
+    "action": "ignore",
+    "block": 1244570043
+   },
+   "posmap": {
+    "action": "apply",
+    "block": 1244570043,
+    "status": "recovered"
+   },
+   "ack": 1244570043
+  },
+  {
+   "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"delayed\",\"delayedS\":6,\"sent\":1796342519000}",
+   "l2": {
+    "action": "status",
+    "block": 1244570043,
+    "status": "delayed"
+   },
+   "posmap": {
+    "action": "ignore",
+    "block": 1244570043,
+    "status": "recovered"
+   },
+   "ack": 1244570043
+  },
+  {
+   "frame": 3,
+   "l2": {
+    "action": "ignore",
+    "block": 1244570043,
+    "status": "delayed"
+   },
+   "posmap": {
+    "action": "apply",
+    "block": 1244570044,
+    "status": "recovered"
+   },
+   "ack": 1244570044
+  },
+  {
+   "frame": 4,
+   "l2": {
+    "action": "ignore",
+    "block": 1244570043,
+    "status": "delayed"
+   },
+   "posmap": {
+    "action": "apply",
+    "block": 1244570045,
+    "status": "recovered"
+   },
+   "ack": 1244570045
+  },
+  {
+   "connected": "resume",
+   "l2": {
+    "action": "keep",
+    "block": 1244570043
+   },
+   "posmap": {
+    "action": "keep",
+    "block": 1244570045
+   },
+   "ack": 1244570045
+  },
+  {
+   "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTI0NDU3MDA0NCwidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NjAuMTAwMDAwMDAwIiwic2VudCI6MTc5NjM0MjUxNzAwNH0K",
+   "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":1244570044,\"time\":\"2026-12-04T00:01:60.100000000\",\"sent\":1796342517004,\"coins\":{}}",
+   "l2": {
+    "action": "apply",
+    "block": 1244570044
+   },
+   "posmap": {
+    "action": "ignore",
+    "block": 1244570045
+   },
+   "ack": 1244570045
+  },
+  {
+   "frame": 5,
+   "l2": {
+    "action": "ignore",
+    "block": 1244570044
+   },
+   "posmap": {
+    "action": "apply",
+    "block": 1244570046
+   },
+   "ack": 1244570046
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "definition": "spec/l4.md section 7.6: h16 = CRC-32 then the finalizer, low 16 bits; `bytes` is the hash input in hex",
+ "decimals": [
+  {
+   "text": "0",
+   "value": 0,
+   "format": 0,
+   "bytes": "000000000000000000"
+  },
+  {
+   "text": "68",
+   "value": 68,
+   "format": 0,
+   "bytes": "440000000000000000"
+  },
+  {
+   "text": "68.180",
+   "value": 68180,
+   "format": 4,
+   "bytes": "540a01000000000004"
+  },
+  {
+   "text": "1.0",
+   "value": 10,
+   "format": 2,
+   "bytes": "0a0000000000000002"
+  },
+  {
+   "text": "1",
+   "value": 1,
+   "format": 0,
+   "bytes": "010000000000000000"
+  },
+  {
+   "text": "1.00",
+   "value": 100,
+   "format": 3,
+   "bytes": "640000000000000003"
+  },
+  {
+   "text": "0.00617",
+   "value": 617,
+   "format": 6,
+   "bytes": "690200000000000006"
+  },
+  {
+   "text": "0.0",
+   "value": 0,
+   "format": 2,
+   "bytes": "000000000000000002"
+  },
+  {
+   "text": "1152921504606846975",
+   "value": 1152921504606846975,
+   "format": 0,
+   "bytes": "ffffffffffffff0f00"
+  },
+  {
+   "text": "1152921504606846976",
+   "value": null,
+   "format": 255,
+   "bytes": "0000000000000000ff31313532393231353034363036383436393736"
+  },
+  {
+   "text": "599097926.7000000477",
+   "value": null,
+   "format": 255,
+   "bytes": "0000000000000000ff3539393039373932362e37303030303030343737"
+  }
+ ],
+ "h16": [
+  {
+   "bytes": "",
+   "h16": 0
+  },
+  {
+   "bytes": "61",
+   "h16": 12727
+  },
+  {
+   "bytes": "64617461686f7365",
+   "h16": 1696
+  },
+  {
+   "bytes": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "h16": 61311
+  }
+ ],
+ "orders": [
+  {
+   "oid": 1,
+   "ahead": 1,
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "A",
+   "px": "68.180",
+   "sz": "0.5",
+   "h16": 58889
+  },
+  {
+   "oid": 123456789012,
+   "ahead": 1,
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "px": "100",
+   "sz": "599097926.7000000477",
+   "h16": 21916
+  },
+  {
+   "oid": 105338503861,
+   "ahead": 123456789012,
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "B",
+   "px": "100000.0",
+   "sz": "1.5",
+   "h16": 24225
+  },
+  {
+   "oid": 1,
+   "ahead": 105338503861,
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "A",
+   "px": "68.180",
+   "sz": "0.5",
+   "h16": 52105
+  }
+ ],
+ "order_fields": [
+  {
+   "oid": 1,
+   "timestamp": 1700000000123,
+   "origSz": "0.5",
+   "triggerPx": "0.0",
+   "isTrigger": false,
+   "isPositionTpsl": false,
+   "reduceOnly": false,
+   "cloid": null,
+   "triggerCondition": "N/A",
+   "orderType": "Limit",
+   "tif": "Gtc",
+   "h16": 42068
+  },
+  {
+   "oid": 7,
+   "timestamp": 1700000000999,
+   "origSz": "1.2",
+   "triggerPx": "91.634",
+   "isTrigger": true,
+   "isPositionTpsl": false,
+   "reduceOnly": false,
+   "cloid": "0x0123456789abcdef0011223344556677",
+   "triggerCondition": "Price below 91.634",
+   "orderType": "Stop Market",
+   "tif": null,
+   "h16": 14122
+  }
+ ],
+ "trigger_orders": [
+  {
+   "oid": 7,
+   "timestamp": 1700000000999,
+   "origSz": "1.2",
+   "triggerPx": "91.634",
+   "isTrigger": true,
+   "isPositionTpsl": false,
+   "reduceOnly": false,
+   "cloid": "0x0123456789abcdef0011223344556677",
+   "triggerCondition": "Price below 91.634",
+   "orderType": "Stop Market",
+   "tif": null,
+   "user": "0x1111111111111111111111111111111111111111",
+   "side": "A",
+   "limitPx": "9100.0",
+   "sz": "1.2",
+   "h16": 24872
+  }
+ ]
+}

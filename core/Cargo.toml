@@ -1,0 +1,30 @@
+[package]
+name = "datahose-hyperliquid-core"
+description = "Decode the Datahose Hyperliquid L2, L4 and PositionMap streams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/datahose-hyperliquid-core"
+readme = "README.md"
+keywords = ["hyperliquid", "order-book", "market-data", "decoder", "datahose"]
+categories = ["encoding", "finance", "cryptography::cryptocurrencies"]
+exclude = ["tests/"]
+
+[dependencies]
+bigdecimal = "0.4"
+blake2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+crc32fast = "1"
+hex = "0.4"
+indexmap = { version = "2", features = ["serde"] }
+log = "0.4"
+num-bigint = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision", "raw_value"] }
+zstd = "0.13"
+
+[dev-dependencies]
+base64 = "0.22"

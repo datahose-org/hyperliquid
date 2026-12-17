@@ -1,0 +1,45 @@
+[package]
+name = "datahose-hyperliquid-cli"
+description = "The datahose command: check, record, proxy and cache the Datahose Hyperliquid streams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/datahose-hyperliquid-cli"
+readme = "README.md"
+keywords = ["hyperliquid", "order-book", "market-data", "proxy", "datahose"]
+categories = ["command-line-utilities", "finance", "cryptography::cryptocurrencies"]
+exclude = ["tests/"]
+
+[[bin]]
+name = "datahose"
+path = "src/main.rs"
+
+[dependencies]
+datahose-hyperliquid = { path = "../sources", version = "=1.0.0" }
+datahose-hyperliquid-core = { path = "../core", version = "=1.0.0" }
+bigdecimal = "0.4"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4", features = ["derive", "wrap_help"] }
+futures = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+indexmap = "2"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+url = "2"
+log = { version = "0.4", features = ["std"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "signal", "io-util"] }
+tokio-rustls = { version = "0.26", default-features = false }
+yawc = { version = "0.5", default-features = false }
+zstd = "0.13"
+
+[dev-dependencies]
+base64 = "0.22"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "test-util"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake", "connect"] }

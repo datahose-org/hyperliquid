@@ -1,0 +1,17 @@
+usage: datahose [-h] [--version] COMMAND ...
+
+Datahose market data on your own machine.
+
+options:
+  -h, --help  show this help message and exit
+  --version   show the version and exit
+
+commands:
+  cache       keep the stream ready and serve it again, so programs start at
+              once
+  check       check that the stream works on this machine
+  proxy       serve the stream to local programs in Hyperliquid's own format
+  record      record a stream into archive files, to play back later
+  help        show help for a command
+
+Run 'datahose help COMMAND' to see a command's options.

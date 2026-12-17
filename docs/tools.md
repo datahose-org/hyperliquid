@@ -1,0 +1,126 @@
+# Recording, proxy and cache
+
+The `datahose` commands below come in two versions with the same commands, flags
+and output: a Rust program, the faster one, and the Python command, which runs
+wherever Python does (it needs `--coins` to proxy the live L4 stream: every market is
+more than pure Python decodes in real time). Get the Rust program in one of three ways:
+
+- with the Python package: `python -m pip install "datahose-hyperliquid[fast]"`,
+  and the `datahose` command runs it ([unless told otherwise](../spec/api.md#9-the-rust-backend))
+- on its own, without Python: download it for your platform from the
+  [release page](https://github.com/datahose-org/hyperliquid/releases)
+- built from source: `cargo install datahose-hyperliquid-cli`
+
+`datahose --version` ends in `(Rust)` when the Rust program runs. Rust programs can
+read the resulting archives and connect to a cache. A program in any language can
+use the proxy with Hyperliquid-compatible WebSocket subscriptions.
+
+## Record and play an archive
+
+Record a sample into hourly archive files and replay it without a token.
+
+```sh
+datahose record --source sample --streams l2 --out archive
+datahose check --source replay:archive --streams l2 --speed 0
+```
+
+To record 15 minutes of live L4 data, set `DATAHOSE_TOKEN` and run:
+
+```sh
+datahose record --streams l4 --coins BTC,ETH --minutes 15 --out archive
+```
+
+The recorder writes messages as received. When recording a cache or re-recording
+an archive, a market filter limits what the new archive's readers keep, but the
+stored messages still carry the markets they came with. To make a smaller file,
+filter the live source with `--coins` so Datahose sends fewer markets.
+
+In Python, use `with Recorder(source, Path("archive")):` around the code that
+iterates over the source. From a Rust application, use the CLI to create the
+archive, then read it with `open_replay` or `open_source`. See
+[Live streams and replay](sources.md#replay-a-recording).
+
+## Serve a local proxy
+
+Run the proxy against a sample to try it without a token.
+
+```sh
+datahose proxy --source sample --streams l2 --loop
+```
+
+Point a WebSocket client at `ws://127.0.0.1:8765/ws`. For a Hyperliquid SDK that
+accepts a base URL, use `http://127.0.0.1:8765`. Try the
+[proxy examples](../examples/README.md) from a checkout.
+
+The proxy sends `l2Book` when the levels it shows change, 100 per side by default.
+Request a different depth with `nLevels`. Start the proxy with `--streams l4`
+to offer `l4Book` too. Its first message for a busy market can be several
+megabytes. Set your WebSocket client's message size limit accordingly
+(`max_size=None` with Python's `websockets` disables the limit).
+
+Programs that read the order book over HTTP (`POST /info` with `"type": "l2Book"`, as
+CCXT's `fetch_order_book` and Freqtrade do) get it from the proxy too, for the markets
+it serves: the book of the latest block, 20 levels per side as from Hyperliquid, or
+more with `nLevels`. The proxy starts serving once its first books are loaded; while it
+waits for the next snapshot after a gap later on, such a request goes to Hyperliquid and gets
+its current book, also during a replay of older data.
+[Trading programs](trading-programs.md) links to the setup for Freqtrade, CCXT and
+Hyperliquid's Python SDK on datahose.org; [the proxy](https://datahose.org/docs/proxy/) there says in short what
+it serves and what it passes on.
+
+The proxy serves L2 or L4, live or from replay. It passes through supported public
+info requests and subscriptions such as `allMids`. Send trading requests directly
+to Hyperliquid. For encrypted access from other machines, set `--listen`,
+`--tls-cert` and `--tls-key`. TLS encrypts the connection but doesn't limit who
+connects: anyone who reaches the port can use the proxy, so open it only behind
+a firewall or VPN. The `--insecure-plain` flag serves unencrypted
+connections and logs a warning at startup. [Proxy specification](../spec/proxy.md)
+
+## Share a live connection with a cache
+
+A cache holds the access token, keeps the books current and serves the initial
+books immediately once it has them. Set `DATAHOSE_TOKEN` in the shell that runs
+the cache.
+
+```sh
+datahose cache --streams l2 --coins BTC,ETH
+```
+
+The cache uses one connection to Datahose, also for L2 or L4 with PositionMap
+(`--streams l2,posmap` or `l4,posmap`), so a key for one connection is enough. With
+an API key, add `--slot NAME` so a restarted cache takes its old connection's place
+at once.
+
+In another shell, use the cache as a source for a client or the proxy.
+
+```sh
+datahose check --source cache --streams l2 --coins BTC
+datahose proxy --source cache --coins BTC
+python examples/python/l2/watch_market.py BTC --source cache
+```
+
+Run `cargo run -- cache` from the Rust example project. Both clients can also
+select a remote cache with `cache:HOST:PORT`. Several programs on one key, short:
+[connect with a key](https://datahose.org/docs/connect/) on datahose.org.
+
+The cache defaults to loopback on port 8766. For encrypted access from other
+machines, set `--listen`, `--tls-cert` and `--tls-key`. The connecting program
+must trust the certificate. TLS doesn't limit who connects: anyone who reaches
+the port gets the data your key pays for, so open it only behind a firewall or
+VPN. As with the proxy, `--insecure-plain` serves
+unencrypted connections and logs a warning at startup.
+
+A cache serves one stream, or L2 or L4 together with PositionMap: `--streams l2`,
+`l4`, `posmap`, `l2,posmap` or `l4,posmap`. A program may ask for both streams or
+either one. Select the markets at startup with `--coins`. An L2 or PositionMap client may select a subset
+of the cached markets. An L4 client must take the cache's whole L4 feed.
+
+In one test, caching all L4 markets with the Python command and the Rust backend used
+about 800 MB of memory and half a CPU core before any client connected. The cost varies with the number of
+markets and orders. Use `--coins` when you only need a few markets. For details, see
+the [cache specification](../spec/cache.md).
+
+The Python cache takes subscriptions as long as the clients send (up to 16,000 characters,
+1000 markets with long names): it raises the `websockets` library's request line limit
+(`WEBSOCKETS_MAX_LINE_LENGTH`, 8 KiB by default) to that for the process it runs in, which
+matters only when the cache runs inside a program of yours that serves WebSockets itself.

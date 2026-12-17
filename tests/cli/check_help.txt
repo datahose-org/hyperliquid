@@ -1,0 +1,73 @@
+usage: datahose check [options]
+
+Check that the Datahose Hyperliquid stream works on this machine.
+
+Connects to the stream, loads the order books, then checks every block for a
+few seconds: each book must match the server's checksum. Prints a report and
+exits with 0 if the check passes, 1 if it fails, 130 if stopped early (Ctrl-C);
+missing blocks and a damaged recording are warnings in the report and alone
+don't make it fail.
+
+The books start from a full copy, and a new one is published about every 30
+seconds: the check waits for the next one, keeping the blocks that arrive
+meanwhile, then applies them and follows live.
+
+--streams l4 checks the L4 stream (every order, with its owner) instead,
+--streams posmap the PositionMap stream (every account's open positions),
+--streams l2,posmap (or l4,posmap) both streams on one connection.
+
+The stream needs your access token in the DATAHOSE_TOKEN environment variable.
+
+examples:
+  datahose check
+  datahose check --coins BTC,ETH --seconds 60
+  datahose check --streams l4 --coins BTC
+  datahose check --streams posmap --coins BTC,ETH
+  datahose check --streams l2,posmap --coins BTC
+
+options:
+  -h, --help         show this help message and exit
+  --seconds N        how long to check blocks once the books are loaded
+                     (default: 10; a replay: to its end)
+  --wait N           give up if the books aren't loaded within N seconds
+                     (default: 90)
+
+data source:
+  --source SOURCE    where the data comes from: 'live' (the Datahose stream),
+                     'cache' or 'cache:HOST:PORT' (a cache process, see
+                     'datahose cache'; on this machine unless you name a
+                     host), 'replay:FILE' (archive files from 'datahose
+                     record', comma-separated, or a folder of them) or
+                     'sample' (a short recording we publish, downloaded once;
+                     no token needed) (default: live)
+  --streams NAME     which stream: l2 (every price level), l4 (every order,
+                     with its owner), posmap (every account's open positions),
+                     l2,posmap (both, on one connection) or l4,posmap (both,
+                     on one connection) (default: l2; for a replay, what the
+                     files hold)
+  --url URL          address of the live stream (default:
+                     wss://l2.datahose.org for l2, wss://l4.datahose.org for
+                     l4 and posmap)
+  --coins LIST       only these markets, comma-separated, e.g. BTC,ETH (names
+                     are case-sensitive; default: all markets)
+  --no-route-search  don't look for a faster way into the network than the
+                     address DNS gives
+  --connect-ip IP    connect to this address first (DNS stays the fallback)
+  --slot NAME        with an API key: a name for this program's connection (up
+                     to 64 characters). Started again with the same name, it
+                     takes its old connection's place at once; two programs
+                     running with the same name push each other out (default:
+                     a new random name at every start)
+  --insecure-plain   allow unencrypted ws:// and http:// to and from addresses
+                     that aren't this machine; anyone on the way can read and
+                     change the data
+  --speed N          replay speed: 1 = as recorded, 10 = ten times faster, 0 =
+                     as fast as possible (default: 1)
+
+general options:
+  --chain NAME       which chain's data to use: hyperliquid (default: the only
+                     one installed)
+  -v, --verbose      show more of what is going on (-vv for everything)
+  -q, --quiet        show errors only
+  --log-file FILE    also write the log to FILE
+  --debug            show the full details when something goes wrong

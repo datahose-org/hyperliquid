@@ -1,0 +1,2019 @@
+{
+ "definition": "Steps in the order the client sees them. A step is either a stream message (\"message\": its text) or the result of fetching the snapshot the last \"fetch\" step referenced (\"fetched\": the document text, null if the fetch failed), or a new connection (\"connected\": \"resume\" when the client asked for the blocks after its block, rule 10; \"new\" otherwise; action \"keep\" or \"resync\"). Then the client's action, and its state afterwards: while in sync its block and every non-empty book, levels best first, with the checksum c; while waiting the blocks in its buffer; and \"status\", the state of the newest stream status of the connection, while there is one. Action \"stop\": a format version the client doesn't read; the client stops and sees nothing more. A \"snapshot\" step lists the buffered blocks it applied after the snapshot, and the blocks it leaves missed (\"missed\": first and last) if there are any.",
+ "cases": [
+  {
+   "name": "join and follow",
+   "note": "101 is buffered; the reference to the snapshot after 100 is usable, the snapshot is fetched and 101 applied from the buffer; the repeated 101 is ignored; 102 carries no coins; a reference while in sync is ignored; in 103 ETH loses its last levels (c 0), xyz:XYZ100 appears, @107 has trades only (no c, book unchanged); 104 has a liquidation trade.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MDcwfQoDQlRDVGBVAHUCABNCBaeOU8dym4hoIxBKStLvWRm8cHdnBxf8cDdCMuiW6uGVISDL0zRjMaYUoA4+47wMi8T4p6AyvJkTyzjElIPYri84OMcomdAX/sbACw==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":101,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592807070,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.0\",2]],\"a\":[[\"100010.0\",\"0\",0],[\"100005.0\",\"0.3\",1]],\"c\":35555,\"t\":[{\"side\":\"B\",\"px\":\"100010.0\",\"sz\":\"0.75\",\"time\":1794592807070,\"hash\":\"0xabababababababababababababababababababababababababababababababab\",\"tid\":900001,\"users\":[\"0x1111111111111111111111111111111111111111\",\"0x2222222222222222222222222222222222222222\"]}]}}}",
+     "action": "buffer",
+     "buffer": [
+      101
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":100,\"time\":\"2026-11-13T18:00:40.100000000\",\"sent\":1794592810000,\"url\":\"https://snapshots.example/l2/v2/000000000100.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      101
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJAMTA3IiwwLDY5XSxbIkJUQyIsNjksMTUzXSxbIkVUSCIsMTUzLDIyMF1dfQootS/9IDzhAQB7ImIiOltbIjMxLjIiLCIxMDAuMCIsMl1dLCJhIjpbWyIzMS4zIiwiNTUuNSIsMV1dLCJjIjo2MDc5NX0otS/9IGpdAgAyRA0TsDUdHADCZBkFbhKU1mQifTNmFQHiL8KDvTOhbFOVNoypYO+orPH/s/SC0oZYekwshdAgIAcAP4OgavRUwcC4UhX/5oQAdAEotS/9ID/VAQD0AnsiYiI6W1siMzUwMC41IiwiMTAuMCIsNF1dLCJhMSIyLjI1IiwxYyI6NjEzNTB9AxAEHWyB1UQe",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":100,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.5\",3],[\"99990.0\",\"0.2\",1]],\"a\":[[\"100010.0\",\"0.75\",2],[\"100020.0\",\"4.0\",5]],\"c\":2998},\"ETH\":{\"b\":[[\"3500.5\",\"10.0\",4]],\"a\":[[\"3501.0\",\"2.25\",1]],\"c\":61350},\"@107\":{\"b\":[[\"31.2\",\"100.0\",2]],\"a\":[[\"31.3\",\"55.5\",1]],\"c\":60795}}}",
+     "action": "snapshot",
+     "applied": [
+      101
+     ],
+     "block": 101,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MDcwfQoDQlRDVGBVAHUCABNCBaeOU8dym4hoIxBKStLvWRm8cHdnBxf8cDdCMuiW6uGVISDL0zRjMaYUoA4+47wMi8T4p6AyvJkTyzjElIPYri84OMcomdAX/sbACw==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":101,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592807070,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.0\",2]],\"a\":[[\"100010.0\",\"0\",0],[\"100005.0\",\"0.3\",1]],\"c\":35555,\"t\":[{\"side\":\"B\",\"px\":\"100010.0\",\"sz\":\"0.75\",\"time\":1794592807070,\"hash\":\"0xabababababababababababababababababababababababababababababababab\",\"tid\":900001,\"users\":[\"0x1111111111111111111111111111111111111111\",\"0x2222222222222222222222222222222222222222\"]}]}}}",
+     "action": "ignore",
+     "block": 101,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0Mi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MTQwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":102,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592807140,\"coins\":{}}",
+     "action": "apply",
+     "block": 102,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":102,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592810140,\"url\":\"https://snapshots.example/l2/v2/000000000102.bin\"}",
+     "action": "ignore",
+     "block": 102,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0My4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MjEwfQoDRVRIISA15QAA88ACh3YskuVRh+mKrgIE/D0qQUPcQ2gHwzH3Agp4eXo6WFlaMTAwGyAqtQAAKDI4Njd9BfxiPURSbWCQ4TIN9NzRDgRAMTA3eWDJAJ0DAPPDDqeOs2RBC1TwQhcoYciCFmoAgi94AQw2AMEXtLCFIiw7li5QYbI86ljMMygiop1IyE/S79ktO5YyeMEVFPzwnvlLX4ejBqpqVrUkeQAouqwxaJPqM9tS+LtaAXAYIZLlyYuFvn/L08DH1G36ejZ1awo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":103,\"time\":\"2026-11-13T18:00:43.100000000\",\"sent\":1794592807210,\"coins\":{\"ETH\":{\"b\":[[\"3500.5\",\"0\",0]],\"a\":[[\"3501.0\",\"0\",0]],\"c\":0},\"xyz:XYZ100\":{\"b\":[[\"21.5\",\"10.0\",1]],\"a\":[],\"c\":19867},\"@107\":{\"b\":[],\"a\":[],\"t\":[{\"side\":\"A\",\"px\":\"31.2\",\"sz\":\"5.0\",\"time\":1794592807210,\"hash\":\"0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\"tid\":900002,\"users\":[\"0x3333333333333333333333333333333333333333\",null]},{\"side\":\"A\",\"px\":\"31.2\",\"sz\":\"1.0\",\"time\":1794592807210,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"tid\":0,\"users\":[null,\"0x4444444444444444444444444444444444444444\"],\"dir\":\"Spot Dust Conversion\"}]}}}",
+     "action": "apply",
+     "block": 103,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "xyz:XYZ100": {
+       "b": [
+        [
+         "21.5",
+         "10.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 19867
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0NC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MjgwfQoDQlRDemCMAKUDAFPEDofOzlm+QNmxTLQwhS9QsLDs7i47ljEIwQpdgGBheSxdoHgBDIsZdixcoMIVlkcdCxYR0VYopE/S75kDFPzvP+rgtf/c2Fbbi4NtAlPBrRES0EV2h0MGoixP8iyUwmEV3myOU981u86gqBgT+gcMqCkE",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":104,\"time\":\"2026-11-13T18:00:44.100000000\",\"sent\":1794592807280,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"0\",0]],\"a\":[],\"t\":[{\"side\":\"A\",\"px\":\"100000.0\",\"sz\":\"1.0\",\"time\":1794592807280,\"hash\":\"0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef\",\"tid\":900003,\"users\":[\"0x5555555555555555555555555555555555555555\",\"0x6666666666666666666666666666666666666666\"],\"liq\":{\"user\":\"0x6666666666666666666666666666666666666666\",\"markPx\":\"99995.0\",\"method\":\"market\"}}],\"c\":14450}}}",
+     "action": "apply",
+     "block": 104,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 14450
+      },
+      "xyz:XYZ100": {
+       "b": [
+        [
+         "21.5",
+         "10.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 19867
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gap",
+   "note": "202 never arrives: 203 is a gap, the client resyncs and keeps 203 as the first message of its new buffer, so the reference to the snapshot after 202 is usable; 203 and 204 are applied after it.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MDcwfQoDQlRDGiAqrQAAg0AB58zUFgcE/HkQRuzl0D/46Ogp",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":201,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592814070,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[],\"c\":48445}}}",
+     "action": "buffer",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592817000,\"url\":\"https://snapshots.example/l2/v2/000000000200.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTNdXX0KKLUv/SA7ZQEAFAJ7ImIiOltbIjEwMC4wIiwiMTFdXSwiYTFjIjo1ODA5OH0DAKCLnVnGKks=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[[\"101.0\",\"1.0\",1]],\"c\":58098}}}",
+     "action": "snapshot",
+     "applied": [
+      201
+     ],
+     "block": 201,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 48445
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMy4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjEwfQoDQlRDGSAppQAAMDk5OTQ1fQT8dVSBVE9n5kGY4+0=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":203,\"time\":\"2026-11-13T18:00:23.100000000\",\"sent\":1794592814210,\"coins\":{\"BTC\":{\"b\":[[\"99.0\",\"3.0\",1]],\"a\":[],\"c\":33945}}}",
+     "action": "resync",
+     "buffer": [
+      203
+     ]
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyNC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjgwfQoDQlRDGyAqtQAAs8ABp1z1HYuEHAP8BVE004D1pPWTGA==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":204,\"time\":\"2026-11-13T18:00:24.100000000\",\"sent\":1794592814280,\"coins\":{\"BTC\":{\"b\":[],\"a\":[[\"102.0\",\"1.0\",1]],\"c\":23313}}}",
+     "action": "buffer",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"sent\":1794592817140,\"url\":\"https://snapshots.example/l2/v2/000000000202.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMi4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNjFdXX0KKLUv/SA7pQEAdAJ7ImIiOltbIjEwMC4wIiwiMjJdXSwiYTEwLjUiLDFjIjo1NzE3M30EACAK3Lszy1hlCQ==",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[[\"101.0\",\"0.5\",1]],\"c\":57173}}}",
+     "action": "snapshot",
+     "applied": [
+      203,
+      204
+     ],
+     "missed": [
+      202,
+      202
+     ],
+     "block": 204,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ],
+        [
+         "99.0",
+         "3.0",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "0.5",
+         1
+        ],
+        [
+         "102.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 23313
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "checksum mismatch",
+   "note": "302 carries a checksum that doesn't match the book after applying it: resync with an empty buffer.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MzAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODIxMDcwfQoDQlRDGCApnQAAg0ABR3XLiwMD/IPy51BBwGN9Ug==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":301,\"time\":\"2026-11-13T18:00:01.100000000\",\"sent\":1794592821070,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.5\",2]],\"a\":[],\"c\":3988}}}",
+     "action": "buffer",
+     "buffer": [
+      301
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":300,\"time\":\"2026-11-13T18:00:00.100000000\",\"sent\":1794592824000,\"url\":\"https://snapshots.example/l2/v2/000000000300.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      301
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MzAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTNdXX0KKLUv/SA7ZQEAFAJ7ImIiOltbIjEwMC4wIiwiMTFdXSwiYTFjIjo1ODA5OH0DAKCLnVnGKks=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":300,\"time\":\"2026-11-13T18:00:00.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[[\"101.0\",\"1.0\",1]],\"c\":58098}}}",
+     "action": "snapshot",
+     "applied": [
+      301
+     ],
+     "block": 301,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.5",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 3988
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MzAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODIxMTQwfQoDQlRDGyArtQAAk0ABh/BuvDgE/GO9QJuX5VAr8Ks3XQ==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":302,\"time\":\"2026-11-13T18:00:02.100000000\",\"sent\":1794592821140,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.25\",2]],\"a\":[],\"c\":19560}}}",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MzAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMy4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODIxMjEwfQoDQlRDGCAonQAAcwABp9RMDgP8ryJYlNrrSfv6JQ==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":303,\"time\":\"2026-11-13T18:00:03.100000000\",\"sent\":1794592821210,\"coins\":{\"BTC\":{\"b\":[],\"a\":[[\"101.0\",\"0\",0]],\"c\":10483}}}",
+     "action": "buffer",
+     "buffer": [
+      303
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":302,\"time\":\"2026-11-13T18:00:02.100000000\",\"sent\":1794592824140,\"url\":\"https://snapshots.example/l2/v2/000000000302.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      303
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MzAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMi4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNjNdXX0KKLUv/SA8tQEApAJ7ImIiOltbIjEwMC4wIiwiMS4yNSIsMl1dLCJhMTAiLDFjIjoxOTU1OX0DADsDgXzhbDoB",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":302,\"time\":\"2026-11-13T18:00:02.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.25\",2]],\"a\":[[\"101.0\",\"1.0\",1]],\"c\":19559}}}",
+     "action": "snapshot",
+     "applied": [
+      303
+     ],
+     "missed": [
+      302,
+      302
+     ],
+     "block": 303,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.25",
+         2
+        ]
+       ],
+       "a": [],
+       "c": 10483
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "malformed",
+   "note": "A frame whose part is cut short makes the books untrustworthy: resync with an empty buffer, then wait for a usable reference.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NDAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4MDcwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":401,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592828070,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      401
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":400,\"time\":\"2026-11-13T18:00:40.100000000\",\"sent\":1794592831000,\"url\":\"https://snapshots.example/l2/v2/000000000400.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      401
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NDAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":400,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      401
+     ],
+     "block": 401,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "action": "resync",
+     "buffer": [],
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NDAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4MTQwfQoDRVRIGCAonQAAY8AAx6arBPz7YNvqPQQ5+A=="
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NDAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0My4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4MjEwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":403,\"time\":\"2026-11-13T18:00:43.100000000\",\"sent\":1794592828210,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      403
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":402,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592831140,\"url\":\"https://snapshots.example/l2/v2/000000000402.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      403
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NDAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":402,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      403
+     ],
+     "missed": [
+      402,
+      402
+     ],
+     "block": 403,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "snapshot replaces",
+   "note": "A snapshot replaces all books: after the gap at 511, ETH is not in the snapshot after 510, so it is gone.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODM1MDcwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592835070,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592838000,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdLFsiRVRIIiw1MSwxMDFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9KLUv/SApSQEAeyJiIjpbWyIxMC4wIiwiMS4wIiwxXV0sImEiOltdLCJjIjo2MjkwNn0=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022},\"ETH\":{\"b\":[[\"10.0\",\"1.0\",1]],\"a\":[],\"c\":62906}}}",
+     "action": "snapshot",
+     "applied": [
+      501
+     ],
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      },
+      "ETH": {
+       "b": [
+        [
+         "10.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 62906
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTExLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDozMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODM1NzcwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":511,\"time\":\"2026-11-13T18:00:31.100000000\",\"sent\":1794592835770,\"coins\":{}}",
+     "action": "resync",
+     "buffer": [
+      511
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":510,\"time\":\"2026-11-13T18:00:30.100000000\",\"sent\":1794592838700,\"url\":\"https://snapshots.example/l2/v2/000000000510.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      511
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTEwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDozMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":510,\"time\":\"2026-11-13T18:00:30.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      511
+     ],
+     "missed": [
+      502,
+      510
+     ],
+     "block": 511,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "notices",
+   "note": "A notice is a message for the people running the client: it never touches the buffer or the books, waiting or in sync. The same id again is not shown again (ignore); unknown levels and extra fields don't matter; a notice with a field missing is dropped (ignore), not a reason to resync. A notice may announce a format switch (\"switch\": channel, v, at); a broken \"switch\" leaves a plain notice.",
+   "steps": [
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"format-6\",\"level\":\"warning\",\"text\":\"Format 6 starts on 2027-01-15; update your client.\",\"sent\":1794592827000}",
+     "action": "notice",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAxfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592828501,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"format-6\",\"level\":\"warning\",\"text\":\"Format 6 starts on 2027-01-15; update your client.\",\"sent\":1794592829000}",
+     "action": "ignore",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:40.100000000\",\"sent\":1794592831000,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":500,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      501
+     ],
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"maintenance\",\"level\":\"urgent\",\"text\":\"Short maintenance at 12:00 UTC.\",\"sent\":1794592831500,\"url\":\"https://datahose.org/status\"}",
+     "action": "notice",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"notice\",\"level\":\"error\",\"text\":\"no id\",\"sent\":1794592831600}",
+     "action": "ignore",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0Mi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAyfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":502,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592828502,\"coins\":{}}",
+     "action": "apply",
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"l2-v2\",\"level\":\"warning\",\"sent\":1794592831700,\"switch\":{\"stream\":\"l2\",\"v\":2,\"at\":1795802400000},\"text\":\"L2 format 2 starts on 2026-11-27; update your client.\"}",
+     "action": "notice",
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"l2-v3\",\"level\":\"warning\",\"sent\":1794592831800,\"switch\":{\"stream\":\"l2\",\"v\":\"3\"},\"text\":\"L2 format 3 starts soon.\"}",
+     "action": "notice",
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "stream statuses",
+   "note": "A stream status tells the client that data is delayed or flows again: it never touches the buffer or the books, waiting or in sync. The client keeps the newest one of its connection; a state it doesn't know, a field missing or of the wrong type (`stream` too), or a stream the client doesn't follow, is dropped (ignore), not a reason to resync. A new connection starts with none.",
+   "steps": [
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"delayed\",\"sent\":1794592827000,\"delayedS\":12}",
+     "action": "status",
+     "buffer": [],
+     "status": "delayed"
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAxfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592828501,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ],
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"recovered\",\"sent\":1794592828400,\"delayedS\":14}",
+     "action": "status",
+     "buffer": [
+      501
+     ],
+     "status": "recovered"
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:40.100000000\",\"sent\":1794592831000,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ],
+     "status": "recovered"
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":500,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      501
+     ],
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "recovered"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"delayed\",\"sent\":1794592836000,\"delayedS\":5}",
+     "action": "status",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"paused\",\"sent\":1794592837000,\"delayedS\":6}",
+     "action": "ignore",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l2\",\"state\":\"delayed\",\"sent\":1794592838000,\"delayedS\":\"7\"}",
+     "action": "ignore",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"recovered\",\"sent\":1794592838500,\"delayedS\":8}",
+     "action": "ignore",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"state\":\"recovered\",\"sent\":1794592838600,\"delayedS\":8}",
+     "action": "ignore",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "connected": "resume",
+     "action": "keep",
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0Mi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAyfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":502,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592828502,\"coins\":{}}",
+     "action": "apply",
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "format versions",
+   "note": "Every frame says its \"v\". One that isn't an integer, or a frame without \"v\", is unreadable (resync). A version the client doesn't read stops it, whatever else the frame holds (only the header line, with \"type\" and \"v\", stays the same in every version): resyncing won't help, the client must be updated (section 6). After \"stop\" the client sees nothing more.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAxfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592828501,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592831500,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":500,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      501
+     ],
+     "block": 501,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAyfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":502,\"time\":\"2026-11-13T18:00:22.100000000\",\"sent\":1794592828502,\"coins\":{}}",
+     "action": "apply",
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoiMiIsImJsb2NrIjo1MDMsInRpbWUiOiIyMDI2LTExLTEzVDE4OjAwOjQzLjEiLCJzZW50IjoxNzk0NTkyODI4NTAzfQo=",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJibG9jayI6NTA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0NC4xIiwic2VudCI6MTc5NDU5MjgyODUwNH0K",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjozLCJoZWlnaHQiOjUwNX0KAAFhbnl0aGluZw==",
+     "action": "stop"
+    }
+   ]
+  },
+  {
+   "name": "a snapshot of a format version the client doesn't read",
+   "note": "A snapshot reference carries no version; the snapshot document says its own. One the client doesn't read stops it, whatever else it holds.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NTAxfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592828501,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592831500,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjozLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "raw": true,
+     "action": "stop"
+    }
+   ]
+  },
+  {
+   "name": "resume",
+   "note": "In sync after 101, the client reconnects asking for the blocks after it (from=101): it keeps its books, the repeated 101 is ignored and 102 continues them.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MDcwfQoDQlRDVGBVAHUCABNCBaeOU8dym4hoIxBKStLvWRm8cHdnBxf8cDdCMuiW6uGVISDL0zRjMaYUoA4+47wMi8T4p6AyvJkTyzjElIPYri84OMcomdAX/sbACw==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":101,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592807070,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.0\",2]],\"a\":[[\"100010.0\",\"0\",0],[\"100005.0\",\"0.3\",1]],\"c\":35555,\"t\":[{\"side\":\"B\",\"px\":\"100010.0\",\"sz\":\"0.75\",\"time\":1794592807070,\"hash\":\"0xabababababababababababababababababababababababababababababababab\",\"tid\":900001,\"users\":[\"0x1111111111111111111111111111111111111111\",\"0x2222222222222222222222222222222222222222\"]}]}}}",
+     "action": "buffer",
+     "buffer": [
+      101
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":100,\"time\":\"2026-11-13T18:00:40.100000000\",\"sent\":1794592810000,\"url\":\"https://snapshots.example/l2/v2/000000000100.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      101
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJAMTA3IiwwLDY5XSxbIkJUQyIsNjksMTUzXSxbIkVUSCIsMTUzLDIyMF1dfQootS/9IDzhAQB7ImIiOltbIjMxLjIiLCIxMDAuMCIsMl1dLCJhIjpbWyIzMS4zIiwiNTUuNSIsMV1dLCJjIjo2MDc5NX0otS/9IGpdAgAyRA0TsDUdHADCZBkFbhKU1mQifTNmFQHiL8KDvTOhbFOVNoypYO+orPH/s/SC0oZYekwshdAgIAcAP4OgavRUwcC4UhX/5oQAdAEotS/9ID/VAQD0AnsiYiI6W1siMzUwMC41IiwiMTAuMCIsNF1dLCJhMSIyLjI1IiwxYyI6NjEzNTB9AxAEHWyB1UQe",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":100,\"time\":\"2026-11-13T18:00:40.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.5\",3],[\"99990.0\",\"0.2\",1]],\"a\":[[\"100010.0\",\"0.75\",2],[\"100020.0\",\"4.0\",5]],\"c\":2998},\"ETH\":{\"b\":[[\"3500.5\",\"10.0\",4]],\"a\":[[\"3501.0\",\"2.25\",1]],\"c\":61350},\"@107\":{\"b\":[[\"31.2\",\"100.0\",2]],\"a\":[[\"31.3\",\"55.5\",1]],\"c\":60795}}}",
+     "action": "snapshot",
+     "applied": [
+      101
+     ],
+     "block": 101,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "connected": "resume",
+     "action": "keep",
+     "block": 101,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0MS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MDcwfQoDQlRDVGBVAHUCABNCBaeOU8dym4hoIxBKStLvWRm8cHdnBxf8cDdCMuiW6uGVISDL0zRjMaYUoA4+47wMi8T4p6AyvJkTyzjElIPYri84OMcomdAX/sbACw==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":101,\"time\":\"2026-11-13T18:00:41.100000000\",\"sent\":1794592807070,\"coins\":{\"BTC\":{\"b\":[[\"100000.0\",\"1.0\",2]],\"a\":[[\"100010.0\",\"0\",0],[\"100005.0\",\"0.3\",1]],\"c\":35555,\"t\":[{\"side\":\"B\",\"px\":\"100010.0\",\"sz\":\"0.75\",\"time\":1794592807070,\"hash\":\"0xabababababababababababababababababababababababababababababababab\",\"tid\":900001,\"users\":[\"0x1111111111111111111111111111111111111111\",\"0x2222222222222222222222222222222222222222\"]}]}}}",
+     "action": "ignore",
+     "block": 101,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDo0Mi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA3MTQwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":102,\"time\":\"2026-11-13T18:00:42.100000000\",\"sent\":1794592807140,\"coins\":{}}",
+     "action": "apply",
+     "block": 102,
+     "books": {
+      "@107": {
+       "b": [
+        [
+         "31.2",
+         "100.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "31.3",
+         "55.5",
+         1
+        ]
+       ],
+       "c": 60795
+      },
+      "BTC": {
+       "b": [
+        [
+         "100000.0",
+         "1.0",
+         2
+        ],
+        [
+         "99990.0",
+         "0.2",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "100005.0",
+         "0.3",
+         1
+        ],
+        [
+         "100020.0",
+         "4.0",
+         5
+        ]
+       ],
+       "c": 35555
+      },
+      "ETH": {
+       "b": [
+        [
+         "3500.5",
+         "10.0",
+         4
+        ]
+       ],
+       "a": [
+        [
+         "3501.0",
+         "2.25",
+         1
+        ]
+       ],
+       "c": 61350
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "resume with a gap",
+   "note": "The server no longer has 202: after the resumed connection 203 is a gap. The snapshot after 202 brings the client back; block 202 is missed (its changes are in the snapshot, its trades are lost).",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MDcwfQoDQlRDGiAqrQAAg0AB58zUFgcE/HkQRuzl0D/46Ogp",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":201,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592814070,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[],\"c\":48445}}}",
+     "action": "buffer",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592817000,\"url\":\"https://snapshots.example/l2/v2/000000000200.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTNdXX0KKLUv/SA7ZQEAFAJ7ImIiOltbIjEwMC4wIiwiMTFdXSwiYTFjIjo1ODA5OH0DAKCLnVnGKks=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[[\"101.0\",\"1.0\",1]],\"c\":58098}}}",
+     "action": "snapshot",
+     "applied": [
+      201
+     ],
+     "block": 201,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 48445
+      }
+     }
+    },
+    {
+     "connected": "resume",
+     "action": "keep",
+     "block": 201,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 48445
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMy4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjEwfQoDQlRDGSAppQAAMDk5OTQ1fQT8dVSBVE9n5kGY4+0=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":203,\"time\":\"2026-11-13T18:00:23.100000000\",\"sent\":1794592814210,\"coins\":{\"BTC\":{\"b\":[[\"99.0\",\"3.0\",1]],\"a\":[],\"c\":33945}}}",
+     "action": "resync",
+     "buffer": [
+      203
+     ]
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyNC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjgwfQoDQlRDGyAqtQAAs8ABp1z1HYuEHAP8BVE004D1pPWTGA==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":204,\"time\":\"2026-11-13T18:00:24.100000000\",\"sent\":1794592814280,\"coins\":{\"BTC\":{\"b\":[],\"a\":[[\"102.0\",\"1.0\",1]],\"c\":23313}}}",
+     "action": "buffer",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"sent\":1794592817140,\"url\":\"https://snapshots.example/l2/v2/000000000202.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMi4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNjFdXX0KKLUv/SA7pQEAdAJ7ImIiOltbIjEwMC4wIiwiMjJdXSwiYTEwLjUiLDFjIjo1NzE3M30EACAK3Lszy1hlCQ==",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[[\"101.0\",\"0.5\",1]],\"c\":57173}}}",
+     "action": "snapshot",
+     "applied": [
+      203,
+      204
+     ],
+     "missed": [
+      202,
+      202
+     ],
+     "block": 204,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ],
+        [
+         "99.0",
+         "3.0",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "0.5",
+         1
+        ],
+        [
+         "102.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 23313
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "new connection",
+   "note": "A connection that doesn't resume drops the books: the client waits, buffers 203 and 204, and the snapshot after 202 brings it back; block 202 is missed.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MDcwfQoDQlRDGiAqrQAAg0AB58zUFgcE/HkQRuzl0D/46Ogp",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":201,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592814070,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[],\"c\":48445}}}",
+     "action": "buffer",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592817000,\"url\":\"https://snapshots.example/l2/v2/000000000200.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      201
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTNdXX0KKLUv/SA7ZQEAFAJ7ImIiOltbIjEwMC4wIiwiMTFdXSwiYTFjIjo1ODA5OH0DAKCLnVnGKks=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":200,\"time\":\"2026-11-13T18:00:20.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[[\"101.0\",\"1.0\",1]],\"c\":58098}}}",
+     "action": "snapshot",
+     "applied": [
+      201
+     ],
+     "block": 201,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 48445
+      }
+     }
+    },
+    {
+     "connected": "new",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMy4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjEwfQoDQlRDGSAppQAAMDk5OTQ1fQT8dVSBVE9n5kGY4+0=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":203,\"time\":\"2026-11-13T18:00:23.100000000\",\"sent\":1794592814210,\"coins\":{\"BTC\":{\"b\":[[\"99.0\",\"3.0\",1]],\"a\":[],\"c\":33945}}}",
+     "action": "buffer",
+     "buffer": [
+      203
+     ]
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6MjA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyNC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODE0MjgwfQoDQlRDGyAqtQAAs8ABp1z1HYuEHAP8BVE004D1pPWTGA==",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":204,\"time\":\"2026-11-13T18:00:24.100000000\",\"sent\":1794592814280,\"coins\":{\"BTC\":{\"b\":[],\"a\":[[\"102.0\",\"1.0\",1]],\"c\":23313}}}",
+     "action": "buffer",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"sent\":1794592817140,\"url\":\"https://snapshots.example/l2/v2/000000000202.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      203,
+      204
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6MjAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMi4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNjFdXX0KKLUv/SA7pQEAdAJ7ImIiOltbIjEwMC4wIiwiMjJdXSwiYTEwLjUiLDFjIjo1NzE3M30EACAK3Lszy1hlCQ==",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":202,\"time\":\"2026-11-13T18:00:22.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",2]],\"a\":[[\"101.0\",\"0.5\",1]],\"c\":57173}}}",
+     "action": "snapshot",
+     "applied": [
+      203,
+      204
+     ],
+     "missed": [
+      202,
+      202
+     ],
+     "block": 204,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "2.0",
+         2
+        ],
+        [
+         "99.0",
+         "3.0",
+         1
+        ]
+       ],
+       "a": [
+        [
+         "101.0",
+         "0.5",
+         1
+        ],
+        [
+         "102.0",
+         "1.0",
+         1
+        ]
+       ],
+       "c": 23313
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a checksum missing",
+   "note": "Every snapshot market and every market whose levels change carries c (rule 7). The snapshot of 500 has a market without c: unreadable, as a failed fetch (rule 3), the client waits for the next reference. In 503 BTC only trades: no c, the book doesn't change. In 504 BTC's levels change without c: unreadable, resync.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA1MDEwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592805010,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"sent\":1794592905000,\"url\":\"https://snapshots.example/l2/v2/000000000500.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNDFdXX0KKLUv/SAgAQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXX0=",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":500,\"time\":\"2026-11-13T18:00:20.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[]}}}",
+     "action": "ignore",
+     "buffer": [
+      501
+     ]
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA1MDIwfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":502,\"time\":\"2026-11-13T18:00:22.100000000\",\"sent\":1794592805020,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      501,
+      502
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"sent\":1794592905010,\"url\":\"https://snapshots.example/l2/v2/000000000501.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      501,
+      502
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NTAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMS4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":501,\"time\":\"2026-11-13T18:00:21.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      502
+     ],
+     "block": 502,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTAzLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyMy4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA1MDMwfQoDQlRDOyDMtQEAk8EDp45Tx3KbjmgpSUm/Z6ZBDvxwN0Iy6FbIYffbHgMDW6B8+LoJk9ohdUUnWdVuI+t53K0s",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":503,\"time\":\"2026-11-13T18:00:23.100000000\",\"sent\":1794592805030,\"coins\":{\"BTC\":{\"b\":[],\"a\":[],\"t\":[{\"side\":\"B\",\"px\":\"100.0\",\"sz\":\"0.5\",\"time\":1794592808070,\"hash\":null,\"tid\":900501,\"users\":[\"0x1111111111111111111111111111111111111111\",\"0x2222222222222222222222222222222222222222\"]}]}}}",
+     "action": "apply",
+     "block": 503,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NTA0LCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDoyNC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODA1MDQwfQoDQlRDGiAgrQAASDEiMmEiOltdfQP8EvTnUEGgYX1S",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":504,\"time\":\"2026-11-13T18:00:24.100000000\",\"sent\":1794592805040,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"2.0\",1]],\"a\":[]}}}",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "a text message of a type the client doesn't know",
+   "note": "Only references, notices and stream statuses come as text: a text message that is a JSON object with a \"type\" the client doesn't know (here \"l2\") is ignored, waiting or in sync; it never enters the buffer or touches the books (one that isn't a JSON object is unreadable, rule 7). A fetched body that isn't a snapshot document is a failed fetch (rule 3): the client waits for the next reference.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NjAxLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMS4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NjAxfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":601,\"time\":\"2026-11-13T18:00:01.100000000\",\"sent\":1794592828601,\"coins\":{}}",
+     "action": "buffer",
+     "buffer": [
+      601
+     ]
+    },
+    {
+     "message": "{\"type\":\"l2\",\"v\":1,\"block\":602,\"time\":\"2026-11-13T18:00:02.100000000\",\"sent\":1794592828602,\"coins\":{\"BTC\":{\"b\":[],\"a\":[],\"c\":0}}}",
+     "action": "ignore",
+     "buffer": [
+      601
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":600,\"time\":\"2026-11-13T18:00:00.100000000\",\"sent\":1794592831600,\"url\":\"https://snapshots.example/l2/v2/000000000600.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      601
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoic25hcHNob3QiLCJ2IjoxLCJibG9jayI6NjAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMC4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODMwNjAwLCJjb2lucyI6eyJCVEMiOnsiYiI6W1siMTAwLjAiLCIxLjAiLDFdXSwiYSI6W10sImMiOjQ5MDIyfX19",
+     "raw": true,
+     "action": "ignore",
+     "buffer": [
+      601
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l2\",\"block\":600,\"time\":\"2026-11-13T18:00:00.100000000\",\"sent\":1794592831600,\"url\":\"https://snapshots.example/l2/v2/000000000600.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      601
+     ]
+    },
+    {
+     "fetched": "eyJ0eXBlIjoibDJfc25hcHNob3QiLCJibG9jayI6NjAwLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMC4xMDAwMDAwMDAiLCJ2IjoyLCJlbmMiOiJ6c3RkIiwiaWR4IjpbWyJCVEMiLDAsNTFdXX0KKLUv/SAqUQEAeyJiIjpbWyIxMDAuMCIsIjEuMCIsMV1dLCJhIjpbXSwiYyI6NDkwMjJ9",
+     "decoded": "{\"type\":\"l2_snapshot\",\"block\":600,\"time\":\"2026-11-13T18:00:00.100000000\",\"v\":2,\"coins\":{\"BTC\":{\"b\":[[\"100.0\",\"1.0\",1]],\"a\":[],\"c\":49022}}}",
+     "action": "snapshot",
+     "applied": [
+      601
+     ],
+     "block": 601,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"l2\",\"v\":1,\"block\":602,\"time\":\"2026-11-13T18:00:02.100000000\",\"sent\":1794592828602,\"coins\":{\"BTC\":{\"b\":[],\"a\":[],\"c\":0}}}",
+     "action": "ignore",
+     "block": 601,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDIiLCJ2IjoyLCJibG9jayI6NjAyLCJ0aW1lIjoiMjAyNi0xMS0xM1QxODowMDowMi4xMDAwMDAwMDAiLCJzZW50IjoxNzk0NTkyODI4NjAyfQo=",
+     "decoded": "{\"type\":\"l2\",\"v\":2,\"block\":602,\"time\":\"2026-11-13T18:00:02.100000000\",\"sent\":1794592828602,\"coins\":{}}",
+     "action": "apply",
+     "block": 602,
+     "books": {
+      "BTC": {
+       "b": [
+        [
+         "100.0",
+         "1.0",
+         1
+        ]
+       ],
+       "a": [],
+       "c": 49022
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

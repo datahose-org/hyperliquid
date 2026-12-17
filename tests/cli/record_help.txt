@@ -1,0 +1,68 @@
+usage: datahose record [options]
+
+Record a stream into archive files, to play back later with --source
+replay:FILE (in any command and the examples). Any source records: the live
+stream, a cache process, or a recording played back (use --speed 0 for that).
+The files hold the messages as they arrived; --coins on a recording played
+back sets the markets its readers keep, but doesn't make the files smaller:
+for that, record the live stream with --coins.
+
+A file holds the stream exactly as this machine received it, and a new file
+starts every hour (named like l4-2026-12-01T05.dharc.zst, the UTC hour). Each
+file plays back on its own, from the first full copy of the books in it (one
+comes about every 30 seconds). Recording runs until --minutes are over or
+Ctrl-C. Two streams on one connection (--streams l2,posmap) give a series of
+files for each; --source replay:FOLDER --streams l2,posmap plays them back
+together.
+
+examples:
+  datahose record --streams l4 --coins BTC,ETH --out archive
+  datahose record --coins BTC --minutes 15
+  datahose record --streams posmap --out archive
+  datahose record --streams l2,posmap --coins BTC --out archive
+  datahose record --source replay:archive --speed 0 --out copy
+
+options:
+  -h, --help         show this help message and exit
+  --out DIR          folder for the files (default: the current one)
+  --minutes N        stop after N minutes (default: run until Ctrl-C)
+
+data source:
+  --source SOURCE    where the data comes from: 'live' (the Datahose stream),
+                     'cache' or 'cache:HOST:PORT' (a cache process, see
+                     'datahose cache'; on this machine unless you name a
+                     host), 'replay:FILE' (archive files from 'datahose
+                     record', comma-separated, or a folder of them) or
+                     'sample' (a short recording we publish, downloaded once;
+                     no token needed) (default: live)
+  --streams NAME     which stream: l2 (every price level), l4 (every order,
+                     with its owner), posmap (every account's open positions),
+                     l2,posmap (both, on one connection) or l4,posmap (both,
+                     on one connection) (default: l2; for a replay, what the
+                     files hold)
+  --url URL          address of the live stream (default:
+                     wss://l2.datahose.org for l2, wss://l4.datahose.org for
+                     l4 and posmap)
+  --coins LIST       only these markets, comma-separated, e.g. BTC,ETH (names
+                     are case-sensitive; default: all markets)
+  --no-route-search  don't look for a faster way into the network than the
+                     address DNS gives
+  --connect-ip IP    connect to this address first (DNS stays the fallback)
+  --slot NAME        with an API key: a name for this program's connection (up
+                     to 64 characters). Started again with the same name, it
+                     takes its old connection's place at once; two programs
+                     running with the same name push each other out (default:
+                     a new random name at every start)
+  --insecure-plain   allow unencrypted ws:// and http:// to and from addresses
+                     that aren't this machine; anyone on the way can read and
+                     change the data
+  --speed N          replay speed: 1 = as recorded, 10 = ten times faster, 0 =
+                     as fast as possible (default: 1)
+
+general options:
+  --chain NAME       which chain's data to use: hyperliquid (default: the only
+                     one installed)
+  -v, --verbose      show more of what is going on (-vv for everything)
+  -q, --quiet        show errors only
+  --log-file FILE    also write the log to FILE
+  --debug            show the full details when something goes wrong

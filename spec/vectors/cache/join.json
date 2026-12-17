@@ -1,0 +1,1135 @@
+{
+ "description": "A cache process (spec/cache.md section 3): an upstream of L2 messages (BTC and ETH in each), documents, notices and stream statuses, and programs that connect at given points. 'expect' is what each program receives by the end of the steps. Documents exist for the blocks named, whatever their content.",
+ "cases": [
+  {
+   "name": "a program joins from the newest usable document",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "block": 10
+    },
+    {
+     "document": 9
+    },
+    {
+     "block": 11
+    },
+    {
+     "document": 11
+    },
+    {
+     "block": 12
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "cache.example:8766",
+     "secure": false
+    },
+    {
+     "block": 13
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      11,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      12,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      11,
+      "http://cache.example:8766/documents/l2/11"
+     ],
+     [
+      "l2",
+      13,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "over wss the reference says https, and the address is the program's",
+   "steps": [
+    {
+     "block": 5
+    },
+    {
+     "block": 6
+    },
+    {
+     "document": 5
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "203.0.113.9:443",
+     "secure": true
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      5,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      6,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      5,
+      "https://203.0.113.9:443/documents/l2/5"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program that connects before there is a document gets the stream, and the reference once one is usable",
+   "steps": [
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "block": 3
+    },
+    {
+     "document": 2
+    },
+    {
+     "block": 4
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      3,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      2,
+      "http://h:1/documents/l2/2"
+     ],
+     [
+      "l2",
+      4,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a document older than the window can't be used",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "document": 8
+    },
+    {
+     "block": 30
+    },
+    {
+     "block": 31
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "document": 30
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      30,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      31,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      30,
+      "http://h:1/documents/l2/30"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a document of a block the window hasn't reached is not usable yet: the program gets the window and waits",
+   "steps": [
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "document": 9
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program resumes after its block, with no document",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "block": 10
+    },
+    {
+     "block": 11
+    },
+    {
+     "document": 9
+    },
+    {
+     "attach": "p",
+     "from": 10,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 12
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      11,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      12,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program that is up to date gets only what comes next",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "document": 8
+    },
+    {
+     "attach": "p",
+     "from": 9,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 10
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      10,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program that resumes from before the window joins instead",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "block": 10
+    },
+    {
+     "document": 9
+    },
+    {
+     "attach": "p",
+     "from": 2,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      9,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      10,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      9,
+      "http://h:1/documents/l2/9"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program ahead of the cache process resumes: nothing old, no document, the stream as it comes",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "document": 8
+    },
+    {
+     "attach": "p",
+     "from": 500,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 10
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      10,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a repeated block is dropped",
+   "steps": [
+    {
+     "block": 5
+    },
+    {
+     "block": 6
+    },
+    {
+     "block": 6
+    },
+    {
+     "block": 5
+    },
+    {
+     "document": 5
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 6
+    },
+    {
+     "block": 7
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      5,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      6,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      5,
+      "http://h:1/documents/l2/5"
+     ],
+     [
+      "l2",
+      7,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a gap upstream is passed on, and the next usable document brings the program back",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "document": 8
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "block": 14
+    },
+    {
+     "block": 15
+    },
+    {
+     "document": 8
+    },
+    {
+     "document": 14
+    },
+    {
+     "block": 16
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      8,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      9,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      8,
+      "http://h:1/documents/l2/8"
+     ],
+     [
+      "l2",
+      14,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      15,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      14,
+      "http://h:1/documents/l2/14"
+     ],
+     [
+      "l2",
+      16,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a program gets only the markets it asked for, a block with none of them keeps its place",
+   "steps": [
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "document": 1
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": [
+      "ETH"
+     ],
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "attach": "q",
+     "from": null,
+     "coins": [
+      "SOL"
+     ],
+     "host": "h:1",
+     "secure": false
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ]
+    ],
+    "q": [
+     [
+      "l2",
+      1,
+      []
+     ],
+     [
+      "l2",
+      2,
+      []
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "notices come first for a program that joins, and once for the ones connected",
+   "steps": [
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "document": 1
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "notice": "n1"
+    },
+    {
+     "notice": "n1"
+    },
+    {
+     "attach": "q",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ],
+     [
+      "notice",
+      "n1"
+     ]
+    ],
+    "q": [
+     [
+      "notice",
+      "n1"
+     ],
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a document fetched before its block is in the window is announced when it is",
+   "steps": [
+    {
+     "block": 8
+    },
+    {
+     "block": 9
+    },
+    {
+     "document": 8
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "document": 12
+    },
+    {
+     "block": 10
+    },
+    {
+     "block": 11
+    },
+    {
+     "block": 12
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      8,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      9,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      8,
+      "http://h:1/documents/l2/8"
+     ],
+     [
+      "l2",
+      10,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      11,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      12,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      12,
+      "http://h:1/documents/l2/12"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "stream statuses reach every program; a delay still on reaches those that join, until upstream connects again",
+   "steps": [
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "document": 1
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "status": "delayed"
+    },
+    {
+     "attach": "q",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "status": "recovered"
+    },
+    {
+     "attach": "r",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "status": "delayed"
+    },
+    {
+     "upstream": "reconnected"
+    },
+    {
+     "attach": "s",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ],
+     [
+      "stream_status",
+      "recovered"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ]
+    ],
+    "q": [
+     [
+      "stream_status",
+      "delayed"
+     ],
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ],
+     [
+      "stream_status",
+      "recovered"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ]
+    ],
+    "r": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ]
+    ],
+    "s": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a delay the old upstream connection left on ends with the first block of the new one, unless the new one announces it again",
+   "steps": [
+    {
+     "block": 1
+    },
+    {
+     "block": 2
+    },
+    {
+     "document": 1
+    },
+    {
+     "attach": "p",
+     "from": null,
+     "coins": null,
+     "host": "h:1",
+     "secure": false
+    },
+    {
+     "status": "delayed"
+    },
+    {
+     "upstream": "reconnected"
+    },
+    {
+     "block": 3
+    },
+    {
+     "status": "delayed"
+    },
+    {
+     "upstream": "reconnected"
+    },
+    {
+     "status": "delayed"
+    },
+    {
+     "block": 4
+    }
+   ],
+   "expect": {
+    "p": [
+     [
+      "l2",
+      1,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "l2",
+      2,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "snapshot_ref",
+      1,
+      "http://h:1/documents/l2/1"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ],
+     [
+      "stream_status",
+      "recovered"
+     ],
+     [
+      "l2",
+      3,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ],
+     [
+      "stream_status",
+      "delayed"
+     ],
+     [
+      "l2",
+      4,
+      [
+       "BTC",
+       "ETH"
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

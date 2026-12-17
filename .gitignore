@@ -1,0 +1,8 @@
+tmp/
+target/
+.venv/
+__pycache__/
+*.pyc
+fast/python/datahose/hyperliquid_rs/_native.*
+fast/python/datahose/hyperliquid_rs/bin/
+datahose_data/

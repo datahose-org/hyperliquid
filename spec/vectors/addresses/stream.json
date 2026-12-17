@@ -1,0 +1,138 @@
+{
+ "description": "Stream addresses (the live streams' url, a cache process's address, the proxy's Hyperliquid WebSocket address): `ok` says whether a client takes it. A client takes only what both URL parsers read and send alike: ws:// or wss://; a host in ASCII, a name (punycode beyond ASCII), an IPv4 address in full or an IPv6 one in brackets; a port from 1 to 65535; a path of URL characters without dot segments; no user, password, query or fragment. A refusal never repeats the address (`secret` never appears in the message).",
+ "cases": [
+  {
+   "url": "wss://l2.datahose.org",
+   "ok": true
+  },
+  {
+   "url": "WSS://stream.example",
+   "ok": true
+  },
+  {
+   "url": "wss://stream.example/",
+   "ok": true
+  },
+  {
+   "url": "ws://127.0.0.1:8766",
+   "ok": true
+  },
+  {
+   "url": "wss://[::1]:9000/x/y",
+   "ok": true
+  },
+  {
+   "url": "wss://xn--strae-oqa.example/feed%20x/",
+   "ok": true
+  },
+  {
+   "url": "ws://my_cache:8766",
+   "ok": true
+  },
+  {
+   "url": "https://stream.example",
+   "ok": false,
+   "why": "not ws:// or wss://"
+  },
+  {
+   "url": "ws:/127.0.0.1:8766",
+   "ok": false,
+   "why": "not ws:// or wss://: parsers read it differently"
+  },
+  {
+   "url": "wss://user:secret@stream.example",
+   "ok": false,
+   "why": "a user and password"
+  },
+  {
+   "url": "wss://secret%40stream.example",
+   "ok": false,
+   "why": "an escape before the path (urllib unescapes it into a user)"
+  },
+  {
+   "url": "ws://secret%40cache.example:8766",
+   "ok": false,
+   "why": "an escape before the path, refused before the plain-text rule shows the host"
+  },
+  {
+   "url": "wss://straße.example",
+   "ok": false,
+   "why": "a host beyond ASCII: the IDNA rules differ, write punycode"
+  },
+  {
+   "url": "wss://example.测试",
+   "ok": false,
+   "why": "a host beyond ASCII"
+  },
+  {
+   "url": "wss://stream.example/my folder",
+   "ok": false,
+   "why": "a space in the path"
+  },
+  {
+   "url": "wss://stream.example/é",
+   "ok": false,
+   "why": "a path beyond ASCII"
+  },
+  {
+   "url": "wss://stream.example/feed?region=eu",
+   "ok": false,
+   "why": "a query: /subscribe and its query follow the path"
+  },
+  {
+   "url": "wss://stream.example/#x",
+   "ok": false,
+   "why": "a fragment"
+  },
+  {
+   "url": "wss://[v1.example]",
+   "ok": false,
+   "why": "brackets hold an IPv6 address only"
+  },
+  {
+   "url": "wss://[v1]",
+   "ok": false,
+   "why": "brackets hold an IPv6 address only"
+  },
+  {
+   "url": "ws://127.1:8766",
+   "ok": false,
+   "why": "an IPv4 address not in full"
+  },
+  {
+   "url": "wss://127.0.0.256",
+   "ok": false,
+   "why": "not an IPv4 address"
+  },
+  {
+   "url": "wss://09",
+   "ok": false,
+   "why": "a name ending in a number is an IPv4 address"
+  },
+  {
+   "url": "wss://stream.example:",
+   "ok": false,
+   "why": "an empty port"
+  },
+  {
+   "url": "ws://127.0.0.1:0",
+   "ok": false,
+   "why": "port 0"
+  },
+  {
+   "url": "wss://stream.example:65536",
+   "ok": false,
+   "why": "a port beyond 65535"
+  },
+  {
+   "url": "wss://stream.example/private/%2e%2e/public",
+   "ok": false,
+   "why": "a dot segment (escaped)"
+  },
+  {
+   "url": "wss://stream.example/a/./b",
+   "ok": false,
+   "why": "a dot segment"
+  }
+ ]
+}

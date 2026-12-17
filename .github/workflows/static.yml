@@ -1,0 +1,35 @@
+name: Static
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # by Package, before anything is published
+
+concurrency:
+  group: Static-${{ github.ref }} # its own name: called by Package, github.workflow is Package's
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
+      - run: uv run --locked --extra dev ruff check
+      - run: uv run --locked --extra dev ruff format --check
+
+  types:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv run --locked --extra dev mypy

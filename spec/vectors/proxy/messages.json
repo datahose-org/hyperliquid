@@ -1,0 +1,7549 @@
+{
+ "description": "spec/proxy.md section 6: a book (price levels, best first), trades, or an L4 market (l4.after: null = right after the keyframe of vectors/l4/stream.json, a number = after that frame), with a subscription and the message it gives, or with an HTTP POST /info request (info) and the proxy's answer. Compare as JSON values.",
+ "cases": [
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC"
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95123.0",
+        "sz": "1.0",
+        "n": 2
+       },
+       {
+        "px": "95120.5",
+        "sz": "0.5",
+        "n": 1
+       },
+       {
+        "px": "95099.0",
+        "sz": "2.0",
+        "n": 3
+       },
+       {
+        "px": "94999.0",
+        "sz": "0.25",
+        "n": 1
+       },
+       {
+        "px": "9999.5",
+        "sz": "4.0",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "px": "95124.0",
+        "sz": "0.3",
+        "n": 1
+       },
+       {
+        "px": "95127.5",
+        "sz": "1.2",
+        "n": 2
+       },
+       {
+        "px": "95200.0",
+        "sz": "0.7",
+        "n": 1
+       },
+       {
+        "px": "96001.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 2
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95123.0",
+        "sz": "1.0",
+        "n": 2
+       },
+       {
+        "px": "95120.5",
+        "sz": "0.5",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "px": "95124.0",
+        "sz": "0.3",
+        "n": 1
+       },
+       {
+        "px": "95127.5",
+        "sz": "1.2",
+        "n": 2
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 1e+99
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95123.0",
+        "sz": "1.0",
+        "n": 2
+       },
+       {
+        "px": "95120.5",
+        "sz": "0.5",
+        "n": 1
+       },
+       {
+        "px": "95099.0",
+        "sz": "2.0",
+        "n": 3
+       },
+       {
+        "px": "94999.0",
+        "sz": "0.25",
+        "n": 1
+       },
+       {
+        "px": "9999.5",
+        "sz": "4.0",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "px": "95124.0",
+        "sz": "0.3",
+        "n": 1
+       },
+       {
+        "px": "95127.5",
+        "sz": "1.2",
+        "n": 2
+       },
+       {
+        "px": "95200.0",
+        "sz": "0.7",
+        "n": 1
+       },
+       {
+        "px": "96001.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 2
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95000.0",
+        "sz": "3.5",
+        "n": 6
+       },
+       {
+        "px": "94000.0",
+        "sz": "0.25",
+        "n": 1
+       },
+       {
+        "px": "9900.0",
+        "sz": "4.0",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "px": "96000.0",
+        "sz": "2.2",
+        "n": 4
+       },
+       {
+        "px": "97000.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 3,
+    "nLevels": 2
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95100.0",
+        "sz": "1.5",
+        "n": 3
+       },
+       {
+        "px": "95000.0",
+        "sz": "2.0",
+        "n": 3
+       }
+      ],
+      [
+       {
+        "px": "95200.0",
+        "sz": "2.2",
+        "n": 4
+       },
+       {
+        "px": "96100.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 5,
+    "mantissa": 2
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95122.0",
+        "sz": "1.0",
+        "n": 2
+       },
+       {
+        "px": "95120.0",
+        "sz": "0.5",
+        "n": 1
+       },
+       {
+        "px": "95098.0",
+        "sz": "2.0",
+        "n": 3
+       },
+       {
+        "px": "94998.0",
+        "sz": "0.25",
+        "n": 1
+       },
+       {
+        "px": "9999.4",
+        "sz": "4.0",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "px": "95124.0",
+        "sz": "0.3",
+        "n": 1
+       },
+       {
+        "px": "95128.0",
+        "sz": "1.2",
+        "n": 2
+       },
+       {
+        "px": "95200.0",
+        "sz": "0.7",
+        "n": 1
+       },
+       {
+        "px": "96002.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 5,
+    "mantissa": 5
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "levels": [
+      [
+       {
+        "px": "95120.0",
+        "sz": "1.5",
+        "n": 3
+       },
+       {
+        "px": "95095.0",
+        "sz": "2.0",
+        "n": 3
+       },
+       {
+        "px": "94995.0",
+        "sz": "0.25",
+        "n": 1
+       },
+       {
+        "px": "9999.5",
+        "sz": "4.0",
+        "n": 2
+       }
+      ],
+      [
+       {
+        "px": "95125.0",
+        "sz": "0.3",
+        "n": 1
+       },
+       {
+        "px": "95130.0",
+        "sz": "1.2",
+        "n": 2
+       },
+       {
+        "px": "95200.0",
+        "sz": "0.7",
+        "n": 1
+       },
+       {
+        "px": "96005.0",
+        "sz": "1.0",
+        "n": 1
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "BTC",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "95123.0",
+      "1.0",
+      2
+     ],
+     [
+      "95120.5",
+      "0.5",
+      1
+     ],
+     [
+      "95099.0",
+      "2.0",
+      3
+     ],
+     [
+      "94999.0",
+      "0.25",
+      1
+     ],
+     [
+      "9999.5",
+      "4.0",
+      2
+     ]
+    ],
+    "asks": [
+     [
+      "95124.0",
+      "0.3",
+      1
+     ],
+     [
+      "95127.5",
+      "1.2",
+      2
+     ],
+     [
+      "95200.0",
+      "0.7",
+      1
+     ],
+     [
+      "96001.0",
+      "1.0",
+      1
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "bbo",
+    "coin": "BTC"
+   },
+   "message": {
+    "channel": "bbo",
+    "data": {
+     "coin": "BTC",
+     "time": 1794592828107,
+     "bbo": [
+      {
+       "px": "95123.0",
+       "sz": "1.0",
+       "n": 2
+      },
+      {
+       "px": "95124.0",
+       "sz": "0.3",
+       "n": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "@107",
+    "time": "2026-11-13T18:00:28.1",
+    "bids": [
+     [
+      "0.012345",
+      "100.0",
+      1
+     ],
+     [
+      "0.01229",
+      "50.5",
+      2
+     ],
+     [
+      "0.0099",
+      "7",
+      1
+     ]
+    ],
+    "asks": [
+     [
+      "0.012351",
+      "10",
+      1
+     ],
+     [
+      "0.0124",
+      "2.25",
+      3
+     ]
+    ]
+   },
+   "subscription": {
+    "type": "l2Book",
+    "coin": "@107",
+    "nSigFigs": 3
+   },
+   "message": {
+    "channel": "l2Book",
+    "data": {
+     "coin": "@107",
+     "time": 1794592828100,
+     "levels": [
+      [
+       {
+        "px": "0.0123",
+        "sz": "100.0",
+        "n": 1
+       },
+       {
+        "px": "0.0122",
+        "sz": "50.5",
+        "n": 2
+       },
+       {
+        "px": "0.0099",
+        "sz": "7.0",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "px": "0.0124",
+        "sz": "12.25",
+        "n": 4
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "trades": [
+    {
+     "side": "B",
+     "px": "100010.0",
+     "sz": "0.75",
+     "time": 1794592807070,
+     "hash": "0xabababababababababababababababababababababababababababababababab",
+     "tid": 900001,
+     "users": [
+      "0x1111111111111111111111111111111111111111",
+      "0x2222222222222222222222222222222222222222"
+     ]
+    }
+   ],
+   "subscription": {
+    "type": "trades",
+    "coin": "BTC"
+   },
+   "message": {
+    "channel": "trades",
+    "data": [
+     {
+      "coin": "BTC",
+      "side": "B",
+      "px": "100010.0",
+      "sz": "0.75",
+      "time": 1794592807070,
+      "hash": "0xabababababababababababababababababababababababababababababababab",
+      "tid": 900001,
+      "users": [
+       "0x1111111111111111111111111111111111111111",
+       "0x2222222222222222222222222222222222222222"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "l4": {
+    "after": null
+   },
+   "subscription": {
+    "type": "l4Book",
+    "coin": "xyz:PLATINUM"
+   },
+   "message": {
+    "channel": "l4Book",
+    "data": {
+     "Snapshot": {
+      "coin": "xyz:PLATINUM",
+      "time": 1794592851373,
+      "height": 1220034960,
+      "levels": [
+       [
+        {
+         "user": "0x9c70d39a75f55ef8ae41af10292a1c915e3c4323",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1492.8",
+         "sz": "0.121",
+         "oid": 604262099175,
+         "timestamp": 1794592798924,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.121",
+         "tif": "Alo",
+         "cloid": "0x000000000000000018e7786b691856d7"
+        },
+        {
+         "user": "0x44c9c226cdfae773002b3f86d3966af3cd8f277c",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1492.0",
+         "sz": "0.35",
+         "oid": 604262073061,
+         "timestamp": 1794592794958,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.35",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x4e60e3a4a32d63d245aa4e4ce304b4254b088f95",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1492.0",
+         "sz": "0.6702",
+         "oid": 604262729620,
+         "timestamp": 1794592833851,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.6702",
+         "tif": "Alo",
+         "cloid": "0x5f1c190000000000d3ad010000000000"
+        },
+        {
+         "user": "0x4e60e3a4a32d63d245aa4e4ce304b4254b088f95",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.9",
+         "sz": "0.6703",
+         "oid": 604262665515,
+         "timestamp": 1794592829620,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.6703",
+         "tif": "Alo",
+         "cloid": "0x1d1c190000000000d3ad010000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.9",
+         "sz": "0.5768",
+         "oid": 604262806313,
+         "timestamp": 1794592840350,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b39d8055"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.8",
+         "sz": "3.8398",
+         "oid": 604262461491,
+         "timestamp": 1794592817019,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665aed6f45a"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.8",
+         "sz": "1.6757",
+         "oid": 604262493509,
+         "timestamp": 1794592818228,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6757",
+         "tif": "Alo",
+         "cloid": "0x27353296839561984ff11fffffffffff"
+        },
+        {
+         "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.8",
+         "sz": "12.8928",
+         "oid": 604262808841,
+         "timestamp": 1794592840611,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8928",
+         "tif": "Alo",
+         "cloid": "0xc7b223d01f274d3e89018fc74d84c6b4"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.7",
+         "sz": "1.6758",
+         "oid": 604262133871,
+         "timestamp": 1794592801854,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6758",
+         "tif": "Alo",
+         "cloid": "0x27353296829398272ff14fffffffffff"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.6",
+         "sz": "1.6759",
+         "oid": 604262162453,
+         "timestamp": 1794592802576,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6759",
+         "tif": "Alo",
+         "cloid": "0x27353296830103808ff14fffffffffff"
+        },
+        {
+         "user": "0xee1716c5a6f4c8ecba4d777ae7b58adc5a42f0eb",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.6",
+         "sz": "0.1609",
+         "oid": 604262462840,
+         "timestamp": 1794592817088,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1609",
+         "tif": "Alo",
+         "cloid": "0x000001a1d21a372b000000000005a197"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.6",
+         "sz": "13.4142",
+         "oid": 604262590722,
+         "timestamp": 1794592824346,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "13.4142",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aaf1e42a00000000000000000"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.5",
+         "sz": "3.3523",
+         "oid": 604262457952,
+         "timestamp": 1794592816956,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3523",
+         "tif": "Alo",
+         "cloid": "0xfc879a565fbf4b129d8f9f6f4455ade4"
+        },
+        {
+         "user": "0xee1716c5a6f4c8ecba4d777ae7b58adc5a42f0eb",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.4",
+         "sz": "0.0804",
+         "oid": 604262277563,
+         "timestamp": 1794592806801,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0804",
+         "tif": "Alo",
+         "cloid": "0x000001a1d21a372b000000000005a151"
+        },
+        {
+         "user": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.4",
+         "sz": "1.5432",
+         "oid": 604262464149,
+         "timestamp": 1794592817159,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.5432",
+         "tif": "Alo",
+         "cloid": "0xd40b04d143365ff184e56bf5376a7088"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.3",
+         "sz": "0.5768",
+         "oid": 604214779773,
+         "timestamp": 1794589527288,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b1f77e46"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.3",
+         "sz": "3.3527",
+         "oid": 604262246792,
+         "timestamp": 1794592805523,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3527",
+         "tif": "Alo",
+         "cloid": "0x37012dc510dc4e8cbd8154f3968b53ef"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.2",
+         "sz": "3.8398",
+         "oid": 604214746123,
+         "timestamp": 1794589525799,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b3337841"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.2",
+         "sz": "1.6764",
+         "oid": 604262785725,
+         "timestamp": 1794592838222,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6764",
+         "tif": "Alo",
+         "cloid": "0x27353296847236864ff14fffffffffff"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.2",
+         "sz": "1.675",
+         "oid": 604262893868,
+         "timestamp": 1794592848375,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.675",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae2882a00000000000000000"
+        },
+        {
+         "user": "0x9dd630d4f33bc3ef595481f9ca170e0601804d68",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.1",
+         "sz": "0.0074",
+         "oid": 604262101428,
+         "timestamp": 1794592799343,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0074",
+         "tif": "Alo",
+         "cloid": "0xdb43ec01000000000000000000000939"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.8",
+         "sz": "3.354",
+         "oid": 604262268746,
+         "timestamp": 1794592806320,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.354",
+         "tif": "Alo",
+         "cloid": "0x31d79ecdaba7460ba7e43241a842bc9f"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.7",
+         "sz": "0.5768",
+         "oid": 604213771296,
+         "timestamp": 1794589469524,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b61ea165"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.7",
+         "sz": "3.3539",
+         "oid": 604261351760,
+         "timestamp": 1794592723674,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3539",
+         "tif": "Alo",
+         "cloid": "0x27353296809960704ff15fffffffffff"
+        },
+        {
+         "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.7",
+         "sz": "12.8915",
+         "oid": 604262377053,
+         "timestamp": 1794592812031,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8915",
+         "tif": "Alo",
+         "cloid": "0xcf15767db5cf4b9c93889ca14810fb6f"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.6",
+         "sz": "3.8398",
+         "oid": 604213770723,
+         "timestamp": 1794589469456,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b70da7ce"
+        },
+        {
+         "user": "0x8eac106542b470552693316425481faba8ed4091",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.6",
+         "sz": "2.6834",
+         "oid": 604262875491,
+         "timestamp": 1794592846217,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "2.6834",
+         "tif": "Alo",
+         "cloid": "0x0000000000000000000001a1d591bbab"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.4",
+         "sz": "3.3546",
+         "oid": 604260602392,
+         "timestamp": 1794592656072,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3546",
+         "tif": "Alo",
+         "cloid": "0x27353296791411712ff15fffffffffff"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.2",
+         "sz": "1.6748",
+         "oid": 604262449044,
+         "timestamp": 1794592816624,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6748",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae3882a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.1",
+         "sz": "0.5768",
+         "oid": 604212888684,
+         "timestamp": 1794589412960,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665af6916de"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.0",
+         "sz": "3.8398",
+         "oid": 604212056637,
+         "timestamp": 1794589361086,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b4c80d11"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1490.0",
+         "sz": "4.214",
+         "oid": 604261765221,
+         "timestamp": 1794592762960,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "4.214",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607072003588"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.8",
+         "sz": "7.0273",
+         "oid": 604261765154,
+         "timestamp": 1794592762960,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "7.0273",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607010003587"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.7",
+         "sz": "3.3561",
+         "oid": 604259698003,
+         "timestamp": 1794592583018,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3561",
+         "tif": "Alo",
+         "cloid": "0x27353296769268480ff18fffffffffff"
+        },
+        {
+         "user": "0xd3342d3b1eaa000fce4ffbce9b2a16955af55643",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.7",
+         "sz": "6.6883",
+         "oid": 604261563974,
+         "timestamp": 1794592742057,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "6.6883",
+         "tif": "Alo",
+         "cloid": "0x18fe1c863f055398badf1f9c6f99fe8c"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.7",
+         "sz": "3.3563",
+         "oid": 604262591724,
+         "timestamp": 1794592824545,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3563",
+         "tif": "Alo",
+         "cloid": "0x7972f9cb125a44e1ba96b154f81b3f15"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.5",
+         "sz": "0.5768",
+         "oid": 604211731193,
+         "timestamp": 1794589343320,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b2aa28c8"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.5",
+         "sz": "5.7063",
+         "oid": 604262133872,
+         "timestamp": 1794592801854,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.7063",
+         "tif": "Alo",
+         "cloid": "0x27353296829398528ff19fffffffffff"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.5",
+         "sz": "0.2167",
+         "oid": 604262251694,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.2167",
+         "tif": "Alo",
+         "cloid": "0x16175961100082000000000012614533"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.5",
+         "sz": "5.7063",
+         "oid": 604262562762,
+         "timestamp": 1794592822031,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.7063",
+         "tif": "Alo",
+         "cloid": "0x27353296841177088ff19fffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.3",
+         "sz": "3.8398",
+         "oid": 604211358314,
+         "timestamp": 1794589322926,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665aa34d2d1"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1489.0",
+         "sz": "1.6744",
+         "oid": 604262246587,
+         "timestamp": 1794592805523,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6744",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae0882a00000000000000000"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.9",
+         "sz": "3.3502",
+         "oid": 604262590806,
+         "timestamp": 1794592824346,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3502",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae9c82a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.8",
+         "sz": "0.5768",
+         "oid": 604211574317,
+         "timestamp": 1794589334816,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b402b3cb"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.7",
+         "sz": "3.8398",
+         "oid": 604157667779,
+         "timestamp": 1794586352535,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b499575c"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.7",
+         "sz": "5.7093",
+         "oid": 604257488294,
+         "timestamp": 1794592380662,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.7093",
+         "tif": "Alo",
+         "cloid": "0x27353296707962880ff112ffffffffff"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.3",
+         "sz": "0.8667",
+         "oid": 604262251693,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.8667",
+         "tif": "Alo",
+         "cloid": "0x16175961100082000000000012614534"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.1",
+         "sz": "0.5768",
+         "oid": 604177987470,
+         "timestamp": 1794587401738,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ad42ba36"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.0",
+         "sz": "3.8398",
+         "oid": 604193137212,
+         "timestamp": 1794588210176,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b3c7ba22"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.0",
+         "sz": "5.7123",
+         "oid": 604258794169,
+         "timestamp": 1794592503740,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.7123",
+         "tif": "Alo",
+         "cloid": "0x27353296744057344ff112ffffffffff"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1488.0",
+         "sz": "0.477",
+         "oid": 604261458450,
+         "timestamp": 1794592732334,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.477",
+         "tif": "Alo",
+         "cloid": "0x000001a19da2657e0000000000000000"
+        },
+        {
+         "user": "0xcd7f60e9437ece5f14cd8860401fc86ba99a3216",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.7",
+         "sz": "3.1836",
+         "oid": 604260010704,
+         "timestamp": 1794592608464,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.1836",
+         "tif": "Alo",
+         "cloid": "0x4e4e33144d79527ba79fb8235d0535a5"
+        },
+        {
+         "user": "0xd842ac3fe223fc514c6ca3f928a3c980d1b5100e",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.6",
+         "sz": "0.4773",
+         "oid": 604261091724,
+         "timestamp": 1794592700601,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.4773",
+         "tif": "Alo",
+         "cloid": "0x000001a19da0707e0000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.5",
+         "sz": "0.5768",
+         "oid": 604202554363,
+         "timestamp": 1794588783208,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ae466441"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.4",
+         "sz": "3.8398",
+         "oid": 604157667846,
+         "timestamp": 1794586352535,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b1bea0fe"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.3",
+         "sz": "5.715",
+         "oid": 604259036334,
+         "timestamp": 1794592522418,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.715",
+         "tif": "Alo",
+         "cloid": "0x27353296751030528ff112ffffffffff"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1487.3",
+         "sz": "1.6744",
+         "oid": 604262246588,
+         "timestamp": 1794592805523,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6744",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae4882a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1486.9",
+         "sz": "0.5768",
+         "oid": 604188777438,
+         "timestamp": 1794587961042,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b3ddc318"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1486.5",
+         "sz": "16.0686",
+         "oid": 604261597283,
+         "timestamp": 1794592745204,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "16.0686",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607063003585"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1486.3",
+         "sz": "3.8398",
+         "oid": 604157863225,
+         "timestamp": 1794586363211,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b012e7a6"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1486.2",
+         "sz": "3.3501",
+         "oid": 604262780669,
+         "timestamp": 1794592837819,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3501",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae7c82a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1485.7",
+         "sz": "0.5768",
+         "oid": 604195607450,
+         "timestamp": 1794588365184,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b5217652"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1485.7",
+         "sz": "3.8398",
+         "oid": 604199089943,
+         "timestamp": 1794588579343,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665aea635d2"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1485.0",
+         "sz": "3.8398",
+         "oid": 604177987698,
+         "timestamp": 1794587401738,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665afa533b8"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1484.4",
+         "sz": "3.8398",
+         "oid": 604211644101,
+         "timestamp": 1794589338047,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665afcbb467"
+        },
+        {
+         "user": "0x42d7ae81ed10618d7b308c5a92201de3b2c2803a",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1484.1",
+         "sz": "0.3369",
+         "oid": 604195552513,
+         "timestamp": 1794588361269,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3369",
+         "tif": "Alo",
+         "cloid": "0x0000000000000000040018dd68c370d3"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1483.8",
+         "sz": "3.8398",
+         "oid": 604196427083,
+         "timestamp": 1794588415288,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665a8d5ae15"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1481.5",
+         "sz": "4.3337",
+         "oid": 604262251692,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "4.3337",
+         "tif": "Alo",
+         "cloid": "0x16175961100082000000000012614535"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1481.0",
+         "sz": "0.05",
+         "oid": 595930409989,
+         "timestamp": 1793897995021,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "0.05",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1481.0",
+         "sz": "1.6756",
+         "oid": 604260037752,
+         "timestamp": 1794592609138,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6756",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae5882a00000000000000000"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1478.2",
+         "sz": "38.8211",
+         "oid": 604259776361,
+         "timestamp": 1794592589678,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "38.8211",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607014003576"
+        },
+        {
+         "user": "0x75530e85bc91136d467a2f84ceba1619dd4b1ac1",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1477.9",
+         "sz": "2.7065",
+         "oid": 604262447322,
+         "timestamp": 1794592816565,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "2.7065",
+         "tif": "Alo",
+         "cloid": "0x686c647001a1d4e05ac9000000000b13"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1477.8",
+         "sz": "3.3474",
+         "oid": 604229622996,
+         "timestamp": 1794590440907,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3474",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aaebc82a00000000000000000"
+        },
+        {
+         "user": "0xe9ffe7698f46f96f980f2877e18c43f5b4165903",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1474.8",
+         "sz": "10.0",
+         "oid": 604139004604,
+         "timestamp": 1794585459122,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "10.0",
+         "tif": "Gtc",
+         "cloid": "0x4d4b5232028745b98dcbedd77bdcef07"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1471.9",
+         "sz": "42.1036",
+         "oid": 604253991706,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607058003556"
+        },
+        {
+         "user": "0x927f000e0c9a74e6eb218a28ea387d75d4f631e5",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1471.3",
+         "sz": "0.5948",
+         "oid": 604099542722,
+         "timestamp": 1794583862525,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5948",
+         "tif": "Alo",
+         "cloid": "0x5749434bd9f4232e5d32709ef4186d6d"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1471.0",
+         "sz": "0.05",
+         "oid": 595764636133,
+         "timestamp": 1793892282842,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "0.05",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1468.9",
+         "sz": "6.5005",
+         "oid": 604262251691,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "6.5005",
+         "tif": "Alo",
+         "cloid": "0x16175961100082000000000012614536"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1463.7",
+         "sz": "42.1036",
+         "oid": 604253991647,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607055003554"
+        },
+        {
+         "user": "0xb98909dd9cf5a95fe7079ee5bb4698cdad72b05e",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1462.8",
+         "sz": "0.3418",
+         "oid": 604259441397,
+         "timestamp": 1794592561946,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3418",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x86c4e46e1e6177996ede8ad50149af10b17fe99d",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1456.4",
+         "sz": "33.9879",
+         "oid": 604260043697,
+         "timestamp": 1794592609413,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "33.9879",
+         "tif": "Gtc",
+         "cloid": "0xaaa3c93b24c6e83f144b693bd721a447"
+        },
+        {
+         "user": "0x249161f12ffea65f52f3b3c56592c92676357448",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1456.0",
+         "sz": "67.9945",
+         "oid": 604260085722,
+         "timestamp": 1794592612014,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "67.9945",
+         "tif": "Gtc",
+         "cloid": "0xaaa343613214e0b63f05b20cbddc7132"
+        },
+        {
+         "user": "0xe3a0d8e565159f5bea7ae719db0a4f058f6da0b4",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1454.6",
+         "sz": "25.1821",
+         "oid": 604099631824,
+         "timestamp": 1794583866705,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "25.1821",
+         "tif": "Alo",
+         "cloid": "0xaaa3232b468cc0a321cf2d180724beab"
+        },
+        {
+         "user": "0x22e79b99477ce72b85cb30ce2a54275dade0f166",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1453.9",
+         "sz": "1.7023",
+         "oid": 603972860719,
+         "timestamp": 1794577791276,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.7023",
+         "tif": "Alo",
+         "cloid": "0xaaa3b42f9f30f650dde2792c94f9ceb3"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1451.5",
+         "sz": "1.6701",
+         "oid": 604185808999,
+         "timestamp": 1794587798395,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6701",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aae6882a00000000000000000"
+        },
+        {
+         "user": "0x46a535c12cf8120791c3ec555cd667d0b79fb08e",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1451.0",
+         "sz": "34.1144",
+         "oid": 604260098076,
+         "timestamp": 1794592613330,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "34.1144",
+         "tif": "Gtc",
+         "cloid": "0xaaa30c3ecd15d2399dba73cb9e511970"
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1450.9",
+         "sz": "34.1167",
+         "oid": 604119004501,
+         "timestamp": 1794584651191,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "34.1167",
+         "tif": "Alo",
+         "cloid": "0xaaa3a80df473140a15cdd264e62ddf07"
+        },
+        {
+         "user": "0x9999999b009d061d4e6adb06b7feedafb2999999",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1450.1",
+         "sz": "0.038",
+         "oid": 604135644080,
+         "timestamp": 1794585307913,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.038",
+         "tif": "Alo",
+         "cloid": "0x00000000000000001a1d59ea8d600002"
+        },
+        {
+         "user": "0xcd92f653f6057f7d4ff2bcf1502af3dbd46932a4",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1450.0",
+         "sz": "0.031",
+         "oid": 603568799470,
+         "timestamp": 1794545281855,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.031",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1448.7",
+         "sz": "42.1036",
+         "oid": 604253991538,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607075003550"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1447.7",
+         "sz": "5.0104",
+         "oid": 604185809000,
+         "timestamp": 1794587798395,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.0104",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aaedc82a00000000000000000"
+        },
+        {
+         "user": "0xae8022eb8574711c09e266ff739092e58b98d5c1",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1446.2",
+         "sz": "13.691",
+         "oid": 604221075128,
+         "timestamp": 1794589905143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "13.691",
+         "tif": "Alo",
+         "cloid": "0xaaa3845bcb39eb939d67a1308f976ff6"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1446.2",
+         "sz": "9.7508",
+         "oid": 604262251690,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "9.7508",
+         "tif": "Alo",
+         "cloid": "0x16175961100082000000000012614537"
+        },
+        {
+         "user": "0xff98eed61892bf72b199782e67d88f22fd86702b",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1445.9",
+         "sz": "0.1037",
+         "oid": 604203626199,
+         "timestamp": 1794588838975,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1037",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1436.0",
+         "sz": "34.4707",
+         "oid": 604119021699,
+         "timestamp": 1794584651686,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "34.4707",
+         "tif": "Alo",
+         "cloid": "0xaaa32813fdcc2ae7f27d252e4dba554d"
+        },
+        {
+         "user": "0xb98909dd9cf5a95fe7079ee5bb4698cdad72b05e",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1433.0",
+         "sz": "0.3489",
+         "oid": 604259441399,
+         "timestamp": 1794592561946,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3489",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xae8022eb8574711c09e266ff739092e58b98d5c1",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1427.2",
+         "sz": "13.8733",
+         "oid": 604199280939,
+         "timestamp": 1794588592243,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "13.8733",
+         "tif": "Alo",
+         "cloid": "0xaaa3a6d6df45bb46fd5b99ca9ad51adb"
+        },
+        {
+         "user": "0x30d97bd441e064a18a0bf6e93a5a84e4eda97e39",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1427.0",
+         "sz": "0.1003",
+         "oid": 595876012414,
+         "timestamp": 1793895926607,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1003",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1424.8",
+         "sz": "34.7417",
+         "oid": 604119020159,
+         "timestamp": 1794584651686,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "34.7417",
+         "tif": "Alo",
+         "cloid": "0xaaa3242569de09e0d9a23dc5a228b29c"
+        },
+        {
+         "user": "0x30d97bd441e064a18a0bf6e93a5a84e4eda97e39",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1423.0",
+         "sz": "0.0506",
+         "oid": 597794386944,
+         "timestamp": 1794039834587,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0506",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x30d97bd441e064a18a0bf6e93a5a84e4eda97e39",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1422.2",
+         "sz": "0.1505",
+         "oid": 597796468231,
+         "timestamp": 1794040257025,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1505",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x30d97bd441e064a18a0bf6e93a5a84e4eda97e39",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1419.0",
+         "sz": "0.1015",
+         "oid": 597800821732,
+         "timestamp": 1794041130622,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1015",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xcbe9673768a6117752c1f7247b84340874123e77",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1414.9",
+         "sz": "0.0608",
+         "oid": 604259638573,
+         "timestamp": 1794592578254,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0608",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x22bf84f4dbf9df300e9090ffa6a8721d3a168749",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1412.7",
+         "sz": "0.0119",
+         "oid": 594642458004,
+         "timestamp": 1793808668112,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0119",
+         "tif": "Gtc",
+         "cloid": "0x007d2162d2b8e573b545513626b02983"
+        },
+        {
+         "user": "0x30d97bd441e064a18a0bf6e93a5a84e4eda97e39",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1403.0",
+         "sz": "0.1996",
+         "oid": 597801479933,
+         "timestamp": 1794041232892,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1996",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x35e0b7e376384aaa15213ddf07a45c6c15fec84c",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1380.2",
+         "sz": "0.8545",
+         "oid": 593984253281,
+         "timestamp": 1793765612477,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.8545",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xef2cf3b2883d7f098f25f83100bd3d4fcf662ac4",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1368.0",
+         "sz": "5.8626",
+         "oid": 594141095393,
+         "timestamp": 1793776830234,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.8626",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1353.0",
+         "sz": "0.0172",
+         "oid": 601115152102,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xdf9439b0b9c70e26d1d59fb58ee6b11abd5eb30d",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1320.0",
+         "sz": "3.342",
+         "oid": 589579148307,
+         "timestamp": 1793289929754,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.342",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1309.3",
+         "sz": "0.0172",
+         "oid": 601115152103,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1309.3",
+         "sz": "5.0104",
+         "oid": 604185809004,
+         "timestamp": 1794587798395,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.0104",
+         "tif": "Alo",
+         "cloid": "0x1a1d5c4aaefc82a00000000000000000"
+        },
+        {
+         "user": "0x7bbd632b9bb96dfe0416c8d6e5ca94bf7cef9193",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1309.0",
+         "sz": "2.4789",
+         "oid": 587099085837,
+         "timestamp": 1793091942517,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "2.4789",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1268.7",
+         "sz": "0.2253",
+         "oid": 590456514470,
+         "timestamp": 1793345876879,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.2253",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1265.7",
+         "sz": "0.0172",
+         "oid": 601115152104,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1222.0",
+         "sz": "0.0172",
+         "oid": 601115152105,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1178.3",
+         "sz": "0.0172",
+         "oid": 601115152106,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1134.7",
+         "sz": "0.0172",
+         "oid": 601115152107,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1091.0",
+         "sz": "0.0172",
+         "oid": 601115152108,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1047.3",
+         "sz": "0.0172",
+         "oid": 601115152109,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1003.7",
+         "sz": "0.0172",
+         "oid": 601115152110,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x2cf6a409982f6ded28d2d5ca01e0e2bec038d665",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "960.0",
+         "sz": "0.0172",
+         "oid": 601115152111,
+         "timestamp": 1794350945441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0172",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x36fc59539cb6114d6a5079c4e73b3d9026d73c75",
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "759.15",
+         "sz": "0.7437",
+         "oid": 603827312198,
+         "timestamp": 1794565194430,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.7437",
+         "tif": "Alo",
+         "cloid": null
+        }
+       ],
+       [
+        {
+         "user": "0x4e60e3a4a32d63d245aa4e4ce304b4254b088f95",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.1",
+         "sz": "0.6697",
+         "oid": 604262521352,
+         "timestamp": 1794592819983,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.6697",
+         "tif": "Alo",
+         "cloid": "0x4c1b190000000000d3ad010000000000"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.1",
+         "sz": "0.1589",
+         "oid": 604262591226,
+         "timestamp": 1794592824410,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1589",
+         "tif": "Alo",
+         "cloid": "0x000001a19da26a020000000000000000"
+        },
+        {
+         "user": "0xd842ac3fe223fc514c6ca3f928a3c980d1b5100e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.1",
+         "sz": "0.1589",
+         "oid": 604262591236,
+         "timestamp": 1794592824410,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1589",
+         "tif": "Alo",
+         "cloid": "0x000001a19da074140000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.2",
+         "sz": "3.8398",
+         "oid": 604262239244,
+         "timestamp": 1794592805314,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b55e26ac"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.2",
+         "sz": "0.1588",
+         "oid": 604262242606,
+         "timestamp": 1794592805441,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1588",
+         "tif": "Alo",
+         "cloid": "0x000001a19da2684c0000000000000000"
+        },
+        {
+         "user": "0xd842ac3fe223fc514c6ca3f928a3c980d1b5100e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.2",
+         "sz": "0.1588",
+         "oid": 604262250093,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1588",
+         "tif": "Alo",
+         "cloid": "0x000001a19da072e30000000000000000"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.2",
+         "sz": "3.3485",
+         "oid": 604262866149,
+         "timestamp": 1794592845343,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3485",
+         "tif": "Alo",
+         "cloid": "0x62fc0f87f7204fea8dc5680e91d5cc24"
+        },
+        {
+         "user": "0x4e60e3a4a32d63d245aa4e4ce304b4254b088f95",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.3",
+         "sz": "0.6697",
+         "oid": 604262040135,
+         "timestamp": 1794592790650,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.6697",
+         "tif": "Alo",
+         "cloid": "0x0d1a190000000000d3ad010000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.3",
+         "sz": "0.5768",
+         "oid": 604262692977,
+         "timestamp": 1794592830971,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665adbde44b"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.4",
+         "sz": "0.1589",
+         "oid": 604261640762,
+         "timestamp": 1794592749676,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1589",
+         "tif": "Alo",
+         "cloid": "0x000001a19da265ef0000000000000000"
+        },
+        {
+         "user": "0x8eac106542b470552693316425481faba8ed4091",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.4",
+         "sz": "2.6784",
+         "oid": 604262823020,
+         "timestamp": 1794592842167,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "2.6784",
+         "tif": "Alo",
+         "cloid": "0x0000000000000000000001a1d591bba4"
+        },
+        {
+         "user": "0x4e60e3a4a32d63d245aa4e4ce304b4254b088f95",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.5",
+         "sz": "0.6696",
+         "oid": 604262796872,
+         "timestamp": 1794592839235,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.6696",
+         "tif": "Alo",
+         "cloid": "0x751c190000000000d3ad010000000000"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.6",
+         "sz": "0.1589",
+         "oid": 604261570227,
+         "timestamp": 1794592742666,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1589",
+         "tif": "Alo",
+         "cloid": "0x000001a19da265c80000000000000000"
+        },
+        {
+         "user": "0xd842ac3fe223fc514c6ca3f928a3c980d1b5100e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.6",
+         "sz": "0.1589",
+         "oid": 604261570371,
+         "timestamp": 1794592742666,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1589",
+         "tif": "Alo",
+         "cloid": "0x000001a19da071650000000000000000"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.6",
+         "sz": "3.3476",
+         "oid": 604262690354,
+         "timestamp": 1794592830907,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3476",
+         "tif": "Alo",
+         "cloid": "0xcfcc98d5da7e465c93f81f5feb68c7cf"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.6",
+         "sz": "1.6739",
+         "oid": 604262785724,
+         "timestamp": 1794592838222,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6739",
+         "tif": "Alo",
+         "cloid": "0x27353296847237120ff11fffffffffff"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.7",
+         "sz": "3.3473",
+         "oid": 604262515223,
+         "timestamp": 1794592819453,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3473",
+         "tif": "Alo",
+         "cloid": "0xeb5c1cc246154b688a36ba0892bacb47"
+        },
+        {
+         "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.7",
+         "sz": "12.8906",
+         "oid": 604262808842,
+         "timestamp": 1794592840611,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8906",
+         "tif": "Alo",
+         "cloid": "0x61652043cc094268ba6ba262133ac5df"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.8",
+         "sz": "1.6736",
+         "oid": 604262519689,
+         "timestamp": 1794592819788,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6736",
+         "tif": "Alo",
+         "cloid": "0x27353296840304640ff11fffffffffff"
+        },
+        {
+         "user": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.8",
+         "sz": "1.5432",
+         "oid": 604262524964,
+         "timestamp": 1794592820255,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.5432",
+         "tif": "Alo",
+         "cloid": "0xd40b04d143365ff18ab5904790c750e8"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.9",
+         "sz": "0.5768",
+         "oid": 604262040254,
+         "timestamp": 1794592790650,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b42896f9"
+        },
+        {
+         "user": "0x9c70d39a75f55ef8ae41af10292a1c915e3c4323",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.9",
+         "sz": "1.058",
+         "oid": 604262590125,
+         "timestamp": 1794592824346,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.058",
+         "tif": "Alo",
+         "cloid": "0x000000000000000018e7786b6918574e"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.0",
+         "sz": "3.8398",
+         "oid": 604258870605,
+         "timestamp": 1794592508283,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b2442c82"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.1",
+         "sz": "1.6732",
+         "oid": 604262493507,
+         "timestamp": 1794592818228,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6732",
+         "tif": "Alo",
+         "cloid": "0x27353296839563520ff14fffffffffff"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.2",
+         "sz": "1.6731",
+         "oid": 604262688765,
+         "timestamp": 1794592830907,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6731",
+         "tif": "Alo",
+         "cloid": "0x27353296844831232ff14fffffffffff"
+        },
+        {
+         "user": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.3",
+         "sz": "3.346",
+         "oid": 604262074965,
+         "timestamp": 1794592795293,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.346",
+         "tif": "Alo",
+         "cloid": "0x4ab400b255bc4cb69d6a1daad19426d0"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.4",
+         "sz": "4.2155",
+         "oid": 604262806358,
+         "timestamp": 1794592840350,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "4.2155",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607094003591"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.5",
+         "sz": "0.5768",
+         "oid": 604258865230,
+         "timestamp": 1794592508131,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ad89873c"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.5",
+         "sz": "7.0295",
+         "oid": 604262787740,
+         "timestamp": 1794592838306,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "7.0295",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607033003590"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.6",
+         "sz": "3.8398",
+         "oid": 604258714385,
+         "timestamp": 1794592498649,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665af76f16e"
+        },
+        {
+         "user": "0x9dd630d4f33bc3ef595481f9ca170e0601804d68",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.6",
+         "sz": "0.0074",
+         "oid": 604262105510,
+         "timestamp": 1794592800148,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0074",
+         "tif": "Alo",
+         "cloid": "0xdb43ec0100000000000000000000093a"
+        },
+        {
+         "user": "0x6ba2ad09aa6629a423b59b71f3564d84ce66c001",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.6",
+         "sz": "0.3538",
+         "oid": 604262281299,
+         "timestamp": 1794592806924,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3538",
+         "tif": "Alo",
+         "cloid": "0x1096bb8f3329cbb79595404d41bd6fff"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1494.8",
+         "sz": "1.6725",
+         "oid": 604261581781,
+         "timestamp": 1794592743855,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6725",
+         "tif": "Alo",
+         "cloid": "0x27353296814811136ff14fffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.1",
+         "sz": "0.5768",
+         "oid": 604258708756,
+         "timestamp": 1794592497823,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ac11f624"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.2",
+         "sz": "3.8398",
+         "oid": 604257884533,
+         "timestamp": 1794592414407,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b36998ee"
+        },
+        {
+         "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.2",
+         "sz": "12.8893",
+         "oid": 604262377054,
+         "timestamp": 1794592812031,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8893",
+         "tif": "Alo",
+         "cloid": "0x5ccbbcb41a724dccb74f778942fa798e"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.2",
+         "sz": "0.2155",
+         "oid": 604262807864,
+         "timestamp": 1794592840546,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.2155",
+         "tif": "Alo",
+         "cloid": "0x16175961100082010000000012614556"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.4",
+         "sz": "3.3436",
+         "oid": 604261741900,
+         "timestamp": 1794592759668,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3436",
+         "tif": "Alo",
+         "cloid": "0x27353296818308864ff15fffffffffff"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.6",
+         "sz": "0.1583",
+         "oid": 604257478934,
+         "timestamp": 1794592380385,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1583",
+         "tif": "Alo",
+         "cloid": "0x000001a19da260860000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.7",
+         "sz": "0.5768",
+         "oid": 604257756786,
+         "timestamp": 1794592401872,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665a76098fd"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.7",
+         "sz": "3.3498",
+         "oid": 604262461616,
+         "timestamp": 1794592817019,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3498",
+         "tif": "Alo",
+         "cloid": "0x343ab8955d4c82a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1495.8",
+         "sz": "3.8398",
+         "oid": 604256740326,
+         "timestamp": 1794592316376,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ae9fad84"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.0",
+         "sz": "3.3424",
+         "oid": 604261558896,
+         "timestamp": 1794592741645,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3424",
+         "tif": "Alo",
+         "cloid": "0x27353296814329856ff18fffffffffff"
+        },
+        {
+         "user": "0xd3342d3b1eaa000fce4ffbce9b2a16955af55643",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.1",
+         "sz": "6.6883",
+         "oid": 604261559255,
+         "timestamp": 1794592741645,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "6.6883",
+         "tif": "Alo",
+         "cloid": "0xfe14e90eaff15cc89423bdb98c363f70"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.2",
+         "sz": "3.3418",
+         "oid": 604262103730,
+         "timestamp": 1794592799850,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3418",
+         "tif": "Alo",
+         "cloid": "0x27353296828403968ff18fffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.3",
+         "sz": "0.5768",
+         "oid": 604256740311,
+         "timestamp": 1794592316376,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b69d8c55"
+        },
+        {
+         "user": "0xcd7f60e9437ece5f14cd8860401fc86ba99a3216",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.3",
+         "sz": "3.1771",
+         "oid": 604260010349,
+         "timestamp": 1794592608464,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.1771",
+         "tif": "Alo",
+         "cloid": "0x7326b90290ee5a03a409d652c746c031"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.4",
+         "sz": "3.8398",
+         "oid": 604224105457,
+         "timestamp": 1794590101642,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b5f31063"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.5",
+         "sz": "0.8619",
+         "oid": 604262251688,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.8619",
+         "tif": "Alo",
+         "cloid": "0x16175961100082010000000012614539"
+        },
+        {
+         "user": "0xd842ac3fe223fc514c6ca3f928a3c980d1b5100e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.6",
+         "sz": "0.477",
+         "oid": 604261553422,
+         "timestamp": 1794592741247,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.477",
+         "tif": "Alo",
+         "cloid": "0x000001a19da070800000000000000000"
+        },
+        {
+         "user": "0x89f76594c34cfc4a75ce92db7caaad980e210a0a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.6",
+         "sz": "0.477",
+         "oid": 604261561316,
+         "timestamp": 1794592741776,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.477",
+         "tif": "Alo",
+         "cloid": "0x000001a19da265c50000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1496.9",
+         "sz": "0.5768",
+         "oid": 604224079823,
+         "timestamp": 1794590100756,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b557bfac"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1497.0",
+         "sz": "3.8398",
+         "oid": 604223892629,
+         "timestamp": 1794590084356,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665acb172ce"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1497.0",
+         "sz": "5.6783",
+         "oid": 604261558897,
+         "timestamp": 1794592741645,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.6783",
+         "tif": "Alo",
+         "cloid": "0x27353296814330112ff19fffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1497.5",
+         "sz": "0.5768",
+         "oid": 604223881759,
+         "timestamp": 1794590083965,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b3dd62b8"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1497.6",
+         "sz": "3.8398",
+         "oid": 604185219386,
+         "timestamp": 1794587771027,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665aa4dc98a"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.1",
+         "sz": "3.3496",
+         "oid": 604259841765,
+         "timestamp": 1794592595422,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.3496",
+         "tif": "Alo",
+         "cloid": "0x343ab8955d0c82a00000000000000000"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.2",
+         "sz": "0.5768",
+         "oid": 604184106269,
+         "timestamp": 1794587713905,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b691120c"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.3",
+         "sz": "3.8398",
+         "oid": 604181466714,
+         "timestamp": 1794587573702,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b39a63bb"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.4",
+         "sz": "5.6727",
+         "oid": 604261188464,
+         "timestamp": 1794592708158,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.6727",
+         "tif": "Alo",
+         "cloid": "0x27353296806303744ff112ffffffffff"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.7",
+         "sz": "16.07",
+         "oid": 604261559591,
+         "timestamp": 1794592741645,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "16.07",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607076003583"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.7",
+         "sz": "5.6716",
+         "oid": 604262688766,
+         "timestamp": 1794592830907,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.6716",
+         "tif": "Alo",
+         "cloid": "0x27353296844831488ff112ffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.8",
+         "sz": "0.5768",
+         "oid": 604181466716,
+         "timestamp": 1794587573702,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b3a9b31a"
+        },
+        {
+         "user": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.8",
+         "sz": "5.6715",
+         "oid": 604262809145,
+         "timestamp": 1794592840677,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.6715",
+         "tif": "Alo",
+         "cloid": "0x27353296847870464ff112ffffffffff"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1498.9",
+         "sz": "3.8398",
+         "oid": 604181117437,
+         "timestamp": 1794587554820,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665aeca3efa"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1499.5",
+         "sz": "3.8398",
+         "oid": 604179767882,
+         "timestamp": 1794587487220,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b06ada8d"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1499.6",
+         "sz": "0.5768",
+         "oid": 604181117404,
+         "timestamp": 1794587554820,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b352ec7b"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1500.1",
+         "sz": "3.8398",
+         "oid": 604177977322,
+         "timestamp": 1794587401206,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b65cec29"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1500.2",
+         "sz": "0.5768",
+         "oid": 604223892168,
+         "timestamp": 1794590084356,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ad71e0e4"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1500.8",
+         "sz": "3.8398",
+         "oid": 604177938929,
+         "timestamp": 1794587398975,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ad4d1556"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1500.8",
+         "sz": "0.5768",
+         "oid": 604215742279,
+         "timestamp": 1794589578275,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b4f13523"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1501.4",
+         "sz": "4.3096",
+         "oid": 604262251687,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "4.3096",
+         "tif": "Alo",
+         "cloid": "0x16175961100082010000000012614540"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1501.5",
+         "sz": "3.8398",
+         "oid": 604158059427,
+         "timestamp": 1794586372871,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b2239278"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1502.0",
+         "sz": "0.5768",
+         "oid": 604216514379,
+         "timestamp": 1794589621131,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b1d6c9b6"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1502.4",
+         "sz": "3.8398",
+         "oid": 604157667842,
+         "timestamp": 1794586352535,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b51bf582"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1503.2",
+         "sz": "0.5768",
+         "oid": 604216515958,
+         "timestamp": 1794589621131,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665ae39c847"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1503.6",
+         "sz": "3.8398",
+         "oid": 604217853805,
+         "timestamp": 1794589701756,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b01e3854"
+        },
+        {
+         "user": "0x42d7ae81ed10618d7b308c5a92201de3b2c2803a",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1504.2",
+         "sz": "0.3324",
+         "oid": 604195579014,
+         "timestamp": 1794588362773,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3324",
+         "tif": "Alo",
+         "cloid": "0x0000000000000000040018dd68c370e6"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1504.4",
+         "sz": "0.5768",
+         "oid": 604217566626,
+         "timestamp": 1794589683716,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5768",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b6e30405"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1504.8",
+         "sz": "3.8398",
+         "oid": 604219445379,
+         "timestamp": 1794589803240,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665b4e8c99c"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1505.1",
+         "sz": "38.8229",
+         "oid": 604259816072,
+         "timestamp": 1794592593070,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "38.8229",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607093003577"
+        },
+        {
+         "user": "0xce975678a14f17a15c946b95704744cd7c677e78",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1506.0",
+         "sz": "3.8398",
+         "oid": 604223691852,
+         "timestamp": 1794590075159,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.8398",
+         "tif": "Alo",
+         "cloid": "0x000000000000000013500665a9fec804"
+        },
+        {
+         "user": "0x75530e85bc91136d467a2f84ceba1619dd4b1ac1",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1507.9",
+         "sz": "2.6526",
+         "oid": 604262447323,
+         "timestamp": 1794592816565,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "2.6526",
+         "tif": "Alo",
+         "cloid": "0x686c647001a1d4e05ac9000000000b14"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1509.0",
+         "sz": "3.348",
+         "oid": 604258895538,
+         "timestamp": 1794592509578,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "3.348",
+         "tif": "Alo",
+         "cloid": "0x343ab8955d8c82a00000000000000000"
+        },
+        {
+         "user": "0xe9ffe7698f46f96f980f2877e18c43f5b4165903",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1511.7",
+         "sz": "10.0",
+         "oid": 604139032952,
+         "timestamp": 1794585459987,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "10.0",
+         "tif": "Gtc",
+         "cloid": "0x4d4b523201944021baa75e9d91ada8e0"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1515.3",
+         "sz": "42.1036",
+         "oid": 604253991894,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607018003557"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1515.6",
+         "sz": "6.4645",
+         "oid": 604262251686,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "6.4645",
+         "tif": "Alo",
+         "cloid": "0x16175961100082010000000012614541"
+        },
+        {
+         "user": "0x927f000e0c9a74e6eb218a28ea387d75d4f631e5",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1520.4",
+         "sz": "0.5948",
+         "oid": 604230014800,
+         "timestamp": 1794590465175,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.5948",
+         "tif": "Alo",
+         "cloid": "0x5749434b666839b94ff7ccaa4ac72115"
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1523.5",
+         "sz": "42.1036",
+         "oid": 604253991602,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607035003555"
+        },
+        {
+         "user": "0xb98909dd9cf5a95fe7079ee5bb4698cdad72b05e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1523.6",
+         "sz": "0.3281",
+         "oid": 604259441398,
+         "timestamp": 1794592561946,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3281",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x6809111be108b5f2fc57ac50799039af8ee14f8f",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1530.6",
+         "sz": "1.7107",
+         "oid": 604230907522,
+         "timestamp": 1794590518375,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.7107",
+         "tif": "Alo",
+         "cloid": "0xaaa36af225282c546f0bec2b43adf431"
+        },
+        {
+         "user": "0x249161f12ffea65f52f3b3c56592c92676357448",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1531.0",
+         "sz": "64.6636",
+         "oid": 604216598903,
+         "timestamp": 1794589625927,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "64.6636",
+         "tif": "Gtc",
+         "cloid": "0xaaa351b3facdc1ab69ce8c20b0ac756a"
+        },
+        {
+         "user": "0x86c4e46e1e6177996ede8ad50149af10b17fe99d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1531.0",
+         "sz": "32.3318",
+         "oid": 604216609278,
+         "timestamp": 1794589626510,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "32.3318",
+         "tif": "Gtc",
+         "cloid": "0xaaa3ca8e2e0246dad74aaa8d818a2dba"
+        },
+        {
+         "user": "0x46a535c12cf8120791c3ec555cd667d0b79fb08e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1532.5",
+         "sz": "32.3001",
+         "oid": 604238106125,
+         "timestamp": 1794591012155,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "32.3001",
+         "tif": "Gtc",
+         "cloid": "0xaaa3c52186191cf7f6a870d8ad1c2701"
+        },
+        {
+         "user": "0xe3a0d8e565159f5bea7ae719db0a4f058f6da0b4",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1534.8",
+         "sz": "23.8663",
+         "oid": 604193191289,
+         "timestamp": 1794588214532,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "23.8663",
+         "tif": "Alo",
+         "cloid": "0xaaa3aca12d514732c613a8dd832cf2b4"
+        },
+        {
+         "user": "0xff98eed61892bf72b199782e67d88f22fd86702b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1535.4",
+         "sz": "0.0977",
+         "oid": 604203626200,
+         "timestamp": 1794588838975,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0977",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x5a209e55c592687bb3f105f2f645c09238612d1b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1538.5",
+         "sz": "42.1036",
+         "oid": 604253991670,
+         "timestamp": 1794592071397,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "42.1036",
+         "tif": "Alo",
+         "cloid": "0x00000000000000174840607074003552"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1539.0",
+         "sz": "0.1",
+         "oid": 603646519501,
+         "timestamp": 1794550169086,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x22e79b99477ce72b85cb30ce2a54275dade0f166",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1539.0",
+         "sz": "1.6081",
+         "oid": 604196048165,
+         "timestamp": 1794588392298,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "1.6081",
+         "tif": "Alo",
+         "cloid": "0xaaa31f30905f61651c3148a6574a619b"
+        },
+        {
+         "user": "0x9999999b009d061d4e6adb06b7feedafb2999999",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1539.9",
+         "sz": "0.0358",
+         "oid": 604135644081,
+         "timestamp": 1794585307913,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0358",
+         "tif": "Alo",
+         "cloid": "0x00000000000000001a1d59ea8d600003"
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1541.1",
+         "sz": "32.1199",
+         "oid": 604119895113,
+         "timestamp": 1794584689941,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "32.1199",
+         "tif": "Alo",
+         "cloid": "0xaaa35d7d4775bbbf251a57e9032d0dc9"
+        },
+        {
+         "user": "0xf36c562be0598b8ce109998b6aa2d53ffcd8316b",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1544.6",
+         "sz": "9.6967",
+         "oid": 604262251685,
+         "timestamp": 1794592805715,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "9.6967",
+         "tif": "Alo",
+         "cloid": "0x16175961100082010000000012614542"
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1546.0",
+         "sz": "5.0104",
+         "oid": 604185809001,
+         "timestamp": 1794587798395,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.0104",
+         "tif": "Alo",
+         "cloid": "0x343ab8955dcc82a00000000000000000"
+        },
+        {
+         "user": "0xae8022eb8574711c09e266ff739092e58b98d5c1",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1547.9",
+         "sz": "12.7915",
+         "oid": 604195395564,
+         "timestamp": 1794588348766,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.7915",
+         "tif": "Alo",
+         "cloid": "0xaaa30bb14acb3f61d985072138ab247b"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1549.0",
+         "sz": "0.1",
+         "oid": 603646626895,
+         "timestamp": 1794550174454,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xb98909dd9cf5a95fe7079ee5bb4698cdad72b05e",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1553.4",
+         "sz": "0.3218",
+         "oid": 604259441400,
+         "timestamp": 1794592561946,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.3218",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1555.5",
+         "sz": "31.8225",
+         "oid": 604168686119,
+         "timestamp": 1794586894803,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "31.8225",
+         "tif": "Alo",
+         "cloid": "0xaaa32ac6fec2a86b6254d283c9533a8b"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1559.0",
+         "sz": "0.1",
+         "oid": 603646700954,
+         "timestamp": 1794550178694,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xae8022eb8574711c09e266ff739092e58b98d5c1",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1561.8",
+         "sz": "12.6776",
+         "oid": 604196929465,
+         "timestamp": 1794588444470,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.6776",
+         "tif": "Alo",
+         "cloid": "0xaaa3590f11d8f02313fcbf34ec05a05a"
+        },
+        {
+         "user": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1567.3",
+         "sz": "31.5829",
+         "oid": 604119895114,
+         "timestamp": 1794584689941,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "31.5829",
+         "tif": "Alo",
+         "cloid": "0xaaa3ddef94faed9fdc438610fdbab99a"
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1569.6",
+         "sz": "0.05",
+         "oid": 603646794420,
+         "timestamp": 1794550184249,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.05",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xcbe9673768a6117752c1f7247b84340874123e77",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1571.1",
+         "sz": "0.0548",
+         "oid": 604259638574,
+         "timestamp": 1794592578254,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0548",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0x9ec9286ba955cf03fae80513b063d20f33d52a38",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1588.0",
+         "sz": "0.05",
+         "oid": 599723122927,
+         "timestamp": 1794240558976,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.05",
+         "tif": "Alo",
+         "cloid": null
+        },
+        {
+         "user": "0xfaf57b88193a66e59220fddefc4093c31b74a6a5",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1620.2",
+         "sz": "0.0191",
+         "oid": 594476594893,
+         "timestamp": 1793802923215,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "0.0191",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x132d9ef4010ab83832be8104c261e6e918455e4d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1632.9",
+         "sz": "0.1234",
+         "oid": 586764409515,
+         "timestamp": 1793060164675,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1234",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xfaf57b88193a66e59220fddefc4093c31b74a6a5",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1670.3",
+         "sz": "0.0185",
+         "oid": 595036238902,
+         "timestamp": 1793841195488,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "0.0185",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x25773676902085225ae5751075e4161369334897",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1684.5",
+         "sz": "5.0104",
+         "oid": 604185809005,
+         "timestamp": 1794587798395,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "5.0104",
+         "tif": "Alo",
+         "cloid": "0x343ab8955e0c82a00000000000000000"
+        },
+        {
+         "user": "0x132d9ef4010ab83832be8104c261e6e918455e4d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1704.1",
+         "sz": "0.1205",
+         "oid": 586764323698,
+         "timestamp": 1793060159177,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1205",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xfaf57b88193a66e59220fddefc4093c31b74a6a5",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1721.9",
+         "sz": "0.018",
+         "oid": 599686881507,
+         "timestamp": 1794238610516,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "0.018",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1742.0",
+         "sz": "0.006",
+         "oid": 571753078838,
+         "timestamp": 1791785210755,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1748.4",
+         "sz": "0.006",
+         "oid": 571752814440,
+         "timestamp": 1791785189219,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1755.7",
+         "sz": "0.006",
+         "oid": 571750356432,
+         "timestamp": 1791784988031,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1763.8",
+         "sz": "0.006",
+         "oid": 571749983802,
+         "timestamp": 1791784955838,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1769.8",
+         "sz": "0.006",
+         "oid": 571750200577,
+         "timestamp": 1791784975224,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x9ea98d75aef6b8933b6fe5e0a1db27b691b7ffa3",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1772.0",
+         "sz": "1.5",
+         "oid": 594103649142,
+         "timestamp": 1793773678251,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": true,
+         "orderType": "Limit",
+         "origSz": "1.5",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1775.8",
+         "sz": "0.006",
+         "oid": 563255492057,
+         "timestamp": 1790929941655,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x132d9ef4010ab83832be8104c261e6e918455e4d",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1779.0",
+         "sz": "0.1757",
+         "oid": 586764274110,
+         "timestamp": 1793060154085,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.1757",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1783.4",
+         "sz": "0.006",
+         "oid": 571750425247,
+         "timestamp": 1791784995330,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1792.0",
+         "sz": "0.006",
+         "oid": 571750147331,
+         "timestamp": 1791784969064,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1798.5",
+         "sz": "0.006",
+         "oid": 566738633936,
+         "timestamp": 1791293172034,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1806.4",
+         "sz": "0.006",
+         "oid": 563254970854,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1814.6",
+         "sz": "0.006",
+         "oid": 563254970855,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1822.8",
+         "sz": "0.006",
+         "oid": 563254970856,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1831.0",
+         "sz": "0.006",
+         "oid": 563254970857,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1839.2",
+         "sz": "0.006",
+         "oid": 563254970858,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1847.4",
+         "sz": "0.006",
+         "oid": 563254970859,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1855.6",
+         "sz": "0.006",
+         "oid": 563254970860,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1861.4",
+         "sz": "0.0138",
+         "oid": 541196126437,
+         "timestamp": 1789042989208,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0138",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1863.8",
+         "sz": "0.006",
+         "oid": 563254970861,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1872.1",
+         "sz": "0.006",
+         "oid": 563254970862,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1880.3",
+         "sz": "0.006",
+         "oid": 563254970863,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1888.5",
+         "sz": "0.006",
+         "oid": 563254970864,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1896.0",
+         "sz": "0.006",
+         "oid": 568382027176,
+         "timestamp": 1791439850633,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1898.6",
+         "sz": "0.0135",
+         "oid": 541125101488,
+         "timestamp": 1789036480780,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0135",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1904.9",
+         "sz": "0.006",
+         "oid": 563254970866,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1913.9",
+         "sz": "0.006",
+         "oid": 568382149433,
+         "timestamp": 1791439861543,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1921.3",
+         "sz": "0.006",
+         "oid": 563254970868,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1929.5",
+         "sz": "0.006",
+         "oid": 563254970869,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1936.6",
+         "sz": "0.0089",
+         "oid": 525538329940,
+         "timestamp": 1787604133689,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0089",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1937.7",
+         "sz": "0.006",
+         "oid": 563254970870,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1945.9",
+         "sz": "0.006",
+         "oid": 563254970871,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1954.1",
+         "sz": "0.006",
+         "oid": 563254970872,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1962.3",
+         "sz": "0.006",
+         "oid": 563254970873,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1970.5",
+         "sz": "0.006",
+         "oid": 563254970874,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1975.3",
+         "sz": "0.0097",
+         "oid": 533731862298,
+         "timestamp": 1788332644436,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0097",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1978.7",
+         "sz": "0.006",
+         "oid": 563254970875,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1986.9",
+         "sz": "0.006",
+         "oid": 563254970876,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1995.1",
+         "sz": "0.006",
+         "oid": 563254970877,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2003.3",
+         "sz": "0.006",
+         "oid": 563254970878,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2011.5",
+         "sz": "0.006",
+         "oid": 563254970879,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2014.8",
+         "sz": "0.0095",
+         "oid": 534684788350,
+         "timestamp": 1788413907792,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0095",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2019.7",
+         "sz": "0.006",
+         "oid": 563254970880,
+         "timestamp": 1790929901143,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x3d094564eab2360048f2034cf51da3dd668a9aa0",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2028.1",
+         "sz": "0.006",
+         "oid": 569844985752,
+         "timestamp": 1791555135618,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.006",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0xaa9caecf3ea0a42fa1dde0e202825b67117ab068",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "2055.1",
+         "sz": "0.0095",
+         "oid": 534686187118,
+         "timestamp": 1788414015933,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.0095",
+         "tif": "Gtc",
+         "cloid": null
+        },
+        {
+         "user": "0x36fc59539cb6114d6a5079c4e73b3d9026d73c75",
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "4554.9",
+         "sz": "0.124",
+         "oid": 603827312199,
+         "timestamp": 1794565194430,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "0.124",
+         "tif": "Alo",
+         "cloid": null
+        }
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "l4": {
+    "after": null
+   },
+   "subscription": {
+    "type": "untriggeredOrders",
+    "coin": "W"
+   },
+   "message": {
+    "channel": "untriggeredOrders",
+    "data": {
+     "coin": "W",
+     "time": 1794592851373,
+     "height": 1220034960,
+     "orders": [
+      [
+       "0x063cd4a8b08c0287b2ebbb69f9c67e84d989367a",
+       {
+        "coin": "W",
+        "side": "A",
+        "limitPx": "0.00691",
+        "sz": "337313.5",
+        "oid": 604093207316,
+        "timestamp": 1794583600761,
+        "triggerCondition": "Price below 0.00922",
+        "isTrigger": true,
+        "triggerPx": "0.00922",
+        "isPositionTpsl": false,
+        "reduceOnly": true,
+        "orderType": "Stop Limit",
+        "origSz": "337313.5",
+        "tif": null,
+        "cloid": "0x0100000000000000003fc1a48c157cf0"
+       }
+      ],
+      [
+       "0x063cd4a8b08c0287b2ebbb69f9c67e84d989367a",
+       {
+        "coin": "W",
+        "side": "B",
+        "limitPx": "0.01329",
+        "sz": "324416.7",
+        "oid": 604259262501,
+        "timestamp": 1794592544968,
+        "triggerCondition": "Price above 0.01063",
+        "isTrigger": true,
+        "triggerPx": "0.01063",
+        "isPositionTpsl": false,
+        "reduceOnly": true,
+        "orderType": "Stop Limit",
+        "origSz": "324416.7",
+        "tif": null,
+        "cloid": "0x0100000000000000003fc1b95f41a77c"
+       }
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "l4": {
+    "after": 9
+   },
+   "subscription": {
+    "type": "l4Book",
+    "coin": "xyz:PLATINUM"
+   },
+   "message": {
+    "channel": "l4Book",
+    "data": {
+     "Updates": {
+      "time": 1794592852076,
+      "height": 1220034970,
+      "order_statuses": [
+       {
+        "time": "2026-11-13T18:00:52.076525208",
+        "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+        "status": "canceled",
+        "order": {
+         "coin": "xyz:PLATINUM",
+         "side": "A",
+         "limitPx": "1493.7",
+         "sz": "12.8906",
+         "oid": 604262808842,
+         "timestamp": 1794592840611,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8906",
+         "tif": "Alo",
+         "cloid": "0x61652043cc094268ba6ba262133ac5df"
+        }
+       },
+       {
+        "time": "2026-11-13T18:00:52.076525208",
+        "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+        "status": "canceled",
+        "order": {
+         "coin": "xyz:PLATINUM",
+         "side": "B",
+         "limitPx": "1491.8",
+         "sz": "12.8928",
+         "oid": 604262808841,
+         "timestamp": 1794592840611,
+         "triggerCondition": "N/A",
+         "isTrigger": false,
+         "triggerPx": "0.0",
+         "isPositionTpsl": false,
+         "reduceOnly": false,
+         "orderType": "Limit",
+         "origSz": "12.8928",
+         "tif": "Alo",
+         "cloid": "0xc7b223d01f274d3e89018fc74d84c6b4"
+        }
+       }
+      ],
+      "book_diffs": [
+       {
+        "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+        "oid": 604262808842,
+        "coin": "xyz:PLATINUM",
+        "side": "A",
+        "px": "1493.7",
+        "raw_book_diff": "remove"
+       },
+       {
+        "user": "0xbeccae9ffcb69e9d42a1d4e744abf8056149562d",
+        "oid": 604262808841,
+        "coin": "xyz:PLATINUM",
+        "side": "B",
+        "px": "1491.8",
+        "raw_book_diff": "remove"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book": {
+    "coin": "ETH",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "3000.0",
+      "1.0",
+      1
+     ],
+     [
+      "2999.5",
+      "1.1",
+      2
+     ],
+     [
+      "2999.0",
+      "1.2",
+      3
+     ],
+     [
+      "2998.5",
+      "1.3",
+      1
+     ],
+     [
+      "2998.0",
+      "1.4",
+      2
+     ],
+     [
+      "2997.5",
+      "1.5",
+      3
+     ],
+     [
+      "2997.0",
+      "1.6",
+      1
+     ],
+     [
+      "2996.5",
+      "1.7",
+      2
+     ],
+     [
+      "2996.0",
+      "1.8",
+      3
+     ],
+     [
+      "2995.5",
+      "1.9",
+      1
+     ],
+     [
+      "2995.0",
+      "2.0",
+      2
+     ],
+     [
+      "2994.5",
+      "2.1",
+      3
+     ],
+     [
+      "2994.0",
+      "2.2",
+      1
+     ],
+     [
+      "2993.5",
+      "2.3",
+      2
+     ],
+     [
+      "2993.0",
+      "2.4",
+      3
+     ],
+     [
+      "2992.5",
+      "2.5",
+      1
+     ],
+     [
+      "2992.0",
+      "2.6",
+      2
+     ],
+     [
+      "2991.5",
+      "2.7",
+      3
+     ],
+     [
+      "2991.0",
+      "2.8",
+      1
+     ],
+     [
+      "2990.5",
+      "2.9",
+      2
+     ],
+     [
+      "2990.0",
+      "3.0",
+      3
+     ],
+     [
+      "2989.5",
+      "3.1",
+      1
+     ],
+     [
+      "2989.0",
+      "3.2",
+      2
+     ],
+     [
+      "2988.5",
+      "3.3",
+      3
+     ],
+     [
+      "2988.0",
+      "3.4",
+      1
+     ]
+    ],
+    "asks": [
+     [
+      "3001.0",
+      "2.0",
+      1
+     ],
+     [
+      "3001.5",
+      "2.1",
+      2
+     ],
+     [
+      "3002.0",
+      "2.2",
+      1
+     ],
+     [
+      "3002.5",
+      "2.3",
+      2
+     ],
+     [
+      "3003.0",
+      "2.4",
+      1
+     ],
+     [
+      "3003.5",
+      "2.5",
+      2
+     ],
+     [
+      "3004.0",
+      "2.6",
+      1
+     ],
+     [
+      "3004.5",
+      "2.7",
+      2
+     ],
+     [
+      "3005.0",
+      "2.8",
+      1
+     ],
+     [
+      "3005.5",
+      "2.9",
+      2
+     ],
+     [
+      "3006.0",
+      "3.0",
+      1
+     ],
+     [
+      "3006.5",
+      "3.1",
+      2
+     ],
+     [
+      "3007.0",
+      "3.2",
+      1
+     ],
+     [
+      "3007.5",
+      "3.3",
+      2
+     ],
+     [
+      "3008.0",
+      "3.4",
+      1
+     ],
+     [
+      "3008.5",
+      "3.5",
+      2
+     ],
+     [
+      "3009.0",
+      "3.6",
+      1
+     ],
+     [
+      "3009.5",
+      "3.7",
+      2
+     ],
+     [
+      "3010.0",
+      "3.8",
+      1
+     ],
+     [
+      "3010.5",
+      "3.9",
+      2
+     ],
+     [
+      "3011.0",
+      "4.0",
+      1
+     ],
+     [
+      "3011.5",
+      "4.1",
+      2
+     ],
+     [
+      "3012.0",
+      "4.2",
+      1
+     ],
+     [
+      "3012.5",
+      "4.3",
+      2
+     ],
+     [
+      "3013.0",
+      "4.4",
+      1
+     ]
+    ]
+   },
+   "info": {
+    "type": "l2Book",
+    "coin": "ETH"
+   },
+   "answer": {
+    "coin": "ETH",
+    "time": 1794592828107,
+    "levels": [
+     [
+      {
+       "px": "3000.0",
+       "sz": "1.0",
+       "n": 1
+      },
+      {
+       "px": "2999.5",
+       "sz": "1.1",
+       "n": 2
+      },
+      {
+       "px": "2999.0",
+       "sz": "1.2",
+       "n": 3
+      },
+      {
+       "px": "2998.5",
+       "sz": "1.3",
+       "n": 1
+      },
+      {
+       "px": "2998.0",
+       "sz": "1.4",
+       "n": 2
+      },
+      {
+       "px": "2997.5",
+       "sz": "1.5",
+       "n": 3
+      },
+      {
+       "px": "2997.0",
+       "sz": "1.6",
+       "n": 1
+      },
+      {
+       "px": "2996.5",
+       "sz": "1.7",
+       "n": 2
+      },
+      {
+       "px": "2996.0",
+       "sz": "1.8",
+       "n": 3
+      },
+      {
+       "px": "2995.5",
+       "sz": "1.9",
+       "n": 1
+      },
+      {
+       "px": "2995.0",
+       "sz": "2.0",
+       "n": 2
+      },
+      {
+       "px": "2994.5",
+       "sz": "2.1",
+       "n": 3
+      },
+      {
+       "px": "2994.0",
+       "sz": "2.2",
+       "n": 1
+      },
+      {
+       "px": "2993.5",
+       "sz": "2.3",
+       "n": 2
+      },
+      {
+       "px": "2993.0",
+       "sz": "2.4",
+       "n": 3
+      },
+      {
+       "px": "2992.5",
+       "sz": "2.5",
+       "n": 1
+      },
+      {
+       "px": "2992.0",
+       "sz": "2.6",
+       "n": 2
+      },
+      {
+       "px": "2991.5",
+       "sz": "2.7",
+       "n": 3
+      },
+      {
+       "px": "2991.0",
+       "sz": "2.8",
+       "n": 1
+      },
+      {
+       "px": "2990.5",
+       "sz": "2.9",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "px": "3001.0",
+       "sz": "2.0",
+       "n": 1
+      },
+      {
+       "px": "3001.5",
+       "sz": "2.1",
+       "n": 2
+      },
+      {
+       "px": "3002.0",
+       "sz": "2.2",
+       "n": 1
+      },
+      {
+       "px": "3002.5",
+       "sz": "2.3",
+       "n": 2
+      },
+      {
+       "px": "3003.0",
+       "sz": "2.4",
+       "n": 1
+      },
+      {
+       "px": "3003.5",
+       "sz": "2.5",
+       "n": 2
+      },
+      {
+       "px": "3004.0",
+       "sz": "2.6",
+       "n": 1
+      },
+      {
+       "px": "3004.5",
+       "sz": "2.7",
+       "n": 2
+      },
+      {
+       "px": "3005.0",
+       "sz": "2.8",
+       "n": 1
+      },
+      {
+       "px": "3005.5",
+       "sz": "2.9",
+       "n": 2
+      },
+      {
+       "px": "3006.0",
+       "sz": "3.0",
+       "n": 1
+      },
+      {
+       "px": "3006.5",
+       "sz": "3.1",
+       "n": 2
+      },
+      {
+       "px": "3007.0",
+       "sz": "3.2",
+       "n": 1
+      },
+      {
+       "px": "3007.5",
+       "sz": "3.3",
+       "n": 2
+      },
+      {
+       "px": "3008.0",
+       "sz": "3.4",
+       "n": 1
+      },
+      {
+       "px": "3008.5",
+       "sz": "3.5",
+       "n": 2
+      },
+      {
+       "px": "3009.0",
+       "sz": "3.6",
+       "n": 1
+      },
+      {
+       "px": "3009.5",
+       "sz": "3.7",
+       "n": 2
+      },
+      {
+       "px": "3010.0",
+       "sz": "3.8",
+       "n": 1
+      },
+      {
+       "px": "3010.5",
+       "sz": "3.9",
+       "n": 2
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "book": {
+    "coin": "ETH",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "3000.0",
+      "1.0",
+      1
+     ],
+     [
+      "2999.5",
+      "1.1",
+      2
+     ],
+     [
+      "2999.0",
+      "1.2",
+      3
+     ],
+     [
+      "2998.5",
+      "1.3",
+      1
+     ],
+     [
+      "2998.0",
+      "1.4",
+      2
+     ],
+     [
+      "2997.5",
+      "1.5",
+      3
+     ],
+     [
+      "2997.0",
+      "1.6",
+      1
+     ],
+     [
+      "2996.5",
+      "1.7",
+      2
+     ],
+     [
+      "2996.0",
+      "1.8",
+      3
+     ],
+     [
+      "2995.5",
+      "1.9",
+      1
+     ],
+     [
+      "2995.0",
+      "2.0",
+      2
+     ],
+     [
+      "2994.5",
+      "2.1",
+      3
+     ],
+     [
+      "2994.0",
+      "2.2",
+      1
+     ],
+     [
+      "2993.5",
+      "2.3",
+      2
+     ],
+     [
+      "2993.0",
+      "2.4",
+      3
+     ],
+     [
+      "2992.5",
+      "2.5",
+      1
+     ],
+     [
+      "2992.0",
+      "2.6",
+      2
+     ],
+     [
+      "2991.5",
+      "2.7",
+      3
+     ],
+     [
+      "2991.0",
+      "2.8",
+      1
+     ],
+     [
+      "2990.5",
+      "2.9",
+      2
+     ],
+     [
+      "2990.0",
+      "3.0",
+      3
+     ],
+     [
+      "2989.5",
+      "3.1",
+      1
+     ],
+     [
+      "2989.0",
+      "3.2",
+      2
+     ],
+     [
+      "2988.5",
+      "3.3",
+      3
+     ],
+     [
+      "2988.0",
+      "3.4",
+      1
+     ]
+    ],
+    "asks": [
+     [
+      "3001.0",
+      "2.0",
+      1
+     ],
+     [
+      "3001.5",
+      "2.1",
+      2
+     ],
+     [
+      "3002.0",
+      "2.2",
+      1
+     ],
+     [
+      "3002.5",
+      "2.3",
+      2
+     ],
+     [
+      "3003.0",
+      "2.4",
+      1
+     ],
+     [
+      "3003.5",
+      "2.5",
+      2
+     ],
+     [
+      "3004.0",
+      "2.6",
+      1
+     ],
+     [
+      "3004.5",
+      "2.7",
+      2
+     ],
+     [
+      "3005.0",
+      "2.8",
+      1
+     ],
+     [
+      "3005.5",
+      "2.9",
+      2
+     ],
+     [
+      "3006.0",
+      "3.0",
+      1
+     ],
+     [
+      "3006.5",
+      "3.1",
+      2
+     ],
+     [
+      "3007.0",
+      "3.2",
+      1
+     ],
+     [
+      "3007.5",
+      "3.3",
+      2
+     ],
+     [
+      "3008.0",
+      "3.4",
+      1
+     ],
+     [
+      "3008.5",
+      "3.5",
+      2
+     ],
+     [
+      "3009.0",
+      "3.6",
+      1
+     ],
+     [
+      "3009.5",
+      "3.7",
+      2
+     ],
+     [
+      "3010.0",
+      "3.8",
+      1
+     ],
+     [
+      "3010.5",
+      "3.9",
+      2
+     ],
+     [
+      "3011.0",
+      "4.0",
+      1
+     ],
+     [
+      "3011.5",
+      "4.1",
+      2
+     ],
+     [
+      "3012.0",
+      "4.2",
+      1
+     ],
+     [
+      "3012.5",
+      "4.3",
+      2
+     ],
+     [
+      "3013.0",
+      "4.4",
+      1
+     ]
+    ]
+   },
+   "info": {
+    "type": "l2Book",
+    "coin": "ETH",
+    "nLevels": 22
+   },
+   "answer": {
+    "coin": "ETH",
+    "time": 1794592828107,
+    "levels": [
+     [
+      {
+       "px": "3000.0",
+       "sz": "1.0",
+       "n": 1
+      },
+      {
+       "px": "2999.5",
+       "sz": "1.1",
+       "n": 2
+      },
+      {
+       "px": "2999.0",
+       "sz": "1.2",
+       "n": 3
+      },
+      {
+       "px": "2998.5",
+       "sz": "1.3",
+       "n": 1
+      },
+      {
+       "px": "2998.0",
+       "sz": "1.4",
+       "n": 2
+      },
+      {
+       "px": "2997.5",
+       "sz": "1.5",
+       "n": 3
+      },
+      {
+       "px": "2997.0",
+       "sz": "1.6",
+       "n": 1
+      },
+      {
+       "px": "2996.5",
+       "sz": "1.7",
+       "n": 2
+      },
+      {
+       "px": "2996.0",
+       "sz": "1.8",
+       "n": 3
+      },
+      {
+       "px": "2995.5",
+       "sz": "1.9",
+       "n": 1
+      },
+      {
+       "px": "2995.0",
+       "sz": "2.0",
+       "n": 2
+      },
+      {
+       "px": "2994.5",
+       "sz": "2.1",
+       "n": 3
+      },
+      {
+       "px": "2994.0",
+       "sz": "2.2",
+       "n": 1
+      },
+      {
+       "px": "2993.5",
+       "sz": "2.3",
+       "n": 2
+      },
+      {
+       "px": "2993.0",
+       "sz": "2.4",
+       "n": 3
+      },
+      {
+       "px": "2992.5",
+       "sz": "2.5",
+       "n": 1
+      },
+      {
+       "px": "2992.0",
+       "sz": "2.6",
+       "n": 2
+      },
+      {
+       "px": "2991.5",
+       "sz": "2.7",
+       "n": 3
+      },
+      {
+       "px": "2991.0",
+       "sz": "2.8",
+       "n": 1
+      },
+      {
+       "px": "2990.5",
+       "sz": "2.9",
+       "n": 2
+      },
+      {
+       "px": "2990.0",
+       "sz": "3.0",
+       "n": 3
+      },
+      {
+       "px": "2989.5",
+       "sz": "3.1",
+       "n": 1
+      }
+     ],
+     [
+      {
+       "px": "3001.0",
+       "sz": "2.0",
+       "n": 1
+      },
+      {
+       "px": "3001.5",
+       "sz": "2.1",
+       "n": 2
+      },
+      {
+       "px": "3002.0",
+       "sz": "2.2",
+       "n": 1
+      },
+      {
+       "px": "3002.5",
+       "sz": "2.3",
+       "n": 2
+      },
+      {
+       "px": "3003.0",
+       "sz": "2.4",
+       "n": 1
+      },
+      {
+       "px": "3003.5",
+       "sz": "2.5",
+       "n": 2
+      },
+      {
+       "px": "3004.0",
+       "sz": "2.6",
+       "n": 1
+      },
+      {
+       "px": "3004.5",
+       "sz": "2.7",
+       "n": 2
+      },
+      {
+       "px": "3005.0",
+       "sz": "2.8",
+       "n": 1
+      },
+      {
+       "px": "3005.5",
+       "sz": "2.9",
+       "n": 2
+      },
+      {
+       "px": "3006.0",
+       "sz": "3.0",
+       "n": 1
+      },
+      {
+       "px": "3006.5",
+       "sz": "3.1",
+       "n": 2
+      },
+      {
+       "px": "3007.0",
+       "sz": "3.2",
+       "n": 1
+      },
+      {
+       "px": "3007.5",
+       "sz": "3.3",
+       "n": 2
+      },
+      {
+       "px": "3008.0",
+       "sz": "3.4",
+       "n": 1
+      },
+      {
+       "px": "3008.5",
+       "sz": "3.5",
+       "n": 2
+      },
+      {
+       "px": "3009.0",
+       "sz": "3.6",
+       "n": 1
+      },
+      {
+       "px": "3009.5",
+       "sz": "3.7",
+       "n": 2
+      },
+      {
+       "px": "3010.0",
+       "sz": "3.8",
+       "n": 1
+      },
+      {
+       "px": "3010.5",
+       "sz": "3.9",
+       "n": 2
+      },
+      {
+       "px": "3011.0",
+       "sz": "4.0",
+       "n": 1
+      },
+      {
+       "px": "3011.5",
+       "sz": "4.1",
+       "n": 2
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "book": {
+    "coin": "ETH",
+    "time": "2026-11-13T18:00:28.107726469",
+    "bids": [
+     [
+      "3000.0",
+      "1.0",
+      1
+     ],
+     [
+      "2999.5",
+      "1.1",
+      2
+     ],
+     [
+      "2999.0",
+      "1.2",
+      3
+     ],
+     [
+      "2998.5",
+      "1.3",
+      1
+     ],
+     [
+      "2998.0",
+      "1.4",
+      2
+     ],
+     [
+      "2997.5",
+      "1.5",
+      3
+     ],
+     [
+      "2997.0",
+      "1.6",
+      1
+     ],
+     [
+      "2996.5",
+      "1.7",
+      2
+     ],
+     [
+      "2996.0",
+      "1.8",
+      3
+     ],
+     [
+      "2995.5",
+      "1.9",
+      1
+     ],
+     [
+      "2995.0",
+      "2.0",
+      2
+     ],
+     [
+      "2994.5",
+      "2.1",
+      3
+     ],
+     [
+      "2994.0",
+      "2.2",
+      1
+     ],
+     [
+      "2993.5",
+      "2.3",
+      2
+     ],
+     [
+      "2993.0",
+      "2.4",
+      3
+     ],
+     [
+      "2992.5",
+      "2.5",
+      1
+     ],
+     [
+      "2992.0",
+      "2.6",
+      2
+     ],
+     [
+      "2991.5",
+      "2.7",
+      3
+     ],
+     [
+      "2991.0",
+      "2.8",
+      1
+     ],
+     [
+      "2990.5",
+      "2.9",
+      2
+     ],
+     [
+      "2990.0",
+      "3.0",
+      3
+     ],
+     [
+      "2989.5",
+      "3.1",
+      1
+     ],
+     [
+      "2989.0",
+      "3.2",
+      2
+     ],
+     [
+      "2988.5",
+      "3.3",
+      3
+     ],
+     [
+      "2988.0",
+      "3.4",
+      1
+     ]
+    ],
+    "asks": [
+     [
+      "3001.0",
+      "2.0",
+      1
+     ],
+     [
+      "3001.5",
+      "2.1",
+      2
+     ],
+     [
+      "3002.0",
+      "2.2",
+      1
+     ],
+     [
+      "3002.5",
+      "2.3",
+      2
+     ],
+     [
+      "3003.0",
+      "2.4",
+      1
+     ],
+     [
+      "3003.5",
+      "2.5",
+      2
+     ],
+     [
+      "3004.0",
+      "2.6",
+      1
+     ],
+     [
+      "3004.5",
+      "2.7",
+      2
+     ],
+     [
+      "3005.0",
+      "2.8",
+      1
+     ],
+     [
+      "3005.5",
+      "2.9",
+      2
+     ],
+     [
+      "3006.0",
+      "3.0",
+      1
+     ],
+     [
+      "3006.5",
+      "3.1",
+      2
+     ],
+     [
+      "3007.0",
+      "3.2",
+      1
+     ],
+     [
+      "3007.5",
+      "3.3",
+      2
+     ],
+     [
+      "3008.0",
+      "3.4",
+      1
+     ],
+     [
+      "3008.5",
+      "3.5",
+      2
+     ],
+     [
+      "3009.0",
+      "3.6",
+      1
+     ],
+     [
+      "3009.5",
+      "3.7",
+      2
+     ],
+     [
+      "3010.0",
+      "3.8",
+      1
+     ],
+     [
+      "3010.5",
+      "3.9",
+      2
+     ],
+     [
+      "3011.0",
+      "4.0",
+      1
+     ],
+     [
+      "3011.5",
+      "4.1",
+      2
+     ],
+     [
+      "3012.0",
+      "4.2",
+      1
+     ],
+     [
+      "3012.5",
+      "4.3",
+      2
+     ],
+     [
+      "3013.0",
+      "4.4",
+      1
+     ]
+    ]
+   },
+   "info": {
+    "type": "l2Book",
+    "coin": "ETH",
+    "nSigFigs": 3,
+    "mantissa": null
+   },
+   "answer": {
+    "coin": "ETH",
+    "time": 1794592828107,
+    "levels": [
+     [
+      {
+       "px": "3000.0",
+       "sz": "1.0",
+       "n": 1
+      },
+      {
+       "px": "2990.0",
+       "sz": "41.0",
+       "n": 41
+      },
+      {
+       "px": "2980.0",
+       "sz": "13.0",
+       "n": 7
+      }
+     ],
+     [
+      {
+       "px": "3010.0",
+       "sz": "55.1",
+       "n": 28
+      },
+      {
+       "px": "3020.0",
+       "sz": "24.9",
+       "n": 9
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

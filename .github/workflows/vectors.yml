@@ -1,0 +1,27 @@
+name: Vectors
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # by Package, before anything is published
+
+concurrency:
+  group: Vectors-${{ github.ref }} # its own name: called by Package, github.workflow is Package's
+  cancel-in-progress: true
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    env:
+      DATAHOSE_BACKEND: python
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv run --locked --extra dev pytest -q tests/test_vectors.py

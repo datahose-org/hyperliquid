@@ -1,0 +1,66 @@
+usage: datahose cache [options]
+
+Keep the live stream ready on this machine (or any machine) and serve it again,
+in the same format, to any number of programs: a program that connects has its
+books after one fast download from here, instead of waiting for the next full
+copy from Datahose (about 30 seconds). Point a program at it with --source
+cache (or --url ws://127.0.0.1:8766); the access token stays here.
+
+It serves the stream in --streams (l2, l4 or posmap; or l2,posmap or l4,posmap,
+both on one connection to Datahose) for the markets in --coins (default: all of them); a program that asks for fewer gets
+those (l4: all of them). Programs can only connect from this machine, unless
+--listen says otherwise; to anyone else it serves wss://, so it needs
+--tls-cert and --tls-key (or --insecure-plain, which leaves the data
+unencrypted). TLS doesn't limit who connects: anyone who reaches the port gets
+the data, so open it only behind a firewall or VPN.
+
+Serving every L4 market (--streams l4 without --coins) is heavy: about 800 MB
+of memory and half a processor core with the Rust backend, before programs
+connect. Pure Python is unlikely to keep up; use the Rust backend
+(datahose-hyperliquid[fast]). Use --coins unless you need every market.
+
+examples:
+  datahose cache --coins BTC,ETH
+  datahose cache --streams l4,posmap --coins BTC --listen 0.0.0.0 --tls-cert c.pem --tls-key k.pem
+  datahose proxy --source cache --coins BTC
+
+options:
+  -h, --help         show this help message and exit
+  --port PORT        port to serve on (default: 8766)
+  --listen ADDRESS   address to serve on; 0.0.0.0 opens it to the network
+                     (default: 127.0.0.1)
+  --tls-cert FILE    certificate (PEM) to serve wss:// with; needs --tls-key
+  --tls-key FILE     private key (PEM) of the certificate
+  --window BLOCKS    blocks kept for programs that rejoin after a disconnect
+                     (default: 2000, about 140 seconds at 14.5 blocks per
+                     second)
+
+data source:
+  --streams NAME     which stream to serve: l2 (every price level), l4 (every
+                     order, with its owner), posmap (every account's open
+                     positions), l2,posmap (both, on one connection),
+                     l4,posmap (both, on one connection) (default: l2)
+  --coins LIST       only these markets, comma-separated, e.g. BTC,ETH (names
+                     are case-sensitive; default: all markets)
+  --url URL          address of the live stream (default:
+                     wss://l2.datahose.org for l2, wss://l4.datahose.org for
+                     l4 and posmap)
+  --no-route-search  don't look for a faster way into the network than the
+                     address DNS gives
+  --connect-ip IP    connect to this address first (DNS stays the fallback)
+  --slot NAME        with an API key: a name for this program's connection (up
+                     to 64 characters). Started again with the same name, it
+                     takes its old connection's place at once; two programs
+                     running with the same name push each other out (default:
+                     a new random name at every start)
+  --insecure-plain   allow unencrypted ws:// and http:// to and from addresses
+                     that aren't this machine; anyone on the way can read and
+                     change the data
+
+general options:
+  --chain NAME       which chain's data to use: hyperliquid (default: the only
+                     one installed)
+  -v, --verbose      show more of what is going on (-vv for everything)
+  -q, --quiet        show errors only
+  --log-file FILE    also write the log to FILE
+  --debug            show the full details when something goes wrong

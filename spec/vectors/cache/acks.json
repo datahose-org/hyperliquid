@@ -1,0 +1,72 @@
+{
+ "description": "When a cache process closes a program for its acks (spec/cache.md section 7), on a connection with one stream or two (l2 or l4 with posmap). Steps in time order, `at` in seconds: `block` is a block message of `stream` sent to the program, `message` one without a block (a notice, a stream status), `ack` an ack the program sends, `expect` what the check at that moment finds: `open`, `behind` (its newest ack is more than 300 blocks behind the newest block of either stream) or `no ack` (it hasn't acked, and the first block message of either stream was sent more than 60 seconds ago). A program is closed with 4008 at the first check that finds `behind` or `no ack`.",
+ "cases": [
+  {
+   "name": "300 blocks behind is still open, 301 isn't",
+   "steps": [
+    {"at": 0, "block": 1, "stream": "l2"},
+    {"at": 1, "ack": 1},
+    {"at": 20, "block": 301, "stream": "l2"},
+    {"at": 20, "expect": "open"},
+    {"at": 20.1, "block": 302, "stream": "l2"},
+    {"at": 20.1, "expect": "behind"}
+   ]
+  },
+  {
+   "name": "an ack below an earlier one doesn't count",
+   "steps": [
+    {"at": 0, "block": 300, "stream": "l2"},
+    {"at": 1, "ack": 300},
+    {"at": 2, "ack": 5},
+    {"at": 40, "block": 600, "stream": "l2"},
+    {"at": 40, "expect": "open"}
+   ]
+  },
+  {
+   "name": "the first ack is due 60 seconds after the first block message, not the first message",
+   "steps": [
+    {"at": 0, "message": "notice"},
+    {"at": 10, "block": 7, "stream": "l2"},
+    {"at": 65, "expect": "open"},
+    {"at": 70, "expect": "open"},
+    {"at": 70.5, "expect": "no ack"}
+   ]
+  },
+  {
+   "name": "after the first ack only the distance counts",
+   "steps": [
+    {"at": 0, "block": 1, "stream": "l2"},
+    {"at": 59, "ack": 1},
+    {"at": 200, "block": 2, "stream": "l2"},
+    {"at": 200, "expect": "open"}
+   ]
+  },
+  {
+   "name": "two streams: behind the stream that is ahead",
+   "steps": [
+    {"at": 0, "block": 10, "stream": "l4"},
+    {"at": 0, "block": 400, "stream": "posmap"},
+    {"at": 1, "ack": 99},
+    {"at": 1, "expect": "behind"}
+   ]
+  },
+  {
+   "name": "two streams: acks of the stream that is ahead keep it open",
+   "steps": [
+    {"at": 0, "block": 10, "stream": "l2"},
+    {"at": 0, "block": 400, "stream": "posmap"},
+    {"at": 1, "ack": 100},
+    {"at": 1, "expect": "open"}
+   ]
+  },
+  {
+   "name": "two streams: the first ack is due 60 seconds after the first block of either",
+   "steps": [
+    {"at": 0, "block": 5, "stream": "posmap"},
+    {"at": 30, "block": 9, "stream": "l2"},
+    {"at": 60, "expect": "open"},
+    {"at": 61, "expect": "no ack"}
+   ]
+  }
+ ]
+}

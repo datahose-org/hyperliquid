@@ -1,0 +1,82 @@
+# Pure Python (no Rust toolchain for users). `datahose` is a namespace package: never ship
+# src/datahose/__init__.py, only src/datahose/hyperliquid/.
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/datahose/hyperliquid/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/core", "/fast", "/Cargo.toml", "/Cargo.lock"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datahose"]
+
+[project]
+name = "datahose-hyperliquid"
+dynamic = ["version"]
+description = "Client side of the Datahose Hyperliquid stream: receives and decodes the L2/L4 order book and market data feed on your machine. A datahose.org project, not affiliated with Hyperliquid."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+requires-python = ">=3.11"
+dependencies = ["websockets>=17.2", "backports.zstd>=1.0; python_version < \"3.14\""]
+keywords = ["hyperliquid", "order book", "market data", "l2", "l4", "websocket"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.urls]
+Homepage = "https://datahose.org"
+Repository = "https://github.com/datahose-org/hyperliquid"
+Documentation = "https://github.com/datahose-org/hyperliquid/tree/main/docs"
+Changelog = "https://github.com/datahose-org/hyperliquid/releases"
+
+[project.scripts]
+datahose = "datahose.hyperliquid.cli.main:entry"
+
+# how the datahose command finds this chain's commands (src/datahose/hyperliquid/cli/__init__.py)
+[project.entry-points."datahose.chains"]
+hyperliquid = "datahose.hyperliquid.cli"
+
+[project.optional-dependencies]
+fast = ["datahose-hyperliquid-fast==1.0.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=1.0", "mypy>=2.4.1", "ruff>=0.17.6"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+files = ["src", "tests", "examples"]
+mypy_path = "src"
+explicit_package_bases = true
+strict = true
+ignore_missing_imports = true
+python_version = "3.11"
+
+[tool.uv.workspace]
+members = ["fast"]
+
+[tool.uv.sources]
+datahose-hyperliquid-fast = { workspace = true }

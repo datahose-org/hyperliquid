@@ -1,0 +1,19 @@
+[package]
+name = "datahose-hyperliquid-fast"
+description = "Optional Rust backend for the Datahose Hyperliquid Python client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "hyperliquid_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+datahose-hyperliquid-core = { path = "../core", version = "=1.0.0" }
+pyo3 = { version = "0.28", features = ["abi3-py311"] }
+pyo3-log = "0.13"
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }

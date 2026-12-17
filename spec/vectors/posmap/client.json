@@ -1,0 +1,1694 @@
+{
+ "definition": "Steps in the order the client sees them, on the keyframe and frames of stream.json. A step is a stream message: \"frame\" (the index of a frame in stream.json), \"binary\" (a binary message, base64) or \"message\" (a text message); or the result of fetching the keyframe the last \"fetch\" step referred to: \"fetched\" (\"keyframe\": the keyframe of stream.json; \"bad_keyframe\": the document in this file's \"bad_keyframe\", base64; null: the fetch failed); or a new connection: \"connected\" (\"resume\" or \"new\", as in the L2 vectors; action \"keep\" or \"resync\"). Then the client's action and its state afterwards: while in sync its block and every market with positions (the number of positions and the checksum c of section 4); while waiting the blocks of its buffered frames. A \"keyframe\" step lists the buffered blocks it applied after the keyframe, and the blocks it leaves missed (\"missed\": first and last) if there are any; and \"status\" as in the L2 vectors. After \"stop\" the client sees nothing more.",
+ "bad_keyframe": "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",
+ "cases": [
+  {
+   "name": "join and follow",
+   "note": "Frames 0-2 are buffered; the reference to the keyframe of the block before frame 0 is usable, the keyframe loads and the buffered frames are applied after it; frame 3 is applied, its repeat ignored; a reference while in sync is ignored.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "frame": 1,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "frame": 2,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042,
+      1244570043
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042,
+      1244570043
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041,
+      1244570042,
+      1244570043
+     ],
+     "block": 1244570043,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "action": "apply",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "action": "ignore",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "action": "apply",
+     "block": 1244570045,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gap",
+   "note": "After frame 1, frame 3 arrives: a gap. The client resyncs and keeps frame 3 as the first of a new buffer; the old reference no longer reaches back to it, so it waits.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "action": "apply",
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "action": "resync",
+     "buffer": [
+      1244570044
+     ]
+    },
+    {
+     "frame": 4,
+     "action": "buffer",
+     "buffer": [
+      1244570044,
+      1244570045
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570044,
+      1244570045
+     ]
+    }
+   ]
+  },
+  {
+   "name": "unreadable",
+   "note": "The first frame of stream.json with sections, sent as the block after frame 0 (the frames between change nothing), applies; the same cut short as the next block can't be read: resync with an empty buffer. Text that isn't JSON and a binary message without a header line do the same.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAyOjAyLjY0MzEyMzg2NCIsInNlbnQiOjE3OTYzNDI1MjI5MzF9CglwYXJhOlNNQ0kCEIHiFL1vATcjS5JDLZtgM7iJZbf/ofG68AG8sOWXHyPgbOkoMALr3o4UuYl3AAd+wHNP/77S4BqLvJSyAw1l9ig=",
+     "action": "apply",
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 224785960
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDMsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAyOjAyLjY0MzEyMzg2NCIsInNlbnQiOjE3OTYzNDI1MjI5MzF9CglwYXJhOlNNQ0kCEIHiFL1vATcjS5JDLZtgM7iJZbf/ofG68AG8sOWXHyPgbOkoMALr3o4UuYl3AAd+wHNP/77S4BqLvJSyAw1l",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "frame": 3,
+     "action": "buffer",
+     "buffer": [
+      1244570044
+     ]
+    },
+    {
+     "message": "garbage",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "bm8gaGVhZGVyIGxpbmU=",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "ruled out by the format: addresses out of order",
+   "note": "A frame of the block after frame 0 whose sections section 7.2 rules out (addresses out of order) can't be read: resync with an empty buffer. Its checksums are those of the positions read anyway: only the format refuses it.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjgzMzUwNjk4NiIsInNlbnQiOjE3OTYzNDI1MTcwNTB9CgdpbzpTT1hMAgAAAAAAAAAAAAAAAAAAAAAAAAACAgEAAAAAAAAAAAAAAAAAAAAAAAAAAQIBNSkoyw==",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "ruled out by the format: an address twice",
+   "note": "A frame of the block after frame 0 whose sections section 7.2 rules out (an address twice) can't be read: resync with an empty buffer. Its checksums are those of the positions read anyway: only the format refuses it.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjgzMzUwNjk4NiIsInNlbnQiOjE3OTYzNDI1MTcwNTB9CgdpbzpTT1hMAgAAAAAAAAAAAAAAAAAAAAAAAAABAgEAAAAAAAAAAAAAAAAAAAAAAAAAAQQBkWWojA==",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "ruled out by the format: a closed position with a cost basis",
+   "note": "A frame of the block after frame 0 whose sections section 7.2 rules out (a closed position with a cost basis) can't be read: resync with an empty buffer. Its checksums are those of the positions read anyway: only the format refuses it.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjgzMzUwNjk4NiIsInNlbnQiOjE3OTYzNDI1MTcwNTB9CgdpbzpTT1hMAQiQA1WvkZxpf8WexOyjGPcE5g2VAAXlmjZ/",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "ruled out by the format: markets out of order",
+   "note": "A frame of the block after frame 0 whose sections section 7.2 rules out (markets out of order) can't be read: resync with an empty buffer. Its checksums are those of the positions read anyway: only the format refuses it.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjgzMzUwNjk4NiIsInNlbnQiOjE3OTYzNDI1MTcwNTB9CglwYXJhOlNNQ0kAuSZA4AdpbzpTT1hMADcXm00=",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "checksum mismatch",
+   "note": "A section whose checksum differs from the client's (the first frame of stream.json with sections, sent as the block after frame 0, its last byte flipped) means the positions differ: resync with an empty buffer, the frame isn't kept (l2.md rule 8). The next frame starts a new buffer.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAyOjAyLjY0MzEyMzg2NCIsInNlbnQiOjE3OTYzNDI1MjI5MzF9CglwYXJhOlNNQ0kCEIHiFL1vATcjS5JDLZtgM7iJZbf/ofG68AG8sOWXHyPgbOkoMALr3o4UuYl3AAd+wHNP/77S4BqLvJSyAw1l9ik=",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "frame": 2,
+     "action": "buffer",
+     "buffer": [
+      1244570043
+     ]
+    }
+   ]
+  },
+  {
+   "name": "waiting",
+   "note": "A reference with nothing buffered is ignored, so is one older than the buffer's first block - 1. A reference to a later block is usable, but the keyframe it gets is for another block: wait. A failed fetch: wait. Then the right keyframe joins.",
+   "steps": [
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": []
+    },
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "frame": 1,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244569680,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244569680.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570041,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570041.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "ignore",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "fetched": null,
+     "action": "ignore",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041,
+      1244570042
+     ],
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "keyframe checksum mismatch",
+   "note": "A keyframe whose first part's checksum differs from its positions (\"bad_keyframe\") is unreadable: wait for the next reference.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "bad_keyframe",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "positions open and close",
+   "note": "A frame (made up for this vector, on the real keyframe) closes two io:SOXL positions (s8 = 0), opens a new one, and sets a para:SMCI position's cost basis to unknown (e = 0); the checksums agree.",
+   "steps": [
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MiwiYmxvY2siOjEyNDQ1NzAwNDEsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjgzMzUwNjk4NiIsInNlbnQiOjE3OTYzNDI1MTcwNTB9CgdpbzpTT1hMAwAAAAAAAAAAAAAAAAAAAAAAAAABgISvX8Dw9QsIkANVr5GcaX/FnsTsoxj3BOYNlQAAC2Cp/cnPu2WUmXvOBGcg9ROLgacAAL4ZVC0JcGFyYTpTTUNJAQXm//+J0Ft+2CDf7bZl5DAlLIEy/8S7lwsA/MPX/g==",
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 28,
+       "c": 3189330989
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 4240693246
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "action": "apply",
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 28,
+       "c": 3189330989
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 4240693246
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "action": "apply",
+     "block": 1244570043,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 28,
+       "c": 3189330989
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 4240693246
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "notices and versions",
+   "note": "A notice is shown once per id and changes nothing; a text message of an unknown type is ignored. A frame whose v isn't an integer (2.0) is unreadable: resync. A frame of an encoding version the client doesn't know stops it: resyncing won't help.",
+   "steps": [
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"format-3\",\"level\":\"warning\",\"sent\":1796342517000,\"text\":\"Format 3 starts on 2027-01-15; update your client.\"}",
+     "action": "notice",
+     "buffer": []
+    },
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"notice\",\"id\":\"format-3\",\"level\":\"warning\",\"sent\":1796342517000,\"text\":\"Format 3 starts on 2027-01-15; update your client.\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"news\",\"text\":\"x\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6Mi4wLCJibG9jayI6MTI0NDU3MDA0MiwidGltZSI6IjIwMjYtMTItMDRUMDA6MDE6NTYuOTA2NjUzNzQ1Iiwic2VudCI6MTc5NjM0MjUxNzE2MH0K",
+     "action": "resync",
+     "buffer": []
+    },
+    {
+     "binary": "eyJ0eXBlIjoicG9zbWFwIiwidiI6MywiYmxvY2siOjEyNDQ1NzAwNDIsInRpbWUiOiIyMDI2LTEyLTA0VDAwOjAxOjU2LjkwNjY1Mzc0NSIsInNlbnQiOjE3OTYzNDI1MTcxNjB9Cg==",
+     "action": "stop"
+    }
+   ]
+  },
+  {
+   "name": "stream statuses",
+   "note": "A stream status changes nothing but the client's status, waiting or in sync; a state the client doesn't know, a status of another stream and one without `stream` are dropped. A new connection starts with none, also one that resumes.",
+   "steps": [
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"delayed\",\"sent\":1796342517000,\"delayedS\":12}",
+     "action": "status",
+     "buffer": [],
+     "status": "delayed"
+    },
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ],
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"recovered\",\"sent\":1796342517100,\"delayedS\":14}",
+     "action": "status",
+     "buffer": [
+      1244570041
+     ],
+     "status": "recovered"
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ],
+     "status": "recovered"
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     },
+     "status": "recovered"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"delayed\",\"sent\":1796342520000,\"delayedS\":5}",
+     "action": "status",
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"posmap\",\"state\":\"paused\",\"sent\":1796342521000,\"delayedS\":6}",
+     "action": "ignore",
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"stream\":\"l4\",\"state\":\"recovered\",\"sent\":1796342521100,\"delayedS\":6}",
+     "action": "ignore",
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "message": "{\"type\":\"stream_status\",\"state\":\"recovered\",\"sent\":1796342521200,\"delayedS\":6}",
+     "action": "ignore",
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     },
+     "status": "delayed"
+    },
+    {
+     "connected": "resume",
+     "action": "keep",
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "action": "apply",
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "references of other streams",
+   "note": "A reference names its stream (l2.md section 2): one of another stream is ignored, even when its block would be usable, and before anything else of it is read (it may have other fields), as is an L2 message; one without `stream` is unreadable: resync with an empty buffer.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l4\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"future\",\"height\":\"x\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"l2\",\"v\":9,\"block\":\"x\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "resume",
+   "note": "In sync after frame 3, the client reconnects asking for the frames after it: it keeps its positions, the repeated frame 3 is ignored and frame 4 applies. A connection that doesn't resume drops the positions.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "frame": 1,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "frame": 2,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042,
+      1244570043
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042,
+      1244570043
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041,
+      1244570042,
+      1244570043
+     ],
+     "block": 1244570043,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "action": "apply",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "connected": "resume",
+     "action": "keep",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "action": "ignore",
+     "block": 1244570044,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "action": "apply",
+     "block": 1244570045,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "connected": "new",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
+   "name": "a reference during a failed fetch",
+   "note": "The reference is sent again while its keyframe is fetched: usable, so kept (l2.md rule 2). The fetch fails: the reference kept is fetched at once, instead of waiting for the next one, and joins.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "frame": 1,
+     "action": "buffer",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "fetched": null,
+     "action": "fetch",
+     "buffer": [
+      1244570041,
+      1244570042
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041,
+      1244570042
+     ],
+     "block": 1244570042,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "action": "apply",
+     "block": 1244570043,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a reference during an unusable keyframe",
+   "note": "The same when the keyframe fetched can't be used (\"bad_keyframe\"); a failure of the second fetch, with nothing kept, waits for the next reference.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "bad_keyframe",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": null,
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1244570041
+     ],
+     "block": 1244570041,
+     "markets": {
+      "io:GPRO": {
+       "positions": 47,
+       "c": 2036954504
+      },
+      "io:SOXL": {
+       "positions": 29,
+       "c": 924293965
+      },
+      "para:ANTH": {
+       "positions": 64,
+       "c": 1488012729
+      },
+      "para:SMCI": {
+       "positions": 56,
+       "c": 3106291936
+      },
+      "xyz:GIGADEV": {
+       "positions": 118,
+       "c": 1390275529
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a gap during the fetch drops the reference kept",
+   "note": "A gap in the buffer (frame 2 after frame 0) drops the fetch and the reference kept with it: neither reaches back to frame 2. The dropped fetch's keyframe is ignored.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"posmap\",\"block\":1244570040,\"time\":\"2026-12-04T00:01:56.772890800\",\"sent\":1796342516900,\"url\":\"https://snapshots.example/posmap/v2/001244570040.bin\"}",
+     "action": "ignore",
+     "buffer": [
+      1244570041
+     ]
+    },
+    {
+     "frame": 2,
+     "action": "buffer",
+     "buffer": [
+      1244570043
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "ignore",
+     "buffer": [
+      1244570043
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "description": "Cache addresses (`cache`, `cache:HOST`, `cache:HOST:PORT`) and the stream address a client makes of each: ws:// on this machine, wss:// anywhere else, the port 8766 unless written; null: refused (without repeating it).",
+ "cases": [
+  {
+   "source": "cache",
+   "url": "ws://127.0.0.1:8766"
+  },
+  {
+   "source": "cache:127.0.0.1:9000",
+   "url": "ws://127.0.0.1:9000"
+  },
+  {
+   "source": "cache:127.0.0.1:80",
+   "url": "ws://127.0.0.1:80"
+  },
+  {
+   "source": "cache:localhost",
+   "url": "ws://localhost:8766"
+  },
+  {
+   "source": "cache:LOCALHOST",
+   "url": "ws://localhost:8766"
+  },
+  {
+   "source": "cache:[::1]:9000",
+   "url": "ws://[::1]:9000"
+  },
+  {
+   "source": "cache:[0:0::1]",
+   "url": "ws://[::1]:8766"
+  },
+  {
+   "source": "cache:0x7f.1",
+   "url": "ws://127.0.0.1:8766"
+  },
+  {
+   "source": "cache:0177.0.0.1",
+   "url": "ws://127.0.0.1:8766"
+  },
+  {
+   "source": "cache:cache.example",
+   "url": "wss://cache.example:8766"
+  },
+  {
+   "source": "cache:my_cache",
+   "url": "wss://my_cache:8766"
+  },
+  {
+   "source": "cache:192.0.2.7:9000",
+   "url": "wss://192.0.2.7:9000"
+  },
+  {
+   "source": "cache::9000",
+   "url": null
+  },
+  {
+   "source": "cache::",
+   "url": null
+  },
+  {
+   "source": "cache:127.0.0.1:0",
+   "url": null
+  },
+  {
+   "source": "cache:cache.example/x",
+   "url": null
+  },
+  {
+   "source": "cache:user:secret@cache.example:0",
+   "url": null
+  },
+  {
+   "source": "cache:ex%61mple.org",
+   "url": null
+  },
+  {
+   "source": "cache:%31%32%37.0.0.1",
+   "url": null
+  },
+  {
+   "source": "cache:１２７。０。０。１",
+   "url": null
+  },
+  {
+   "source": "cache:[v1.example]",
+   "url": null
+  },
+  {
+   "source": "cache:[127.0.0.1]",
+   "url": null
+  },
+  {
+   "source": "cache:09",
+   "url": null
+  }
+ ]
+}

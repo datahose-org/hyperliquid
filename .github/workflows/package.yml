@@ -1,0 +1,292 @@
+name: Package
+
+# Nothing is published unless every job before it passed: the tests, the builds, the installed
+# packages' checks and a crates.io dry run. Then each publishing job waits in the `release`
+# environment for a maintainer's approval. A version number can never be uploaded twice.
+on:
+  release:
+    types: [published]
+  workflow_dispatch: # a trial run: TestPyPI instead of PyPI, a crates.io dry run, no release downloads
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  static:
+    uses: ./.github/workflows/static.yml
+  vectors:
+    uses: ./.github/workflows/vectors.yml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
+      - name: The release tag is the version
+        if: github.event_name == 'release'
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/datahose/hyperliquid/__init__.py)"
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "tag $GITHUB_REF_NAME, version $version"; exit 1; }
+      - name: Build with release-specific README links
+        run: |
+          python3 - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from urllib.parse import quote
+
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          repository = "https://github.com/datahose-org/hyperliquid"
+          tag = quote(environ["GITHUB_REF_NAME"], safe="")
+          for view in ("blob", "tree"):
+              text = text.replace(f"{repository}/{view}/main/", f"{repository}/{view}/{tag}/")
+          readme.write_text(text, encoding="utf-8")
+          PY
+          uv build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dist
+          path: dist/
+          retention-days: 35 # a run lasts at most 35 days; the publishing jobs may wait for approval for 30 of them
+
+  install:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist/
+      - run: |
+          uv venv "$RUNNER_TEMP/dist-env"
+          uv pip install --python "$RUNNER_TEMP/dist-env/bin/python" dist/*.whl
+          "$RUNNER_TEMP/dist-env/bin/python" -c "import datahose.hyperliquid as h; assert h.__version__"
+          "$RUNNER_TEMP/dist-env/bin/datahose" --help >/dev/null
+          "$RUNNER_TEMP/dist-env/bin/python" -I tools/wheel_smoke.py spec
+
+  # the Rust datahose program: a download of its own, and inside the backend's wheels
+  program:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - name: linux-x86_64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-musl # static: runs on any Linux
+          - name: linux-aarch64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+          - name: macos-x86_64
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - name: macos-aarch64
+            runner: macos-15
+            target: aarch64-apple-darwin
+          - name: windows-x86_64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.platform.runner }}
+    env:
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+    steps:
+      - uses: actions/checkout@v6
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: rustup target add ${{ matrix.platform.target }}
+      - run: cargo build --release --locked -p datahose-hyperliquid-cli --target ${{ matrix.platform.target }}
+      - name: Check the program
+        shell: bash
+        run: |
+          program="target/${{ matrix.platform.target }}/release/datahose"
+          [[ "$RUNNER_OS" == Windows ]] && program="$program.exe"
+          "$program" --version | grep -q "(Rust)"
+          "$program" check --source replay:spec/vectors/archive/l4.dharc.zst --speed 0 -q
+          mkdir program && cp "$program" program/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: program-${{ matrix.platform.name }}
+          path: program/
+          if-no-files-found: error
+          retention-days: 35 # a run lasts at most 35 days; the publishing jobs may wait for approval for 30 of them
+
+  # the crates as crates.io would build them, each against the ones before it
+  crates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: cargo publish --workspace --locked --dry-run
+
+  # the program's downloads on the release page
+  program-downloads:
+    if: github.event_name == 'release'
+    needs: [tests, static, vectors, install, fast-wheels, crates]
+    environment: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: program-*
+          path: programs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir downloads
+          for dir in programs/program-*; do
+            name="datahose-hyperliquid-${GITHUB_REF_NAME//[^A-Za-z0-9._-]/-}-${dir#programs/program-}"
+            mkdir "$name"
+            cp "$dir"/* LICENSE-MIT LICENSE-APACHE "$name/"
+            if [[ -e "$name/datahose.exe" ]]; then
+              zip -qr "downloads/$name.zip" "$name"
+            else
+              chmod +x "$name/datahose"
+              tar -czf "downloads/$name.tar.gz" "$name"
+            fi
+          done
+          gh release upload "$GITHUB_REF_NAME" downloads/* --clobber
+
+  fast-wheels:
+    needs: [build, program]
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - name: linux-x86_64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            manylinux: "2_28"
+            interpreter: "-i python3.11"
+          - name: linux-aarch64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            manylinux: "2_28"
+            interpreter: "-i python3.11"
+          - name: macos-x86_64
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - name: macos-aarch64
+            runner: macos-15
+            target: aarch64-apple-darwin
+          - name: windows-x86_64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.platform.runner }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+      - uses: actions/download-artifact@v7 # the program, carried by the wheel
+        with:
+          name: program-${{ matrix.platform.name }}
+          path: fast/python/datahose/hyperliquid_rs/bin
+      - if: runner.os != 'Windows'
+        run: chmod +x fast/python/datahose/hyperliquid_rs/bin/datahose
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          maturin-version: v1.11.5
+          rust-toolchain: stable
+          target: ${{ matrix.platform.target }}
+          manylinux: ${{ matrix.platform.manylinux || 'off' }}
+          args: --manifest-path fast/Cargo.toml --release --locked --out dist-fast ${{ matrix.platform.interpreter }}
+      - name: Install and check the wheel
+        shell: bash
+        env:
+          DATAHOSE_BACKEND: rust
+        run: |
+          wheels=(dist/*.whl)
+          for version in 3.11 3.14; do
+            venv=".wheel-$version"
+            uv venv --python "$version" "$venv"
+            python="$venv/bin/python"
+            if [[ "$RUNNER_OS" == Windows ]]; then
+              python="$venv/Scripts/python.exe"
+            fi
+            uv pip install --python "$python" --find-links dist-fast "${wheels[0]}[fast]"
+            "$python" -I -c "from datahose.hyperliquid import backend; assert backend == 'rust'"
+            "$python" -I tools/wheel_smoke.py spec
+            # the datahose command hands over to the Rust program, unless told to stay Python
+            command="$(dirname "$python")/datahose"
+            "$command" --version | grep -q "(Rust)"
+            DATAHOSE_BACKEND=python "$command" --version | grep -vq "(Rust)"
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: fast-${{ matrix.platform.name }}
+          path: dist-fast/*.whl
+          if-no-files-found: error
+          retention-days: 35 # a run lasts at most 35 days; the publishing jobs may wait for approval for 30 of them
+
+  # PyPI (TestPyPI on a trial run), by trusted publishing: no token stored
+  pypi:
+    needs: [tests, static, vectors, install, fast-wheels, crates]
+    environment: ${{ github.event_name == 'release' && 'release' || 'testpypi' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: fast-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ github.event_name == 'release' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}
+          # a retried job uploads the same files: those already accepted are skipped (PyPI never
+          # takes a file of the same name again, so nothing published changes)
+          skip-existing: true
+
+  # crates.io, core first (cargo orders them); the token is the release environment's secret
+  crates-io:
+    if: github.event_name == 'release'
+    needs: [tests, static, vectors, install, fast-wheels, crates]
+    environment: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Publish each crate crates.io doesn't have yet (a retried job skips those it has)
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for crate in datahose-hyperliquid-core datahose-hyperliquid datahose-hyperliquid-cli; do
+            # 200: published already; 404: not yet; anything else (000: no answer) is asked again,
+            # each request at most 20 s, for at most 5 minutes in all
+            deadline=$((SECONDS + 300))
+            while true; do
+              status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A 'datahose-release (contact@datahose.org)' \
+                "https://crates.io/api/v1/crates/$crate/$version" || true)"
+              [[ "$status" == 200 || "$status" == 404 || $SECONDS -ge $deadline ]] && break
+              sleep 10
+            done
+            case "$status" in
+              200) echo "$crate $version is on crates.io already" ;;
+              404) cargo publish --locked -p "$crate" ;;
+              *) echo "can't tell whether crates.io has $crate $version (last answer: HTTP $status)"; exit 1 ;;
+            esac
+          done

@@ -1,0 +1,324 @@
+{
+ "description": "Every record of l4.dharc.zst after the header, in file order (as received live: frames that arrived during a fetch come before its record), and the blocks a client gets playing it back (spec/archive.md section 5).",
+ "header": {
+  "type": "datahose_archive",
+  "v": 3,
+  "stream": "l4",
+  "coins": null
+ },
+ "records": [
+  {
+   "kind": 4,
+   "received": 1794592851275405312,
+   "length": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "kind": 2,
+   "received": 1794592851775405312,
+   "length": 1761,
+   "sha256": "75620cfe7ee9872a98c2db1f53a98b01d83f766fabfdb84a2271f2ec1a0fe577"
+  },
+  {
+   "kind": 2,
+   "received": 1794592851847044864,
+   "length": 779,
+   "sha256": "7c0ac3c2f3685566c61f525bd6237302c4ae1d66ccc3f7364a74a91e9dd9041b"
+  },
+  {
+   "kind": 2,
+   "received": 1794592851910233600,
+   "length": 388,
+   "sha256": "081f86fc0b73bac536f6122a48eeaad12868d9ef90fd3bbbea15cd7945e0b04e"
+  },
+  {
+   "kind": 1,
+   "received": 1794592851920233472,
+   "length": 173,
+   "sha256": "3b73c715756fd96fdc982efbed799fc4e422ca496f833759ae26747241977951"
+  },
+  {
+   "kind": 2,
+   "received": 1794592851975541760,
+   "length": 204,
+   "sha256": "079e2e3e464fd6fa57a29313223a0f60d39af9f031d5baad6480c54b4372b8b3"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852044595456,
+   "length": 275,
+   "sha256": "f9986281160f381b648b707dd04cfc2ee9f0de445027704906b31610b63a7b55"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852096869632,
+   "length": 112,
+   "sha256": "3fbc34c4b5809b10f66ed6e14c69e4b046ea0c8920fd3185ddac710f532f2355"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852178886144,
+   "length": 332,
+   "sha256": "325efd30f1bb9f4239967f5246431f855182a37077f225ee92b33b347c2e1820"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852244935168,
+   "length": 396,
+   "sha256": "204a081d9b4f197a9584baaa39268ad1263161f3e092931619353a88cd832d79"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852299190016,
+   "length": 112,
+   "sha256": "9c08152964d73854a1334a38bbe89bbda41d58d8fbf76ecff9f1bc8455220c83"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852376525312,
+   "length": 324,
+   "sha256": "35316ceb97e541e7f9e6936216683700a50de7545f98db8a266eb47a9e930c3b"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852443150848,
+   "length": 210,
+   "sha256": "0eba6402681fdad5bf4e5c9ac778531a7b2160e4fae2a24cf26393fc51b4dae3"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852509848832,
+   "length": 138,
+   "sha256": "e69fce75217be8f774961fb183e0fc4ffadf616407b961a423c791d0969aeded"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852576886784,
+   "length": 140,
+   "sha256": "7183a632cea543d77150ffa513b9ff4fb018e8fcd687044de5f852c181ba785a"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852644289536,
+   "length": 152,
+   "sha256": "9c7f50569ad964bdbbbcc771fc8ffdda99ac64a0732fe99240b008f07c390263"
+  },
+  {
+   "kind": 5,
+   "received": 1794592852710233600,
+   "length": 8,
+   "sha256": "da9404542c69de0a522aa5af54e422e347b7ec0defa7569fbfad147ceafe06e3"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852713657344,
+   "length": 193,
+   "sha256": "6fa2a8266115545099ecd30d2a4cb42c71c2a50893f065c2cfe7212aea1c5a10"
+  },
+  {
+   "kind": 1,
+   "received": 1794592852720233472,
+   "length": 173,
+   "sha256": "3b73c715756fd96fdc982efbed799fc4e422ca496f833759ae26747241977951"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852781509120,
+   "length": 145,
+   "sha256": "4927b095dfed69711259a1ac75e51c2fa0781fc562af95946092af244f7e2d0c"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852848395520,
+   "length": 449,
+   "sha256": "35c4736ff84d1d85dd02ce66ea43fd89b03306ecf97d5ae1cc5f61c510595415"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852915211776,
+   "length": 119,
+   "sha256": "2e10e3795b0395ada316a657c1f322ceaa0a962543be0122aff6ea9e3f91f920"
+  },
+  {
+   "kind": 2,
+   "received": 1794592852979454976,
+   "length": 144,
+   "sha256": "c056beb9f6501037fb95380e36c97e03fdf0836b1ac173513c857d0c3146bf0a"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853047889152,
+   "length": 133,
+   "sha256": "891f3e793dc3946b474d9c779b8f06bb751e7eed8e5b871700471f797088e851"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853100576256,
+   "length": 112,
+   "sha256": "f4d57bd8f5e6a0e8b5083e9271694863b939e9c26289089e605312920392600e"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853189409536,
+   "length": 215,
+   "sha256": "f533a3ec5290e4f0797213ddd259dadf8278bf00c52f718de955d6635b447bcc"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853262140160,
+   "length": 516,
+   "sha256": "bdd4f6cb052e8777a14d0725e817d913ad9ef4957deefb5582c8d5e8c6cf81d4"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853330234880,
+   "length": 272,
+   "sha256": "37a49fe4674be66d6d4613477e61ffeb0497c8f36fb2252bcf370332543e300c"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853396004608,
+   "length": 314,
+   "sha256": "09eaa2d374d685ea3c402f69d6efdbe75f8416e64cb186ff48a0189c215b2386"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853462821888,
+   "length": 364,
+   "sha256": "8c1cfe0a5c818caa95d100e5868a9e020cde1a3b8b644c163f655685146bd0a8"
+  },
+  {
+   "kind": 3,
+   "received": 1794592853510233600,
+   "length": 13172,
+   "sha256": "db5ed410bafe643cb2ecfc0221b2a9f3949ea01ff8e76b5e8cb41e6ffa1fa08d"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853529988864,
+   "length": 397,
+   "sha256": "0a7300e703a3156fd6fa1bf26b6d5d0f2811d62fbfa734032e3646c6bf0d836a"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853590361088,
+   "length": 121,
+   "sha256": "1d389fcd4e955dab80705bbfec78dd3973d30c088485eec20e9e32f2b8c97e05"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853678615040,
+   "length": 113,
+   "sha256": "7d9c6351248f5d1073f5ca958e509a67ffcadab8e69bd57c8e4a943b330cfc4d"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853730575616,
+   "length": 113,
+   "sha256": "23b829cd22eb9988f0642c4edbffda3e6c614ba10c10913a7357058459353074"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853795436544,
+   "length": 331,
+   "sha256": "a0eb315eee7aa643578d1757dd8cf92c5082f77bcfb57da6dda9e84576852d4c"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853850288128,
+   "length": 113,
+   "sha256": "f55af0a5efd5e20776095da26408e770eb45493044105d58bdfe9f9269be9ca8"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853896672256,
+   "length": 272,
+   "sha256": "a12cf4dff8066b33653106191231a92e0d022c87838b18f27b440e2d2d8d9827"
+  },
+  {
+   "kind": 2,
+   "received": 1794592853978213120,
+   "length": 445,
+   "sha256": "ecff20df661c9a220faf555177310dc6a49ee20a78025cf569b4a85a13bc2c14"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854033440512,
+   "length": 193,
+   "sha256": "c6e1fc4a103f08da5aa6f27690fc6b6cfc6ab38ca52898854f27c19e2fba7123"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854098760448,
+   "length": 192,
+   "sha256": "cea999a1402c1784e51f98c202871768926c33f39e93d692f8d35992010a43d5"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854184992512,
+   "length": 277,
+   "sha256": "f5a3d7762544f872975588d7a0cdf10c803f9ef1425e0d611d2e8afe1b6dd7e5"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854236683008,
+   "length": 193,
+   "sha256": "af3e863f2c532ba13205130935641c035a9e5e61281407dc14fab3099d209b3a"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854299745792,
+   "length": 135,
+   "sha256": "b70ccc573fb3bf49703c33720957f8d0cfc63184caf64f36b72c29ef45201129"
+  },
+  {
+   "kind": 2,
+   "received": 1794592854381248512,
+   "length": 317,
+   "sha256": "54d135898dae59918063f9e3ffd4344a08c0cd1411f65fbff0ce094b7ce92b78"
+  }
+ ],
+ "blocks": [
+  1220034960,
+  1220034961,
+  1220034962,
+  1220034963,
+  1220034964,
+  1220034965,
+  1220034966,
+  1220034967,
+  1220034968,
+  1220034969,
+  1220034970,
+  1220034971,
+  1220034972,
+  1220034973,
+  1220034974,
+  1220034975,
+  1220034976,
+  1220034977,
+  1220034978,
+  1220034979,
+  1220034980,
+  1220034981,
+  1220034982,
+  1220034983,
+  1220034984,
+  1220034985,
+  1220034986,
+  1220034987,
+  1220034988,
+  1220034989,
+  1220034990,
+  1220034991,
+  1220034992,
+  1220034993,
+  1220034994,
+  1220034995,
+  1220034996,
+  1220034997,
+  1220034998,
+  1220034999,
+  1220035000
+ ]
+}

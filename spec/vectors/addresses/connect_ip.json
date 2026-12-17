@@ -1,0 +1,45 @@
+{
+ "description": "connect_ip (--connect-ip): the address a client dials, an IP address with no brackets, in full; an IPv6 one may come in brackets (a matched pair), none with a scope. null: refused with \"connect_ip is an IP address\" (it may be shown in a log, so a refusal never repeats it).",
+ "cases": [
+  {
+   "value": "203.0.113.7",
+   "ip": "203.0.113.7"
+  },
+  {
+   "value": "[2001:db8::1]",
+   "ip": "2001:db8::1"
+  },
+  {
+   "value": "2001:DB8:0::1",
+   "ip": "2001:db8::1"
+  },
+  {
+   "value": "https://user:secret@203.0.113.7",
+   "ip": null
+  },
+  {
+   "value": "[::1",
+   "ip": null
+  },
+  {
+   "value": "::1]",
+   "ip": null
+  },
+  {
+   "value": "fe80::1%user:secret@host",
+   "ip": null
+  },
+  {
+   "value": "[fe80::1%eth0]",
+   "ip": null
+  },
+  {
+   "value": "example.com",
+   "ip": null
+  },
+  {
+   "value": "127.1",
+   "ip": null
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # by Package, before anything is published
+
+concurrency:
+  group: Tests-${{ github.ref }} # its own name: called by Package, github.workflow is Package's
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+        backend: [python, rust]
+    env:
+      DATAHOSE_BACKEND: ${{ matrix.backend }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - if: matrix.backend == 'python'
+        run: uv run --locked --extra dev pytest -q --ignore=tests/test_vectors.py
+      - if: matrix.backend == 'rust'
+        run: uv run --locked --extra dev --extra fast pytest -q
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked -p datahose-hyperliquid-core -p datahose-hyperliquid -p datahose-hyperliquid-cli
+      - name: The oldest Rust the crates declare (rust-version) builds them
+        run: |
+          rustup toolchain install 1.88 --profile minimal
+          cargo +1.88 check --locked -p datahose-hyperliquid-core -p datahose-hyperliquid -p datahose-hyperliquid-cli

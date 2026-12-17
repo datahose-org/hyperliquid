@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "watch_market (asks for the market)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/examples/python/l2/watch_market.py",
+            "args": ["BTC"],
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ],
+}
