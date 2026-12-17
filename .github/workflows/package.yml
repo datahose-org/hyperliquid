@@ -14,13 +14,17 @@ concurrency:
 
 jobs:
   tests:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     uses: ./.github/workflows/tests.yml
   static:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     uses: ./.github/workflows/static.yml
   vectors:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     uses: ./.github/workflows/vectors.yml
 
   build:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -79,6 +83,7 @@ jobs:
 
   # the Rust datahose program: a download of its own, and inside the backend's wheels
   program:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     strategy:
       fail-fast: false
       matrix:
@@ -124,6 +129,7 @@ jobs:
 
   # the crates as crates.io would build them, each against the ones before it
   crates:
+    if: github.event_name != 'release' || startsWith(github.ref_name, 'v') # not for the sample release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
