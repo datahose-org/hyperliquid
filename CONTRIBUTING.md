@@ -51,8 +51,11 @@ failed half way can be re-run: it skips what PyPI or crates.io already has.
 Running the workflow by hand (Actions, Package, Run workflow) is the trial: the same checks,
 then TestPyPI (environment `testpypi`) and a crates.io dry run, no downloads.
 
-Set up once: on PyPI and TestPyPI, a trusted publisher for `datahose-hyperliquid` and for
-`datahose-hyperliquid-fast` (repository `datahose-org/hyperliquid`, workflow `package.yml`,
-environment `release` on PyPI, `testpypi` on TestPyPI); in GitHub, the environments `release`
-(required reviewer, secret `CARGO_REGISTRY_TOKEN`: a crates.io token that may publish new
-crates) and `testpypi`.
+Set up once, with no stored token anywhere: on PyPI and TestPyPI, a trusted publisher for
+`datahose-hyperliquid` and for `datahose-hyperliquid-fast` (repository `datahose-org/hyperliquid`,
+workflow `package.yml`, environment `release` on PyPI, `testpypi` on TestPyPI; the same values on
+both packages, or a run may upload only one of them); on crates.io, the same trusted publisher
+(environment `release`) for each of the three crates; in GitHub, the environments `release`
+(required reviewer, `v*` tags only) and `testpypi` (`main` only). crates.io takes a trusted
+publisher only for a crate it already has: a new crate's first version goes up with a token
+that is revoked afterwards.

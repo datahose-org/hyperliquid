@@ -267,17 +267,22 @@ jobs:
           # takes a file of the same name again, so nothing published changes)
           skip-existing: true
 
-  # crates.io, core first (cargo orders them); the token is the release environment's secret
+  # crates.io, core first (cargo orders them), by trusted publishing: a token for this job only
   crates-io:
     if: github.event_name == 'release'
     needs: [tests, static, vectors, install, fast-wheels, crates]
     environment: release
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v6
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
       - name: Publish each crate crates.io doesn't have yet (a retried job skips those it has)
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
           for crate in datahose-hyperliquid-core datahose-hyperliquid datahose-hyperliquid-cli; do
