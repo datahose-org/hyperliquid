@@ -45,8 +45,8 @@ python examples/python/l4/watch_orders.py BTC --source cache    # in others, as 
 python examples/python/l4/watch_owner.py BTC --source cache
 ```
 
-With an L2 key, start `datahose cache --streams l2 --coins BTC` and run
-`watch_market.py BTC --source cache`.
+With an L2 key, start `datahose cache --streams l2 --coins BTC` in one terminal and, while
+it runs, `python examples/python/l2/watch_market.py BTC --source cache` in others.
 
 For a token-free first run, use the L2 sample with `watch_market.py` or run
 `cargo run -- sample` from the Rust example project.
@@ -63,9 +63,9 @@ stop after N blocks.
 python examples/python/l4/watch_orders.py BTC --source replay:archive --speed 10
 ```
 
-The proxy examples read from `datahose proxy` and stop after `--count N` messages. Use
-`--streams l4` when running `watch_l4book.py`. To try the L2 proxy without a token,
-start it in one terminal and subscribe from another.
+The proxy examples read from `datahose proxy`; `watch_l2book.py` and `watch_l4book.py`
+stop after `--count N` book messages. Use `--streams l4` when running `watch_l4book.py`.
+To try the L2 proxy without a token, start it in one terminal and subscribe from another.
 
 ```sh
 datahose proxy --source sample --streams l2 --loop
