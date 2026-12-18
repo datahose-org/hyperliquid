@@ -67,8 +67,13 @@ def parse_subscription(sub: Any, l4: bool) -> Subscription | None:
             raise SubscriptionError(f"nSigFigs must be null or 2 to 5, not {json.dumps(n_sig)}")
         if mantissa is not None and (n_sig != 5 or not _is_int(mantissa) or mantissa not in (1, 2, 5)):
             raise SubscriptionError(f"mantissa must be null, or 1, 2 or 5 with nSigFigs 5, not {json.dumps(mantissa)}")
-        if isinstance(n_levels, bool) or not isinstance(n_levels, int | float) or not n_levels >= 1:
-            raise SubscriptionError(f"nLevels must be a number of levels, at least 1, not {json.dumps(n_levels)}")
+        if (
+            isinstance(n_levels, bool)
+            or not isinstance(n_levels, int | float)
+            or not n_levels >= 1
+            or not (math.isinf(n_levels) or float(n_levels).is_integer())
+        ):
+            raise SubscriptionError(f"nLevels must be a whole number of levels, at least 1, not {json.dumps(n_levels)}")
     else:
         n_sig = mantissa = None
         n_levels = DEFAULT_LEVELS

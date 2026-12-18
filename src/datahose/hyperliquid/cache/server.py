@@ -17,7 +17,7 @@ import logging
 import re
 import ssl
 import time
-from collections.abc import AsyncIterator, Iterable
+from collections.abc import AsyncIterator, Iterable, Sequence
 from contextlib import asynccontextmanager
 from http import HTTPStatus
 from typing import Any, Final
@@ -181,6 +181,7 @@ class Cache:
             await ws.close(CLOSE_TOO_OLD, close_reason(too_old))
             return
         coins = _coins(query)
+        _warn_unserved(relay.stream.coins, coins)
         loop = asyncio.get_running_loop()
         s = Session(
             host=ws.request.headers.get("Host") or "",
@@ -224,6 +225,16 @@ class Cache:
 def _streams(query: dict[str, list[str]]) -> list[str]:
     """The streams asked for (checked), the one that isn't PositionMap first."""
     return sorted(query["streams"][0].split(","), key=lambda name: name == POSMAP)
+
+
+def _warn_unserved(served: Sequence[str] | None, coins: list[str]) -> None:
+    """A program that names markets this cache process doesn't serve gets none of them and no error
+    (spec/cache.md section 2): say so in the log, as a misspelt name looks like an empty market."""
+    unserved = [c for c in coins if served is not None and c not in served]
+    if unserved:
+        log.warning(
+            "a program asked for markets this cache process doesn't serve: %s; it serves %s", ", ".join(unserved), ", ".join(served or ())
+        )
 
 
 def _coins(query: dict[str, list[str]]) -> list[str]:

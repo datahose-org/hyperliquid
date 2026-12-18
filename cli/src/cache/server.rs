@@ -289,6 +289,30 @@ fn check_subscription(cache: &Cache, query: &HashMap<String, Vec<String>>) -> Re
     Ok(())
 }
 
+/// A program that names markets this cache process doesn't serve gets none of them and no error
+/// (spec/cache.md section 2): say so in the log, as a misspelt name looks like an empty market.
+fn warn_unserved(relay: &Relay, coins: &[String]) {
+    let Some(served) = &relay.coins else { return };
+    let unserved = unserved(served, coins);
+    if !unserved.is_empty() {
+        log::warn!(
+            target: LOG,
+            "a program asked for markets this cache process doesn't serve: {}; it serves {}",
+            unserved.join(", "),
+            served.join(", ")
+        );
+    }
+}
+
+/// The markets in `coins` that aren't in `served`.
+fn unserved<'a>(served: &[String], coins: &'a [String]) -> Vec<&'a str> {
+    coins
+        .iter()
+        .filter(|c| !served.contains(c))
+        .map(String::as_str)
+        .collect()
+}
+
 /// Why `streams` isn't one this cache process serves. One stream, or `l2` or `l4` with
 /// `posmap`; any other value is refused, as upstream refuses it (spec/cache.md section 2).
 fn check_streams(cache: &Cache, streams: &str) -> Result<(), String> {
@@ -376,6 +400,7 @@ async fn program(
         .map(|n| cache.relay(n).expect("checked").clone())
         .collect();
     let coins = coins(&query);
+    warn_unserved(&relays[0], &coins);
     let asked = (!coins.is_empty()).then(|| Arc::new(coins.into_iter().collect::<BTreeSet<_>>()));
     let windows = relays.iter().map(|r| r.window()).sum();
     let (program, mut queue, mut closed) = Program::new(host, secure, windows);
@@ -580,5 +605,16 @@ mod tests {
     fn versions() {
         assert_eq!(too_old("datahose-hyperliquid/0.0.0 (python)"), None);
         assert_eq!(too_old("my-own-client/1.0"), None);
+    }
+
+    #[test]
+    fn markets_not_served() {
+        let names = |n: &[&str]| n.iter().map(|c| (*c).to_owned()).collect::<Vec<_>>();
+        let served = names(&["BTC", "ETH"]);
+        assert_eq!(
+            unserved(&served, &names(&["ETH", "BTCC", "SOL"])),
+            ["BTCC", "SOL"]
+        );
+        assert!(unserved(&served, &names(&["BTC"])).is_empty());
     }
 }

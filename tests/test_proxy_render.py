@@ -74,6 +74,7 @@ def test_info_requests() -> None:
         ({"type": "l2Book", "coin": "BTC", "nSigFigs": 5, "mantissa": True}, "mantissa must be"),
         ({"type": "l2Book", "coin": "BTC", "nLevels": 0}, "nLevels must be"),
         ({"type": "l2Book", "coin": "BTC", "nLevels": True}, "nLevels must be"),
+        ({"type": "l2Book", "coin": "BTC", "nLevels": 1.5}, "nLevels must be a whole number"),
         ("l2Book", "Invalid subscription"),
     ],
 )

@@ -1038,7 +1038,7 @@ def test_a_snapshot_is_limited_to_the_markets_served() -> None:
     assert as_json(limit_snapshot(msg(TYPE_SNAPSHOT, 1, {"BTC": BTC}), frozenset({"ETH"})))["coins"] == {}
 
 
-async def test_a_cache_of_one_market_serves_no_stale_books(snapshots: Snapshots) -> None:
+async def test_a_cache_of_one_market_serves_no_stale_books(snapshots: Snapshots, caplog: pytest.LogCaptureFixture) -> None:
     snapshots.add(10, msg(TYPE_SNAPSHOT, 10, {"BTC": BTC, "ETH": frag([("10", "1", 1)], [])}))  # upstream's snapshot has every market
 
     async def upstream(ws: ServerConnection) -> None:
@@ -1055,8 +1055,10 @@ async def test_a_cache_of_one_market_serves_no_stale_books(snapshots: Snapshots)
         await until(lambda: bool(cache.relays["l2"].docs))
         everything, _ = await first_blocks(url, 3)  # a program that asks for all markets gets what the cache has
         assert set(everything.books) == {"BTC"}
-        eth, _ = await first_blocks(url, 3, coins=["ETH"])  # one that asks for a market it doesn't serve gets nothing
+        with caplog.at_level(logging.WARNING, logger="datahose.hyperliquid.cache"):
+            eth, _ = await first_blocks(url, 3, coins=["ETH"])  # one that asks for a market it doesn't serve gets nothing
         assert set(eth.books) == set()
+        assert "markets this cache process doesn't serve: ETH; it serves BTC" in caplog.text  # and the log says so
 
 
 async def test_the_cache_source_sends_no_token(snapshots: Snapshots, monkeypatch: pytest.MonkeyPatch) -> None:

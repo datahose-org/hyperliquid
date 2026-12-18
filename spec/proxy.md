@@ -67,7 +67,7 @@ but `type` and `coin` optional:
 |---|---|
 | `nSigFigs` | null: prices as they are. 2–5: prices grouped to that many significant figures. |
 | `mantissa` | Only with `nSigFigs` 5: null or 1, 2 or 5, the size of a group in units of the fifth significant figure. |
-| `nLevels` | Levels per side, at least 1; default **100**. A number above the book's depth gives every level. Hyperliquid's own `l2Book` always has 20. |
+| `nLevels` | Levels per side, a whole number, at least 1; default **100**. A number above the book's depth gives every level. Hyperliquid's own `l2Book` always has 20. |
 
 ```json
 {"channel":"l2Book","data":{"coin":"BTC","time":1794592828107,"levels":[
@@ -172,6 +172,10 @@ passes on what it doesn't serve itself:
   closes, the program gets an error (section 2); the next message passed on opens a new one.
 - HTTP `POST /info` (Hyperliquid's REST information endpoint) that section 4 doesn't answer
   goes to `https://api.hyperliquid.xyz/info`; the answer comes back unchanged.
+
+What Hyperliquid answers is always live, also while the proxy plays back a recording: an HTTP
+`l2Book` for a market the proxy doesn't serve, or with an option out of range, gets Hyperliquid's
+book of now, not the recording's.
 
 Trading never goes through the proxy: a `post` of type `action` gets an error, and HTTP
 `/exchange` gets 403. Point the program's trading at Hyperliquid itself.

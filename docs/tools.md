@@ -69,8 +69,10 @@ Hyperliquid's Python SDK on datahose.org; [the proxy](https://datahose.org/docs/
 it serves and what it passes on.
 
 The proxy serves L2 or L4, live or from replay. It passes through supported public
-info requests and subscriptions such as `allMids`. Send trading requests directly
-to Hyperliquid. For encrypted access from other machines, set `--listen`,
+info requests and subscriptions such as `allMids`. Those answers come from Hyperliquid
+now, also while the proxy plays back a recording: an HTTP `l2Book` for a market the
+proxy doesn't serve, or with an option out of range, gets Hyperliquid's live book.
+Send trading requests directly to Hyperliquid. For encrypted access from other machines, set `--listen`,
 `--tls-cert` and `--tls-key`. TLS encrypts the connection but doesn't limit who
 connects: anyone who reaches the port can use the proxy, so open it only behind
 a firewall or VPN. The `--insecure-plain` flag serves unencrypted

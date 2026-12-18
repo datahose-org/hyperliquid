@@ -79,12 +79,15 @@ pub fn parse_subscription(sub: &Value, l4: bool) -> Result<Option<Subscription>,
             }
         };
         if let Some(levels) = sub.get("nLevels") {
-            let n = levels.as_f64().filter(|n| *n >= 1.0).ok_or_else(|| {
-                format!(
-                    "nLevels must be a number of levels, at least 1, not {}",
-                    python_json(levels)
-                )
-            })?;
+            let n = levels
+                .as_f64()
+                .filter(|n| *n >= 1.0 && n.fract() == 0.0)
+                .ok_or_else(|| {
+                    format!(
+                        "nLevels must be a whole number of levels, at least 1, not {}",
+                        python_json(levels)
+                    )
+                })?;
             n_levels = if n >= MAX_LEVELS as f64 {
                 MAX_LEVELS
             } else {
@@ -361,6 +364,10 @@ mod tests {
             (
                 json!({"type": "l2Book", "coin": "BTC", "nLevels": true}),
                 "nLevels must be",
+            ),
+            (
+                json!({"type": "l2Book", "coin": "BTC", "nLevels": 1.5}),
+                "nLevels must be a whole number",
             ),
             (json!("l2Book"), "Invalid subscription"),
         ] {
