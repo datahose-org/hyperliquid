@@ -13,6 +13,9 @@ and every change, where Hyperliquid's own API sends a shallow book and not every
 - **L4** gives every resting order with its owner, order statuses and trades.
 - **PositionMap** gives open perpetual positions by market and account.
 
+Keys: [limited free beta until 20 January 2027](https://datahose.org/beta); after that, plans
+from $10/month on [datahose.org](https://datahose.org).
+
 ## What you get
 
 - **A local proxy for the trading program you already use.** It speaks Hyperliquid's own
