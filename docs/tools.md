@@ -20,7 +20,7 @@ use the proxy with Hyperliquid-compatible WebSocket subscriptions.
 Record a sample into hourly archive files and replay it without a token.
 
 ```sh
-datahose record --source sample --streams l2 --out archive
+datahose record --source sample --streams l2 --speed 0 --out archive
 datahose check --source replay:archive --streams l2 --speed 0
 ```
 

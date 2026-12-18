@@ -180,8 +180,11 @@ def _missed(n: int, last: tuple[int, int] | None) -> str:
     return f"{n} (the latest: {f'block {first}' if first == end else f'blocks {first} to {end}'})"
 
 
-def _way_in(r: Route) -> str:
+def _way_in(r: Route) -> str | None:
+    """None when there is nothing to tell: DNS, nothing measured (no search, or a cache)."""
     where = f"Cloudflare {r.colo}, {r.rtt_ms:g} ms away" if r.colo else ""
+    if r.ip == DNS and not where:
+        return None
     via = "the address DNS gives" if r.ip == DNS else r.ip
     return f"{via} ({where})" if where else via
 
@@ -200,8 +203,8 @@ def report(r: Result, source: Stream[Any, Any] | Combined, coins: list[str] | No
     rows = [where, ("stream", source.STREAM), ("backend", hyperliquid.backend)]
     if first.connected_at:
         rows.append(("connected", f"after {first.connected_at - r.started:.1f} s"))
-        if isinstance(first, LiveStream) and first.route is not None:
-            rows.append(("way in", _way_in(first.route)))
+        if isinstance(first, LiveStream) and first.route is not None and (way := _way_in(first.route)):
+            rows.append(("way in", way))
     else:
         rows.append(("connected", "no"))
     problems: list[str] = []

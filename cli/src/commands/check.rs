@@ -278,12 +278,16 @@ fn missed(n: u64, last: Option<(u64, u64)>) -> String {
     }
 }
 
-fn way_in(ip: Option<String>, colo: Option<String>, rtt_ms: f64) -> String {
+/// None when there is nothing to tell: DNS, nothing measured (no search, or a cache).
+fn way_in(ip: Option<String>, colo: Option<String>, rtt_ms: f64) -> Option<String> {
+    if ip.is_none() && colo.is_none() {
+        return None;
+    }
     let via = ip.unwrap_or_else(|| "the address DNS gives".into());
-    match colo {
+    Some(match colo {
         Some(colo) => format!("{via} (Cloudflare {colo}, {} ms away)", number(rtt_ms)),
         None => via,
-    }
+    })
 }
 
 /// The median and the 95th percentile (Python's `statistics.quantiles(n=20)[-1]`, exclusive).
@@ -326,8 +330,11 @@ fn report(r: &Checked, source: &Source, coins: Option<&[String]>, started: f64) 
             "connected".into(),
             format!("after {:.1} s", (connected_at - started).max(0.0)),
         ));
-        if let Some((ip, colo, rtt)) = source.way_in() {
-            rows.push(("way in".into(), way_in(ip, colo, rtt)));
+        if let Some(way) = source
+            .way_in()
+            .and_then(|(ip, colo, rtt)| way_in(ip, colo, rtt))
+        {
+            rows.push(("way in".into(), way));
         }
     } else {
         rows.push(("connected".into(), "no".into()));
@@ -556,6 +563,19 @@ mod tests {
         let (m, q) = delay_stats(&[1.0, 3.0]);
         assert_eq!(m, 2.0);
         assert!((q - 4.7).abs() < 1e-9, "{q}");
+    }
+
+    #[test]
+    fn way_in_only_when_there_is_something_to_tell() {
+        assert_eq!(way_in(None, None, 0.0), None); // DNS, nothing measured: no search, or a cache
+        assert_eq!(
+            way_in(None, Some("NRT".into()), 1.6).as_deref(),
+            Some("the address DNS gives (Cloudflare NRT, 1.6 ms away)")
+        );
+        assert_eq!(
+            way_in(Some("192.0.2.1".into()), None, 0.0).as_deref(),
+            Some("192.0.2.1")
+        );
     }
 
     #[test]

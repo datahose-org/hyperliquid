@@ -23,6 +23,7 @@ from datahose.hyperliquid.cli.main import Chain, main
 from datahose.hyperliquid.core.archive import ArchiveWriter
 from datahose.hyperliquid.core.l2 import TYPE_L2, TYPE_SNAPSHOT, book_checksum
 from datahose.hyperliquid.live import L4Stream
+from datahose.hyperliquid.routes import DNS, Route
 
 GOLDEN = Path(__file__).resolve().parent / "cli"
 
@@ -131,6 +132,12 @@ def test_replay_errors(capsys: pytest.CaptureFixture[str], argv: list[str], erro
 def test_report_names_the_default_server() -> None:
     text, _ = check_cmd.report(check_cmd.Result(1.0), L4Stream(), None)
     assert re.search(r"\n  server +wss://l4\.datahose\.org\n", text)
+
+
+def test_way_in_only_when_there_is_something_to_tell() -> None:
+    assert check_cmd._way_in(Route(DNS, "", 0.0)) is None  # nothing measured: no search, or a cache
+    assert check_cmd._way_in(Route(DNS, "NRT", 1.6)) == "the address DNS gives (Cloudflare NRT, 1.6 ms away)"
+    assert check_cmd._way_in(Route("192.0.2.1", "", 0.0)) == "192.0.2.1"
 
 
 def test_replay_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

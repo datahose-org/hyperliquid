@@ -86,7 +86,8 @@ async def run_owner(snapshots: Snapshots, capsys: pytest.CaptureFixture[str], *a
 async def test_watch_owner_list(snapshots: Snapshots, all_markets: None, capsys: pytest.CaptureFixture[str]) -> None:
     lines = await run_owner(snapshots, capsys, top=3)
     # the frames that came before the keyframe was in: at least the fake server's first 3
-    assert re.fullmatch(r"Most active owners in W over the last [3-9]\d* blocks:", lines[0]) and len(lines) == 5
+    m = re.fullmatch(r"Most active owners in W over the last (\d+) blocks:", lines[0])
+    assert m and int(m[1]) >= 3 and len(lines) == 5
     counts = [(int(ln.split()[1]), int(ln.split()[3])) for ln in lines[1:4]]
     assert counts == sorted(counts, reverse=True) and counts[0][0] > 0
     assert lines[4].startswith("Follow one: python watch_owner.py W <address>")
