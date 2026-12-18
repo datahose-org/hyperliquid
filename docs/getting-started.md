@@ -19,7 +19,7 @@ needs `--coins` to proxy the live L4 stream). Install it one of these ways:
 | Built from source, with a Rust toolchain | `cargo install datahose-hyperliquid-cli` | the Rust program |
 
 Install into a virtual environment so the package stays apart from the rest of your
-system:
+system (on Debian and Ubuntu, `sudo apt install python3-venv` first):
 
 ```sh
 python3 -m venv .venv
@@ -28,7 +28,7 @@ python -m pip install "datahose-hyperliquid[fast]"
 ```
 
 Inside the environment the command is `python` on every system. On Windows, create it with
-`python -m venv .venv` and, in PowerShell, activate it with `.venv\Scripts\Activate.ps1`; where scripts
+`python -m venv .venv` (`py -m venv .venv` where `python` isn't found) and, in PowerShell, activate it with `.venv\Scripts\Activate.ps1`; where scripts
 are blocked, put the environment first on the path for this session instead:
 `$env:Path = "$PWD\.venv\Scripts;$env:Path"`. If pip finds no prebuilt backend for your system (Alpine Linux,
 an older glibc, another processor, a free-threaded Python), install

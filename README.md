@@ -32,7 +32,8 @@ and every change, where Hyperliquid's own API sends a shallow book and not every
 ## Try it without a token
 
 A short recording (about 10 MB) downloads once from this project's GitHub release, then
-plays back from your cache; it needs no access token. On Linux or macOS:
+plays back from your cache; it needs no access token. With Python 3.11 or newer, on Linux or
+macOS (on Debian and Ubuntu, `sudo apt install python3-venv` first):
 
 ```sh
 python3 -m venv .venv

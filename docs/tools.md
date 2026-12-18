@@ -24,8 +24,9 @@ datahose record --source sample --streams l2 --speed 0 --out archive
 datahose check --source replay:archive --streams l2 --speed 0
 ```
 
-The check counts one block fewer than the recorder: its first block is the snapshot that
-loads the books (the "loaded … block" line), and the blocks after it are the ones checked.
+The check counts fewer blocks than the recorder, one fewer for the sample: it counts the
+blocks after a snapshot, not the snapshots themselves; the first loads the books (the
+"loaded … block" line).
 
 To record 15 minutes of live L4 data, set `DATAHOSE_TOKEN` and run:
 

@@ -54,7 +54,7 @@ if __name__ == "__main__":
     p.add_argument("market", help="market name, e.g. BTC")
     p.add_argument("--url", default=URL, help=f"the proxy's address (default: {URL})")
     p.add_argument("--levels", type=float, help="levels per side (the proxy's default: 100; 1e99: all)")
-    p.add_argument("--count", type=int, help="stop after this many updates (default: run until Ctrl-C)")
+    p.add_argument("--count", type=int, help="stop after this many messages, the first book included (default: run until Ctrl-C)")
     a = p.parse_args()
     if a.count is not None and a.count < 1:
         p.error(f"--count must be 1 or more, not {a.count}")
