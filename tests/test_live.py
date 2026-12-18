@@ -801,6 +801,20 @@ async def test_api_key_refused_at_connect(monkeypatch: pytest.MonkeyPatch) -> No
         c.http.shutdown()
 
 
+async def test_a_key_pasted_twice_is_named() -> None:
+    """A key in DATAHOSE_TOKEN twice (pasted again at a hidden prompt): the server only knows it's unknown."""
+    c = ConnectServer([(401, {"error": "invalid_key", "message": "API key unknown"})])
+    try:
+        s = L2Stream(url=c.base, token="dh_k" * 2, route_search=False)
+        with pytest.raises(live.AccessRefused) as refused:
+            await asyncio.wait_for(anext(s.blocks()), 10)
+        advice = "What to do: the key holds dh_ 2 times, it was probably pasted more than once: keep one copy"
+        assert str(refused.value).endswith(f"API key unknown. {advice}")
+    finally:
+        c.http.shutdown()
+    assert live._advice("invalid_key", "dh_k").endswith(live.ACCESS_ADVICE["invalid_key"])  # one copy: the usual advice
+
+
 def test_slot_checked() -> None:
     assert L2Stream(token="dh_k", slot="desk").slot == "desk"
     with pytest.raises(ValueError, match="slot"):

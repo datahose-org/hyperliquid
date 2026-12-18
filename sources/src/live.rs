@@ -81,7 +81,14 @@ fn stream_address(connect: &str) -> String {
 }
 /// What the user can do about a refusal of an API key (spec/l2.md section 1), added to
 /// `AccessRefused`'s message.
-fn access_advice(error: &str) -> String {
+fn access_advice(error: &str, key: Option<&str>) -> String {
+    let copies = key.map_or(0, |key| key.matches(KEY_PREFIX).count());
+    if error == "invalid_key" && copies > 1 {
+        // pasted twice: easy at a hidden prompt
+        return format!(
+            ". What to do: the key holds {KEY_PREFIX} {copies} times, it was probably pasted more than once: keep one copy"
+        );
+    }
     let advice = match error {
         "invalid_key" => "check the key (in DATAHOSE_TOKEN, unless the program passes it): it starts with dh_",
         "revoked" => "this key no longer works: ask Datahose for a new one",
@@ -803,7 +810,7 @@ impl<K: Kind> Live<K> {
                     }
                     Err(Refused::Connect(401 | 403, error, message)) => {
                         // retrying won't help: tell the user
-                        let message = format!("the server refused the API key ({error}): {message}{}", access_advice(&error));
+                        let message = format!("the server refused the API key ({error}): {message}{}", access_advice(&error, self.key.as_deref()));
                         log::error!(target: LOG, "{message}");
                         Err(Error::Stopped(Stopped::AccessRefused { error, message }))?;
                     }
@@ -940,7 +947,7 @@ impl<K: Kind> Live<K> {
                                 Wake::Closed(code, reason) if access_closed(code).is_some() => {
                                     // the key no longer gives this connection
                                     let error = access_closed(code).unwrap_or_default().to_owned();
-                                    let message = format!("the server closed the connection ({error}): {}{}", printable(&reason), access_advice(&error));
+                                    let message = format!("the server closed the connection ({error}): {}{}", printable(&reason), access_advice(&error, None));
                                     log::error!(target: LOG, "{message}");
                                     session.stop();
                                     Err(Error::Stopped(Stopped::AccessRefused { error, message }))?;
@@ -1329,6 +1336,16 @@ impl Live<PMKind> {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+
+    #[test]
+    fn a_key_pasted_twice_is_named() {
+        assert_eq!(
+            access_advice("invalid_key", Some("dh_kdh_k")),
+            ". What to do: the key holds dh_ 2 times, it was probably pasted more than once: keep one copy"
+        );
+        assert!(access_advice("invalid_key", Some("dh_k")).ends_with("it starts with dh_"));
+        assert!(access_advice("revoked", Some("dh_kdh_k")).contains("no longer works"));
+    }
 
     #[test]
     fn subscribe() {

@@ -524,7 +524,9 @@ class _ConnectRefused(Exception):
         self.status, self.error, self.message = status, error, message
 
 
-def _advice(error: str) -> str:
+def _advice(error: str, key: str | None = None) -> str:
+    if error == "invalid_key" and key and (copies := key.count(KEY_PREFIX)) > 1:  # pasted twice: easy at a hidden prompt
+        return f". What to do: the key holds {KEY_PREFIX} {copies} times, it was probably pasted more than once: keep one copy"
     return f". What to do: {ACCESS_ADVICE[error]}" if error in ACCESS_ADVICE else ""
 
 
@@ -1191,7 +1193,7 @@ class LiveStream(Stream[S, B]):
                     raise RequestRefused(why) from e
                 if e.status in (401, 403):  # retrying won't help: tell the user
                     why = f"the server refused the API key ({e.error}): {e.message}"
-                    why += _advice(e.error)
+                    why += _advice(e.error, self._key)
                     log.error("%s", why)
                     raise AccessRefused(why, e.error) from e
                 if e.status in (409, 429) or e.status >= 500:  # retried with backoff
