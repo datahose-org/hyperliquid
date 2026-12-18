@@ -40,9 +40,9 @@ log = logging.getLogger("datahose.hyperliquid.cache")
 
 HOST: Final[str] = "127.0.0.1"
 PORT: Final[int] = 8766
-# programs older than this are told to update (close code 4010), as upstream does; (0, 0, 0)
-# lets every version in. A program that doesn't name its version is let in.
-MIN_PROGRAM_VERSION: Final[tuple[int, ...]] = (0, 0, 0)
+# programs older than this are told to update (close code 4010), as upstream does: the oldest
+# release that reads the stream. A program that doesn't name its version is let in.
+MIN_PROGRAM_VERSION: Final[tuple[int, ...]] = (1, 0, 0)
 MAX_BEHIND: Final[int] = 300  # blocks an ack may be behind the stream (spec/l2.md section 5, rule 9)
 FIRST_ACK_S: Final[float] = 60.0
 CHECK_EVERY_S: Final[float] = 1.0

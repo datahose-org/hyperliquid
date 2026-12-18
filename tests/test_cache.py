@@ -638,6 +638,9 @@ def test_versions_that_fit() -> None:
     assert cache_server._too_old(f"datahose-hyperliquid/{__version__}") is None
     assert cache_server._too_old(None) is None
     assert cache_server._too_old("curl/8") is None
+    assert cache_server._too_old("datahose-hyperliquid/1.0.0 (rust)") is None
+    why = cache_server._too_old("datahose-hyperliquid/0.9.3 (python)") or ""
+    assert why.startswith("update datahose-hyperliquid to 1.0.0 or newer: 0.9.3"), why
     assert tuple(int(p) for p in __version__.split(".")) >= cache_server.MIN_PROGRAM_VERSION  # this version is never turned away
 
 

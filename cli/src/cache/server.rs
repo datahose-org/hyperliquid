@@ -27,9 +27,9 @@ const LOG: &str = "datahose.hyperliquid.cache";
 
 pub const HOST: &str = "127.0.0.1";
 pub const PORT: u16 = 8766;
-/// Programs older than this are told to update (close code 4010), as upstream does; 0.0.0 lets
-/// every version in. A program that doesn't name its version is let in.
-const MIN_PROGRAM_VERSION: [u64; 3] = [0, 0, 0];
+/// Programs older than this are told to update (close code 4010), as upstream does: the oldest
+/// release that reads the stream. A program that doesn't name its version is let in.
+const MIN_PROGRAM_VERSION: [u64; 3] = [1, 0, 0];
 /// When a program is closed for its acks (spec/cache.md section 7).
 #[derive(Clone, Copy, Debug)]
 pub struct Limits {
@@ -603,8 +603,21 @@ mod tests {
 
     #[test]
     fn versions() {
-        assert_eq!(too_old("datahose-hyperliquid/0.0.0 (python)"), None);
+        assert_eq!(too_old("datahose-hyperliquid/1.0.0 (python)"), None);
+        assert_eq!(
+            too_old(concat!(
+                "datahose-hyperliquid/",
+                env!("CARGO_PKG_VERSION"),
+                " (rust)"
+            )),
+            None
+        );
         assert_eq!(too_old("my-own-client/1.0"), None);
+        let why = too_old("datahose-hyperliquid/0.9.3 (python)").unwrap();
+        assert!(
+            why.starts_with("update datahose-hyperliquid to 1.0.0 or newer: 0.9.3"),
+            "{why}"
+        );
     }
 
     #[test]
