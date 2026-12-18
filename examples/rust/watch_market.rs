@@ -1,4 +1,9 @@
 //! Print the best BTC bid and ask from a live stream, cache, sample or L2 archive.
+//!
+//! How to build and run it, in a Cargo project of your own with the crates it needs:
+//! https://github.com/datahose-org/hyperliquid/blob/main/docs/getting-started.md#rust
+//! `cargo run -- sample` replays a recording, no key needed; `cargo run -- live` needs DATAHOSE_TOKEN.
+//! It prints one line per block (block number, best bid, best ask) until the source ends or Ctrl-C.
 
 use datahose_hyperliquid::{open_source, Error, Side, SourceOptions};
 use futures::StreamExt;
