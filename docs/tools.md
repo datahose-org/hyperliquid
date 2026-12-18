@@ -42,6 +42,8 @@ archive, then read it with `open_replay` or `open_source`. See
 
 ## Serve a local proxy
 
+![The proxy on your machine answers order books, best bid and ask and trades from the Datahose stream; other public requests pass through to Hyperliquid unchanged; orders go to Hyperliquid directly](img/proxy.svg)
+
 Run the proxy against a sample to try it without a token.
 
 ```sh
@@ -79,6 +81,8 @@ a firewall or VPN. The `--insecure-plain` flag serves unencrypted
 connections and logs a warning at startup. [Proxy specification](../spec/proxy.md)
 
 ## Share a live connection with a cache
+
+![The cache on your machine holds the one connection for your key and keeps the books current; several programs, the proxy among them, read from it without a key and have their books at once](img/cache.svg)
 
 A cache holds the access token, keeps the books current and serves the initial
 books immediately once it has them. Set `DATAHOSE_TOKEN` in the shell that runs

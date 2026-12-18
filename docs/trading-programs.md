@@ -4,6 +4,8 @@
 built for Hyperliquid can use Datahose data by changing their addresses. Their orders
 keep going to Hyperliquid directly.
 
+![The proxy on your machine answers order books, best bid and ask and trades from the Datahose stream; other public requests pass through to Hyperliquid unchanged; orders go to Hyperliquid directly](img/proxy.svg)
+
 Each tested program has a page on datahose.org with an easy start, a diagram and a
 table of what goes through the proxy and what goes to Hyperliquid, and what the program
 gains:
