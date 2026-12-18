@@ -40,9 +40,13 @@ start a cache process once for the key's stream and market, and give each exampl
 `--source cache` ([the sources guide](../docs/sources.md#connect-live)):
 
 ```sh
-datahose cache --streams l4 --coins BTC    # an L4 key; with an L2 key: --streams l2
-python examples/python/l4/watch_orders.py BTC --source cache
+datahose cache --streams l4 --coins BTC                         # an L4 key, in one terminal
+python examples/python/l4/watch_orders.py BTC --source cache    # in others, as many as you like
+python examples/python/l4/watch_owner.py BTC --source cache
 ```
+
+With an L2 key, start `datahose cache --streams l2 --coins BTC` and run
+`watch_market.py BTC --source cache`.
 
 For a token-free first run, use the L2 sample with `watch_market.py` or run
 `cargo run -- sample` from the Rust example project.
