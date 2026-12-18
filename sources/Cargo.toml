@@ -14,7 +14,7 @@ categories = ["network-programming", "finance", "cryptography::cryptocurrencies"
 exclude = ["tests/"]
 
 [dependencies]
-datahose-hyperliquid-core = { path = "../core", version = "=1.0.0" }
+datahose-hyperliquid-core = { path = "../core", version = "=1.0.1" }
 async-stream = "0.3"
 bytes = "1"
 futures = "0.3"

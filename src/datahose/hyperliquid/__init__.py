@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from datahose.hyperliquid._backend import get_backend
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 if TYPE_CHECKING:
     backend: str

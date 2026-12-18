@@ -18,8 +18,8 @@ name = "datahose"
 path = "src/main.rs"
 
 [dependencies]
-datahose-hyperliquid = { path = "../sources", version = "=1.0.0" }
-datahose-hyperliquid-core = { path = "../core", version = "=1.0.0" }
+datahose-hyperliquid = { path = "../sources", version = "=1.0.1" }
+datahose-hyperliquid-core = { path = "../core", version = "=1.0.1" }
 bigdecimal = "0.4"
 bytes = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
