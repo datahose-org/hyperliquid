@@ -258,6 +258,49 @@
    ]
   },
   {
+   "name": "a block time out of range",
+   "note": "Frame 1 with the largest block time delta: frame 0's block time plus it leaves the signed 64-bit range (spec/l4.md section 7.1), so the frame can't be decoded: resync with an empty buffer.",
+   "steps": [
+    {
+     "frame": 0,
+     "action": "buffer",
+     "buffer": [
+      1220034961
+     ]
+    },
+    {
+     "message": "{\"type\":\"snapshot_ref\",\"stream\":\"l4\",\"block\":1220034960,\"time\":\"2026-11-13T18:00:51.373263036\",\"sent\":1794592866000,\"url\":\"https://snapshots.example/l4/v6/001220034960.bin\"}",
+     "action": "fetch",
+     "buffer": [
+      1220034961
+     ]
+    },
+    {
+     "fetched": "keyframe",
+     "action": "keyframe",
+     "applied": [
+      1220034961
+     ],
+     "block": 1220034961,
+     "books": {
+      "W": {
+       "orders": 349,
+       "c": 25378
+      },
+      "xyz:PLATINUM": {
+       "orders": 287,
+       "c": 20398
+      }
+     }
+    },
+    {
+     "binary": "eyJ0eXBlIjoibDQiLCJ2Ijo2LCJibG9jayI6MTIyMDAzNDk2MiwidGltZSI6IjIwMjYtMTEtMTNUMTg6MDA6NTEuNTQ3MDQ0ODU5Iiwic2VudCI6MTc5NDU5Mjg1MTc4N30KE5KD4cUE/v//////////AQqoDT4AA0FSQgAIeHl6Ok1TVFIAByMzMzk1ODAAB3h5ejpRTlQACXBhcmE6Q1JETwAJcGFyYTpUVFdPAAhwYXJhOjMwWQAHeHl6Ok5FVAAHeHl6OlhCSQAIeHl6OlRXU1QABnh5ejpaTQAIeHl6OkJNTlIAB3h5ejpFV1oACHh5ejpOQ0xEAAh4eXo6UklWTgAHeHl6Ok5PSwADWFBMAAVUUlVNUAAKeHl6Ok5BVEdBUwAIeHl6OkhPT0QABFBVTVAAB2lvOk5WREEACHh5ejpBVkdPAAh4eXo6T1JDTAAIeHl6Ok1SVkwACXh5ejpHT09HTAAIeHl6OkNSQ0wACHh5ejpMSVRFAAh4eXo6UExUUgADVElBAAd4eXo6TExZAARQQVhHAAlwYXJhOklSRU4ACHBhcmE6TkVUAAlwYXJhOlNPRkkACHh5ejpMUkNYAAdwYXJhOjJZAAhwYXJhOjEwWQAHeHl6OkdFVgAIeHl6OlNUUkMAB3h5ejpJQk0AB3h5ejpOT1cACHh5ejpTSEFaAAh4eXo6TFlURQAHeHl6OkNWWAAKeHl6OkNPUFBFUgAIeHl6OklSRU4AA1hNUgADVU1BAANCSU8ABEhCQVIABUJSRVRUAAdCSUdUSU1FAAcjMzQyNzExAARANzA2AANTTlgABERPR0UABExJTksACXh5ejpaSElQVQMTIlByaWNlIGJlbG93IDY4NTQ3IgQUIlRha2UgUHJvZml0IE1hcmtldCIDEyJQcmljZSBhYm92ZSA2OTE3MyJYABmHBAUECALyBwAAAAoKCgqvkAECrC/YMbBCWQE1IE2FAQADAgeJ8jo576KOoo6YmRlAWrDGW8+N657ylbki/bEaBfwVILIDyx5YwibD/dPuSbE=",
+     "action": "resync",
+     "buffer": []
+    }
+   ]
+  },
+  {
    "name": "table text that isn't JSON",
    "note": "A frame that appends a text to one of the tables of raw JSON texts (here triggerCondition) that isn't JSON can't be decoded: resync, as for a damaged frame.",
    "steps": [

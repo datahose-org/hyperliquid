@@ -77,6 +77,14 @@ F_COLS: Final[int] = 9
 TF_SIDE_A, TF_BUYER, TF_SELLER, TF_HASH, TF_RAW = 1, 2, 4, 8, 16
 
 
+def add_time(base: int, delta: int) -> int:
+    """A time plus its delta: times are signed 64-bit integers (spec/l4.md section 7.1)."""
+    t = base + delta
+    if not -(1 << 63) <= t < 1 << 63:
+        raise DecodeError("timestamp out of range")
+    return t
+
+
 def _columns(data: bytes, n: int) -> list[Reader]:
     r = Reader(data)
     present = r.uv()
@@ -221,7 +229,7 @@ class Decoder:
         prev = self.block
         flags = r.byte()
         block = r.uv()
-        self.block_ns += r.sv()
+        self.block_ns = add_time(self.block_ns, r.sv())
         bt_fmt = r.byte()
         if bt_fmt > TS_FMT_MAX:
             raise DecodeError(f"timestamp format {bt_fmt} out of range")
@@ -437,7 +445,7 @@ class Decoder:
                 tf = c[S_TIME].byte()
                 if tf > TS_FMT_MAX:
                     raise DecodeError(f"timestamp format {tf} out of range")
-                time = (bt[0] + c[S_TIME].sv(), tf)
+                time = (add_time(bt[0], c[S_TIME].sv()), tf)
             if flags & SF_USER_P:
                 user = cs.dict.addr(_predicted(resting, oid)[0])
                 uid = cs.st_dict.get_or_add(user)
@@ -455,7 +463,7 @@ class Decoder:
             cs.st_last_px[side] = limit_px[0]
             sz = _predicted(resting, oid)[3] if flags & SF_SZ_P else _read_size(cs, c[S_SZ], FMT_ST_SZ, ZERO, 1)
             orig_sz = _read_size(cs, c[S_SZ], FMT_ST_OSZ, sz, 1)
-            timestamp = block_ms + c[S_TS].sv()
+            timestamp = add_time(block_ms, c[S_TS].sv())
             trig_cond = self._table(T_TRIG, c[S_OTYPE].uv())
             order_type = self._table(T_OTYPE, c[S_OTYPE].uv())
             tif = self._table(T_TIF, c[S_OTYPE].uv())
@@ -528,7 +536,7 @@ def _trades(cs: CoinState, payload: bytes, block_ms: int) -> list[dict[str, Any]
                 raise DecodeError("invalid exact decimal")
         else:
             sz = (v, dec_fmt(f))
-        time = block_ms + c[F_TIME].sv()
+        time = add_time(block_ms, c[F_TIME].sv())
         users: list[str | None] = [None, None]
         for i, bit in enumerate((TF_BUYER, TF_SELLER)):
             if flags & bit:

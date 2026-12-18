@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 from datahose.hyperliquid.core.l4.book import N_FMT, AddrDict, Attrs, CoinState, Trigger
-from datahose.hyperliquid.core.l4.frame import N_TABLES, T_COIN, Decoder
+from datahose.hyperliquid.core.l4.frame import N_TABLES, T_COIN, Decoder, add_time
 from datahose.hyperliquid.core.l4.header import READS, TYPE_KEYFRAME, VERSION, keyframe_header, keyframe_ranges
 from datahose.hyperliquid.core.l4.text import json_text
 from datahose.hyperliquid.core.l4.values import FMT_EXACT, Dec, dec_fmt, dec_key, dec_parse_sz
@@ -165,7 +165,7 @@ def _kf_dict(r: Reader) -> AddrDict:
 
 def _kf_attrs(c: list[Reader], base: int, syms: list[str], sz: Dec, prev_ts: list[int]) -> Attrs:
     flags = c[base].byte()
-    prev_ts[0] += c[base + 1].sv()
+    prev_ts[0] = add_time(prev_ts[0], c[base + 1].sv())
     orig = sz if flags & _A_ORIG_SZ else _kf_dec(c[base + 2])
 
     def sym() -> str:
