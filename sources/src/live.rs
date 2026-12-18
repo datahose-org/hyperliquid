@@ -292,11 +292,7 @@ const CONNECT_ANSWER_MAX: usize = 1 << 16;
 /// An answer's body as it comes, refused once it is larger than `limit` (before anything parses it).
 async fn bounded(mut answer: reqwest::Response, limit: usize) -> Result<Bytes, String> {
     let mut body = Vec::new();
-    while let Some(chunk) = answer
-        .chunk()
-        .await
-        .map_err(|e| e.without_url().to_string())?
-    {
+    while let Some(chunk) = answer.chunk().await.map_err(crate::http_error)? {
         if body.len() + chunk.len() > limit {
             return Err(format!("an answer larger than {limit} bytes"));
         }
@@ -708,7 +704,7 @@ impl<K: Kind> Live<K> {
             .body(body.to_string())
             .send()
             .await
-            .map_err(|e| failed(&e.without_url()))?; // the address may hold a user and password
+            .map_err(|e| failed(&crate::http_error(e)))?;
         let status = answer.status().as_u16();
         let text = match bounded(answer, CONNECT_ANSWER_MAX).await {
             Ok(text) => text,

@@ -31,12 +31,19 @@ and every change, where Hyperliquid's own API sends a shallow book and not every
 
 ## Try it without a token
 
-A short recording downloads on first use; playing it back needs no access token.
+A short recording (about 10 MB) downloads once from this project's GitHub release, then
+plays back from your cache; it needs no access token. On Linux or macOS:
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install "datahose-hyperliquid[fast]"
 datahose check --source sample --streams l2 --speed 0
 ```
+
+The report ends in `OK: the recording plays back correctly.` On Windows, the
+[getting started guide](https://github.com/datahose-org/hyperliquid/blob/main/docs/getting-started.md)
+has the PowerShell lines.
 
 The `fast` extra brings the Rust program, prebuilt for Linux, macOS and Windows; where
 pip finds none for your system, install `datahose-hyperliquid` alone and the command

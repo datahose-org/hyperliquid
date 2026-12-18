@@ -172,6 +172,18 @@ async def messages(url: str) -> list[dict[str, Any]]:
         return [json.loads(m) async for m in ws]
 
 
+def test_a_taken_port_names_no_page(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    """The page to open is named only once the server listens: a taken port ends the program first."""
+    with socket.socket() as taken:
+        taken.bind(("127.0.0.1", 0))
+        taken.listen()
+        port = taken.getsockname()[1]
+        monkeypatch.setattr(sys, "argv", ["depth.py", "W", "--source", f"replay:{ARCHIVE}", "--port", str(port)])
+        with pytest.raises(SystemExit, match=f"Can't serve on port {port}"):
+            _page.main([depth], "depth")
+    assert "Open http" not in capsys.readouterr().err
+
+
 async def test_pages() -> None:
     """The list page, each graph's page, and the frames of a replay up to its end."""
     port, ready = free_port(), asyncio.Event()

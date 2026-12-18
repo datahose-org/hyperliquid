@@ -460,6 +460,8 @@ async def run(
                 await task
 
     async with serve(frames, "127.0.0.1", port, process_request=http, max_size=None):
+        # only now: a port that's taken ends the program before it names a page to open
+        print(f"Open http://127.0.0.1:{port}/ in your browser. Ctrl-C stops.", file=sys.stderr)
         if ready is not None:
             ready.set()
         await asyncio.Future()  # until Ctrl-C
@@ -504,7 +506,6 @@ def main(graphs: Sequence[ModuleType], description: str) -> None:
             fetch_sample(graphs, a.book)
         except SourceError as e:
             sys.exit(str(e))
-    print(f"Open http://127.0.0.1:{a.port}/ in your browser. Ctrl-C stops.", file=sys.stderr)
     with contextlib.suppress(KeyboardInterrupt):
         try:
             asyncio.run(run(graphs, a.market, a.source, a.speed, a.port, loop=a.loop, book=a.book))

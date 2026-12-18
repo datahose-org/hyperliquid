@@ -22,6 +22,11 @@
 //! # }
 //! ```
 //!
+//! This live stream needs an access key in `DATAHOSE_TOKEN`. To try the client without one,
+//! open the `sample` recording with [`open_source`] instead: the complete program, with the
+//! Cargo and Tokio setup, is in [Getting started](https://github.com/datahose-org/hyperliquid/blob/main/docs/getting-started.md#rust)
+//! (`cargo run -- sample`).
+//!
 //! Each stream wraps the client state of the core crate (`datahose-hyperliquid-core`), which
 //! does all decoding and book keeping; this crate adds the transport and the pacing. The
 //! programming interface is that of the [API specification](https://github.com/datahose-org/hyperliquid/blob/main/spec/api.md), in Rust's idioms (its
@@ -51,7 +56,7 @@ pub use datahose_hyperliquid_core::{
     StreamStatus, Trade, UserOrder,
 };
 pub use error::{ArchiveError, DecodeError, Error, ProtocolError, SourceError, Stopped};
-pub use fetch::{address_shown, allowed_outside, outside_client, Fetcher, USER_AGENT};
+pub use fetch::{address_shown, allowed_outside, http_error, outside_client, Fetcher, USER_AGENT};
 pub use kind::{AnyBlock, Kind, L2Kind, L4Kind, PMKind};
 pub use live::{check_ws_address, L2Stream, L4Stream, Live, LiveOptions, PMStream};
 pub use replay::{open_replay, L2Replay, L4Replay, PMReplay, Replay, ReplayOptions};

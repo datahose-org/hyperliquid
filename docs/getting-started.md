@@ -22,12 +22,13 @@ Install into a virtual environment so the package stays apart from the rest of y
 system:
 
 ```sh
-python -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install "datahose-hyperliquid[fast]"
 ```
 
-On Windows, in PowerShell, activate it with `.venv\Scripts\Activate.ps1`; where scripts
+Inside the environment the command is `python` on every system. On Windows, create it with
+`python -m venv .venv` and, in PowerShell, activate it with `.venv\Scripts\Activate.ps1`; where scripts
 are blocked, put the environment first on the path for this session instead:
 `$env:Path = "$PWD\.venv\Scripts;$env:Path"`. If pip finds no prebuilt backend for your system (Alpine Linux,
 an older glibc, another processor, a free-threaded Python), install
@@ -39,7 +40,7 @@ datahose check --source sample --streams l2 --speed 0
 ```
 
 The report shows whether the first book loaded, how many blocks played and which
-backend did the decoding. `datahose --version` ends in `(Rust)` when the Rust program
+backend did the decoding, and ends in `OK: the recording plays back correctly.` `datahose --version` ends in `(Rust)` when the Rust program
 runs ([when the Python command hands over to it](../spec/api.md#9-the-rust-backend)).
 `datahose help` lists the commands and `datahose help check` explains one.
 

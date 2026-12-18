@@ -970,7 +970,7 @@ async fn limited(mut answer: reqwest::Response) -> Result<Bytes, String> {
     while let Some(chunk) = answer
         .chunk()
         .await
-        .map_err(|e| e.without_url().to_string())?
+        .map_err(datahose_hyperliquid::http_error)?
     {
         if body.len() + chunk.len() > MAX_ANSWER {
             return Err(format!("an answer larger than {MAX_ANSWER} bytes"));
@@ -1000,7 +1000,7 @@ async fn forward(http: &reqwest::Client, url: &str, body: Bytes) -> Reply {
     let answer = match sent {
         Ok(answer) => answer,
         Err(e) => {
-            let e = e.without_url(); // its message would repeat the whole address
+            let e = datahose_hyperliquid::http_error(e); // without the address: it may hold a password
             log::warn!(target: LOG, "Hyperliquid's info API didn't answer: {e}");
             return text(
                 StatusCode::BAD_GATEWAY,

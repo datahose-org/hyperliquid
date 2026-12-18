@@ -154,7 +154,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Who is most active in one market, and follow one of them.")
     p.add_argument("market", help="market name, e.g. BTC")
     p.add_argument("owner", nargs="?", help=f"{TOP} (the most active) or an address; none: list the most active")
-    p.add_argument("--source", default="live", help="live (default), or replay:FILE: archive files from 'datahose record'")
+    p.add_argument(
+        "--source",
+        default="live",
+        help="live (default), cache (a cache process on this machine), sample (a short recording we publish; no token needed), "
+        "or replay:FILE: archive files from 'datahose record'",
+    )
     p.add_argument(
         "--speed", type=float, default=1.0, help="replay speed: 1 = as recorded (default), 10 = ten times faster, 0 = as fast as possible"
     )

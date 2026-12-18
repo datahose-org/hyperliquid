@@ -54,6 +54,9 @@ if __name__ == "__main__":
     p.add_argument("market", help="market name, e.g. BTC")
     p.add_argument("--url", default=URL, help=f"the proxy's address (default: {URL})")
     p.add_argument("--levels", type=float, help="levels per side (the proxy's default: 100; 1e99: all)")
+    p.add_argument("--count", type=int, help="stop after this many updates (default: run until Ctrl-C)")
     a = p.parse_args()
+    if a.count is not None and a.count < 1:
+        p.error(f"--count must be 1 or more, not {a.count}")
     with contextlib.suppress(KeyboardInterrupt):  # Ctrl-C ends it
-        asyncio.run(watch(a.market, a.url, None if a.levels is None else int(min(a.levels, 2**31))))
+        asyncio.run(watch(a.market, a.url, None if a.levels is None else int(min(a.levels, 2**31)), a.count))

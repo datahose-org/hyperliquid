@@ -34,6 +34,11 @@ python examples/python/l4/watch_owner.py BTC        # who is most active
 python examples/python/l4/watch_owner.py BTC top    # follow the most active
 ```
 
+On a key for one connection, run one live example at a time: a second one takes over the
+connection and the first stops with `AccessRefused` `superseded`. To run several at once,
+start `datahose cache` once and give each example `--source cache`
+([the sources guide](../docs/sources.md#connect-live)).
+
 For a token-free first run, use the L2 sample with `watch_market.py` or run
 `cargo run -- sample` from the Rust example project.
 
@@ -49,16 +54,16 @@ stop after N blocks.
 python examples/python/l4/watch_orders.py BTC --source replay:archive --speed 10
 ```
 
-The proxy examples read from `datahose proxy`. Use `--streams l4` when running
-`watch_l4book.py`. To try the L2 proxy without a token, start it in one terminal
-and subscribe from another.
+The proxy examples read from `datahose proxy` and stop after `--count N` updates. Use
+`--streams l4` when running `watch_l4book.py`. To try the L2 proxy without a token,
+start it in one terminal and subscribe from another.
 
 ```sh
 datahose proxy --source sample --streams l2 --loop
 ```
 
 ```sh
-python examples/proxy/watch_l2book.py BTC
+python examples/proxy/watch_l2book.py BTC --count 5
 ```
 
 ## Graphs in your browser

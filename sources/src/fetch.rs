@@ -422,6 +422,24 @@ pub fn outside_client(
         .map_err(|e| Error::ValueError(format!("can't set up HTTP: {e}")))
 }
 
+/// An HTTP error for a message: without its address (it may hold a user and password or a
+/// signed query), with its causes, so "error sending request" says why (a name not found, a
+/// refused connection).
+#[doc(hidden)]
+pub fn http_error(e: reqwest::Error) -> String {
+    let e = e.without_url();
+    let mut text = e.to_string();
+    let mut cause = std::error::Error::source(&e);
+    while let Some(c) = cause {
+        let more = c.to_string();
+        if !text.contains(&more) {
+            text = format!("{text}: {more}");
+        }
+        cause = c.source();
+    }
+    text
+}
+
 /// An address outside a stream may be asked: HTTPS, plain HTTP only on this machine.
 #[doc(hidden)]
 pub fn allowed_outside(url: &str) -> bool {
@@ -461,7 +479,7 @@ enum Failed {
 
 impl From<reqwest::Error> for Failed {
     fn from(e: reqwest::Error) -> Self {
-        Self::Other(e.without_url().to_string()) // a reference may be signed in its query
+        Self::Other(http_error(e)) // a reference may be signed in its query
     }
 }
 
@@ -859,5 +877,23 @@ x"#,
             [(0, 20), (40, 60)]
         );
         assert_eq!(spans_of(vec![(30, 40), (0, 5)], gap), [(0, 5), (30, 40)]);
+    }
+
+    #[tokio::test]
+    async fn an_http_error_says_why_without_the_address() {
+        // a name that never resolves (RFC 6761): the message names the lookup, not only the request
+        let http = outside_client(Duration::from_secs(10), Duration::from_secs(10)).unwrap();
+        let e = http
+            .get("https://user:secret@datahose-test.invalid/sample?sig=x")
+            .send()
+            .await
+            .unwrap_err();
+        let text = http_error(e);
+        assert!(text.starts_with("error sending request: "), "{text}");
+        assert!(text.to_lowercase().contains("dns"), "{text}");
+        assert!(
+            !text.contains("secret") && !text.contains("sig=") && !text.contains(".invalid"),
+            "{text}"
+        );
     }
 }

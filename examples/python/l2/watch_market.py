@@ -68,7 +68,12 @@ async def watch(coin: str, url: str | None = None, count: int | None = None, sou
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="One market, a line per block: best prices, price levels, trades.")
     p.add_argument("market", help="market name, e.g. BTC")
-    p.add_argument("--source", default="live", help="live (default), or replay:FILE: archive files from 'datahose record'")
+    p.add_argument(
+        "--source",
+        default="live",
+        help="live (default), cache (a cache process on this machine), sample (a short recording we publish; no token needed), "
+        "or replay:FILE: archive files from 'datahose record'",
+    )
     p.add_argument(
         "--speed", type=float, default=1.0, help="replay speed: 1 = as recorded (default), 10 = ten times faster, 0 = as fast as possible"
     )

@@ -724,7 +724,7 @@ async fn download(url: &str, file: &mut std::fs::File, stream: &str) -> Result<(
         .get(url)
         .send()
         .await
-        .map_err(|e| failed(&e.without_url()))?;
+        .map_err(|e| failed(&crate::http_error(e)))?;
     if response.status() == reqwest::StatusCode::NOT_FOUND {
         return Err(SourceError(format!(
             "there is no {stream} sample at {} yet; record your own with 'datahose record'",
@@ -738,7 +738,7 @@ async fn download(url: &str, file: &mut std::fs::File, stream: &str) -> Result<(
     while let Some(chunk) = response
         .chunk()
         .await
-        .map_err(|e| failed(&e.without_url()))?
+        .map_err(|e| failed(&crate::http_error(e)))?
     {
         got += chunk.len();
         if got > SAMPLE_MAX_BYTES {
