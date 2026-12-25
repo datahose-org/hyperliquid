@@ -45,7 +45,7 @@ from datahose.hyperliquid.core.l2 import (
 )
 from datahose.hyperliquid.core.l4 import DecodeError
 from datahose.hyperliquid.core.posmap import TYPE_POSMAP, cut_frame
-from datahose.hyperliquid.live import LiveStream, Stopped
+from datahose.hyperliquid.live import LiveStream, Stopped, token_refusal
 from datahose.hyperliquid.stream import Combined, Stream, usable
 
 log = logging.getLogger("datahose.hyperliquid.cache")
@@ -478,13 +478,8 @@ async def read(source: LiveStream[Any, Any] | Combined, relays: Sequence[Relay])
         while not reader.done():
             await asyncio.wait({reader}, timeout=REFUSED_CHECK_S)
             if carrier.refused and not reader.done():
-                why = (
-                    "the server refused the token (HTTP 401): check DATAHOSE_TOKEN"
-                    if carrier.has_token
-                    else "this stream needs a token (HTTP 401): set DATAHOSE_TOKEN"
-                )
                 for r in relays:
-                    r.stop(why)
+                    r.stop(token_refusal(carrier.has_token))
                 break
     finally:
         reader.cancel()

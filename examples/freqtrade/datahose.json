@@ -1,0 +1,18 @@
+{
+  "exchange": {
+    "ccxt_config": {
+      "urls": {
+        "api": {
+          "public": "http://127.0.0.1:8765",
+          "private": "https://api.hyperliquid.xyz",
+          "ws": {"public": "ws://127.0.0.1:8765/ws"}
+        }
+      }
+    },
+    "_ft_has_params": {
+      "ws_enabled": {"ohlcv": true, "orderbook": true},
+      "ws_orderbook_depth": 100,
+      "l2_limit_range": [20, 100]
+    }
+  }
+}

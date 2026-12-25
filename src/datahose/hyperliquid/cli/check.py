@@ -15,7 +15,7 @@ from datahose import hyperliquid
 from datahose.hyperliquid.cli import common
 from datahose.hyperliquid.cli.main import EXIT_FAILED, EXIT_INTERRUPTED, EXIT_OK
 from datahose.hyperliquid.core.l2 import printable
-from datahose.hyperliquid.live import LiveStream, Stopped
+from datahose.hyperliquid.live import LiveStream, Stopped, until_refused
 from datahose.hyperliquid.routes import DNS, Route
 from datahose.hyperliquid.stream import Combined, PMKind, Stream
 
@@ -129,7 +129,7 @@ async def _check(source: Stream[Any, Any] | Combined, seconds: float, wait: floa
     for s in streams:
         r.part(s.STREAM)
     loop = asyncio.get_running_loop()
-    blocks = source.blocks()
+    blocks = until_refused(source)  # a refused token can't come right by waiting
     connected = asyncio.create_task(_when_connected(source, say))
     try:
         async with asyncio.timeout(wait) as limit:  # until every stream is loaded, then `seconds` more
@@ -269,8 +269,6 @@ def report(r: Result, source: Stream[Any, Any] | Combined, coins: list[str] | No
 
     if r.stopped:
         problems.insert(0, r.stopped)
-    elif isinstance(first, LiveStream) and not first.connected_at and first.refused:
-        problems.insert(0, "the server refused the connection: token missing or invalid (environment variable DATAHOSE_TOKEN)")
     elif not first.connected_at and not r.interrupted:
         problems.insert(0, f"could not connect to the stream within {r.wait:g} s; check your internet connection and --url")
     if first.reconnects and first.connected_at:

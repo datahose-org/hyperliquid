@@ -12,6 +12,8 @@ const MARKET: &str = "BTC";
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Error> {
+    // the library's warnings (no access, missed blocks, a damaged recording) go to stderr
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn")).init();
     let name = std::env::args().nth(1).unwrap_or_else(|| "sample".into());
     let source = open_source(
         &name,

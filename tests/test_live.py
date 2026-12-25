@@ -7,6 +7,7 @@ import itertools
 import json
 import logging
 import random
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -16,6 +17,7 @@ from typing import Any
 
 import pytest
 from helpers import L4_DOC, L4_FRAMES, L4_STREAM, PM_DOC, VECTORS, Snapshots, frag, l2_frame, l4_streamer, msg, ref_msg, snapshot_doc, whole
+from websockets.asyncio.client import ClientConnection
 from websockets.asyncio.server import ServerConnection, serve
 from websockets.http11 import Request, Response
 
@@ -240,6 +242,76 @@ async def test_resumes_after_reconnect(monkeypatch: pytest.MonkeyPatch, snapshot
     assert s.state.snapshots == 1 and s.state.gaps == 0 and s.state.missed == 0 and s.books["BTC"].best(0) == ("100", "1", 1)
 
 
+async def test_a_block_whose_ack_fails_still_reaches_the_program(monkeypatch: pytest.MonkeyPatch, snapshots: Snapshots) -> None:
+    """The server closes while a block is still queued: the client takes the block (its B moves on),
+    its ack can't go out any more, and the block reaches the program anyway before the reconnect,
+    which resumes after it."""
+    monkeypatch.setattr(live, "ACK_EVERY_S", 0.0)  # an ack is due with every message
+    monkeypatch.setattr(random, "random", lambda: 0.0)
+    paths: list[str] = []
+    busy, closed = asyncio.Event(), asyncio.Event()
+
+    async def handler(ws: ServerConnection) -> None:
+        assert ws.request is not None
+        paths.append(ws.request.path)
+        if len(paths) == 1:
+            await ws.send(msg(TYPE_L2, 11, {}))
+            await ws.send(ref_msg(10, snapshots.add(10, SNAP)))
+            await asyncio.wait_for(busy.wait(), 10)  # the program is busy with block 11
+            await ws.send(msg(TYPE_L2, 12, {}))
+            await ws.close(4008, "acks more than 300 blocks behind")
+            closed.set()
+        else:
+            await ws.send(msg(TYPE_L2, 13, {}))
+        await ws.wait_closed()
+
+    async with serve(handler, "localhost", 0) as server:
+        s = L2Stream(url=f"ws://localhost:{server.sockets[0].getsockname()[1]}")
+        blocks = s.blocks()
+        got = []
+        for _ in range(4):
+            b = await asyncio.wait_for(anext(blocks), 10)
+            got.append(b.block)
+            if b.block == 11:  # a slow program: block 12 and the close arrive meanwhile
+                busy.set()
+                await asyncio.wait_for(closed.wait(), 10)
+        await blocks.aclose()
+    assert got == [10, 11, 12, 13] and paths == ["/subscribe?streams=l2", "/subscribe?streams=l2&from=12"]
+    assert s.state.missed == 0 and s.reconnects == 1
+
+
+async def test_an_ack_that_hangs_doesnt_hold_the_block_back(monkeypatch: pytest.MonkeyPatch, snapshots: Snapshots) -> None:
+    """A send waits while a closing connection lingers (up to its close timeout): the block it acks
+    reaches the program meanwhile, so a program's own read timeout can't drop it."""
+    monkeypatch.setattr(live, "ACK_EVERY_S", 0.0)
+    plain_send = ClientConnection.send
+
+    async def send(self: Any, message: Any, *args: Any, **kwargs: Any) -> None:
+        if message == "ack 12":
+            await asyncio.Event().wait()  # never sent
+        await plain_send(self, message, *args, **kwargs)
+
+    monkeypatch.setattr(ClientConnection, "send", send)
+    joined = asyncio.Event()
+
+    async def handler(ws: ServerConnection) -> None:
+        await ws.send(msg(TYPE_L2, 11, {}))
+        await ws.send(ref_msg(10, snapshots.add(10, SNAP)))
+        await asyncio.wait_for(joined.wait(), 10)  # in sync: block 12 is taken as it comes, not buffered
+        await ws.send(msg(TYPE_L2, 12, {}))
+        await ws.wait_closed()
+
+    async with serve(handler, "localhost", 0) as server:
+        s = L2Stream(url=f"ws://localhost:{server.sockets[0].getsockname()[1]}")
+        blocks = s.blocks()
+        got = []
+        for _ in range(3):
+            got.append((await asyncio.wait_for(anext(blocks), 2)).block)
+            joined.set()
+        await blocks.aclose()
+    assert got == [10, 11, 12]
+
+
 @pytest.mark.parametrize(("ip", "via"), [("127.0.0.1", "127.0.0.1"), ("127.0.0.2", "DNS")])
 async def test_connect_ip_first_then_dns(snapshots: Snapshots, ip: str, via: str) -> None:
     async def handler(ws: ServerConnection) -> None:
@@ -255,6 +327,86 @@ async def test_connect_ip_first_then_dns(snapshots: Snapshots, ip: str, via: str
         assert (await asyncio.wait_for(anext(blocks), 10)).block == 10
         await blocks.aclose()
     assert s.route is not None and s.route.ip == via
+
+
+def _ipv6_loopback() -> bool:
+    try:
+        with socket.socket(socket.AF_INET6) as s:
+            s.bind(("::1", 0))
+    except OSError:
+        return False
+    return True
+
+
+needs_ipv6 = pytest.mark.skipif(not _ipv6_loopback(), reason="no IPv6 loopback (::1) on this machine")
+
+
+@needs_ipv6
+async def test_a_way_in_that_refuses_is_passed_over(monkeypatch: pytest.MonkeyPatch, snapshots: Snapshots) -> None:
+    # ::1 plays a Cloudflare address that answers the host with its own 403 (seen 2026-12-21): the
+    # client goes on to DNS with the same ticket, and after connecting there drops the address for
+    # the reconnects, which get a ticket each
+    n = [0]
+
+    def fake(*a: Any, **k: Any) -> dict[str, Any]:
+        n[0] += 1
+        return ticket(n[0])[1]
+
+    monkeypatch.setattr(live, "connect_ticket", fake)
+    served: list[str | None] = []
+
+    async def handler(ws: ServerConnection) -> None:
+        assert ws.request is not None
+        served.append(ws.request.headers.get("Authorization"))
+        if len(served) == 1:
+            await ws.send(msg(TYPE_L2, 11, {}))
+            await ws.send(ref_msg(10, snapshots.add(10, SNAP)))
+            await asyncio.sleep(0.3)
+            await ws.close(1011, "server restart")
+        else:
+            await ws.send(msg(TYPE_L2, 12, {}))
+        await ws.wait_closed()
+
+    refused: list[str | None] = []
+
+    def refuse(ws: ServerConnection, request: Request) -> Response:
+        refused.append(request.headers.get("Authorization"))
+        return ws.respond(403, "<html>403 Forbidden cloudflare</html>\n")
+
+    async with serve(handler, "127.0.0.1", 0) as server:
+        port = server.sockets[0].getsockname()[1]
+        async with serve(handler, "::1", port, process_request=refuse):
+            s = L2Stream(url=f"ws://127.0.0.1:{port}", connect_ip="::1", token="dh_k")
+            blocks = s.blocks()
+            got = [(await asyncio.wait_for(anext(blocks), 10)).block for _ in range(3)]
+            await blocks.aclose()
+    assert got == [10, 11, 12] and n[0] == 2
+    assert refused == ["Bearer dht1.t1"] and served == ["Bearer dht1.t1", "Bearer dht1.t2"]
+    assert s.route is not None and s.route.ip == "DNS"
+
+
+@needs_ipv6
+async def test_when_every_way_refuses_dnss_answer_counts() -> None:
+    def dns_says(ws: ServerConnection, request: Request) -> Response:
+        return ws.respond(400, "unknown streams\n")
+
+    refusals = 0
+
+    def address_says(ws: ServerConnection, request: Request) -> Response:
+        nonlocal refusals
+        refusals += 1
+        return ws.respond(403, "<html>403 Forbidden cloudflare</html>\n")
+
+    async def handler(ws: ServerConnection) -> None:
+        await ws.wait_closed()
+
+    async with serve(handler, "127.0.0.1", 0, process_request=dns_says) as server:
+        port = server.sockets[0].getsockname()[1]
+        async with serve(handler, "::1", port, process_request=address_says):
+            s = L2Stream(url=f"ws://127.0.0.1:{port}", connect_ip="::1")
+            with pytest.raises(live.RequestRefused, match="unknown streams"):
+                await asyncio.wait_for(anext(s.blocks()), 10)
+    assert refusals == 1 and [r.ip for r in s._routes] == ["::1", "DNS"]  # the server refused: the address stays
 
 
 @pytest.mark.parametrize(
@@ -714,7 +866,8 @@ def ticket(n: int) -> tuple[int, dict[str, Any]]:
 
 
 def test_connect_ticket() -> None:
-    c = ConnectServer([ticket(1), (403, {"error": "coin_not_entitled", "message": "coins not in this key: ETH"}), (200, b"<html>")])
+    refusal = (403, {"error": "too_many_coins", "message": "this key is for 3 markets: name at most 3 in coins"})
+    c = ConnectServer([ticket(1), refusal, (200, b"<html>")])
     try:
         assert live.connect_url("wss://l2.datahose.org") == "https://l2.datahose.org/connect"
         assert live.connect_ticket(c.base, "dh_k", ["l2"], ["ETH", "BTC"], "bot-1")["ticket"] == "dht1.t1"
@@ -725,10 +878,10 @@ def test_connect_ticket() -> None:
             live.connect_ticket(c.base, "dh_k", ["l2"], None, "bot-1")
         assert (refused.value.status, refused.value.error, refused.value.message) == (
             403,
-            "coin_not_entitled",
-            "coins not in this key: ETH",
+            "too_many_coins",
+            "this key is for 3 markets: name at most 3 in coins",
         )
-        assert "coins" not in c.requests[1][1]  # every market of the key
+        assert "coins" not in c.requests[1][1]  # every market: a key for a number of them refuses it
         with pytest.raises(OSError, match="isn't JSON"):
             live.connect_ticket(c.base, "dh_k", ["l2"], None, "bot-1")
     finally:
@@ -763,6 +916,23 @@ async def test_api_key_ticket_per_connection(monkeypatch: pytest.MonkeyPatch, sn
     assert got == [10, 11, 12] and s.reconnects == 1
     assert auth == ["Bearer dht1.t1", "Bearer dht1.t2"]
     assert calls == [("dh_secret", ["l2"], s.slot)] * 2 and s.slot.startswith("py-")
+
+
+async def test_a_key_for_some_markets_must_name_them(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[object] = []
+
+    def refuse(_base: str, _key: str, _streams: list[str], coins: object, *_a: object, **_k: object) -> dict[str, object]:
+        asked.append(coins)
+        raise live._ConnectRefused(403, "too_many_coins", "this key is for 3 markets: name at most 3 in coins")
+
+    monkeypatch.setattr(live, "connect_ticket", refuse)
+    s = L2Stream(url="ws://localhost:1", token="dh_k", slot="desk")
+    with pytest.raises(live.AccessRefused) as refused:
+        await asyncio.wait_for(anext(s.blocks()), 10)
+    assert refused.value.error == "too_many_coins" and s.reconnects == 0 and asked == [None]
+    assert str(refused.value).endswith(
+        "name at most 3 in coins. What to do: the key is for a number of markets: name at most that many in coins (--coins)"
+    )
 
 
 @pytest.mark.parametrize(("code", "error"), [(4011, "superseded"), (4012, "revoked"), (4013, "subscription_expired")])
@@ -1935,3 +2105,14 @@ def test_stream_addresses_tickets_and_subscriptions_checked() -> None:
         alone._combine(PMStream(url="wss://stream.example"))
     assert (alone.url, alone._streams) == before
     assert not live._header_text("ticket\n") and live._header_text("ticket-1")
+
+
+def test_the_steady_clock_ignores_setting_the_machines_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Stream.steady() (the proxy's stall rule, spec/proxy.md section 4): live, the clock set an hour
+    ahead while it runs moves clock() but not steady()."""
+    s = L2Stream(url="ws://localhost:1")
+    before, steady = time.time(), s.steady()
+    assert abs(steady - before) < 5
+    monkeypatch.setattr(time, "time", lambda: before + 3600)
+    assert s.clock() >= before + 3600
+    assert steady <= s.steady() < steady + 5

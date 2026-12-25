@@ -66,9 +66,28 @@ async def test_discover_ranks_and_folds_dns(monkeypatch: pytest.MonkeyPatch) -> 
     assert got == [Route("198.51.100.1", "NRT", 0.4), Route("198.51.100.2", "NRT", 2.0), Route(DNS, "SIN", 66.0)]
 
 
+async def test_served_keeps_the_addresses_that_answer_like_dns(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 198.51.100.2 is a Cloudflare address that answers the host with its own 403 (seen 2026-12-21)
+    status = {None: 404, "198.51.100.1": 404, "198.51.100.2": 403, "198.51.100.3": None, "198.51.100.4": 404, "198.51.100.5": 404}
+
+    async def status_of(host: str, ip: str | None, timeout: float = 0) -> int | None:
+        return status[ip]
+
+    monkeypatch.setattr(routes, "status_of", status_of)
+    found = [Route(f"198.51.100.{i}", "NRT", 0.4) for i in range(1, 6)] + [Route(DNS, "SIN", 66.0)]
+    got = await routes.served("stream.example", found, keep=2)
+    assert [r.ip for r in got] == ["198.51.100.1", "198.51.100.4", DNS]
+    status[None] = None  # DNS's address didn't answer: nothing to compare with, DNS alone
+    assert [r.ip for r in await routes.served("stream.example", found)] == [DNS]
+    assert await routes.served("stream.example", [Route(DNS, "SIN", 66.0)]) == [Route(DNS, "SIN", 66.0)]
+
+
 async def test_cache(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
     calls = 0
+
+    async def status_of(host: str, ip: str | None, timeout: float = 0) -> int | None:
+        return 404
 
     async def discover(host: str, ips: list[str] | None = None) -> list[Route]:
         nonlocal calls
@@ -76,6 +95,7 @@ async def test_cache(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         return [Route("198.51.100.1", "NRT", 0.4), Route(DNS, "SIN", 66.0)]
 
     monkeypatch.setattr(routes, "discover", discover)
+    monkeypatch.setattr(routes, "status_of", status_of)
     want = [Route("198.51.100.1", "NRT", 0.4), Route(DNS, "SIN", 66.0)]
     assert await routes.cached_routes("stream.example") == want
     assert await routes.cached_routes("stream.example") == want and calls == 1  # from the cache

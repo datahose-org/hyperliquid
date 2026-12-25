@@ -12,8 +12,8 @@ gains:
 
 | Program | What it gains |
 |---|---|
-| [Freqtrade](https://datahose.org/docs/freqtrade/) | entry and exit prices from the order book of the latest block |
-| [CCXT](https://datahose.org/docs/ccxt/) | order books with 100 levels updated every block, best bid and ask, trades |
+| [Freqtrade](https://datahose.org/docs/freqtrade/) | book reads for entry and exit prices answered on your machine from the latest block, as often as it asks, none counted against Hyperliquid's request limit; with [two settings](../examples/freqtrade/), WebSocket order books with 100 levels instead of 20 over HTTP |
+| [CCXT](https://datahose.org/docs/ccxt/) | order books with 100 levels (or as many as it asks) updated every block, best bid and ask, trades; the market's trade history since the proxy started instead of Hyperliquid's last 10; [examples and evidence](../examples/ccxt/) |
 | [Hyperliquid Python SDK](https://datahose.org/docs/hyperliquid-sdk/) | deeper order books every block, with one address changed |
 
 Only tested programs are listed. For the proxy itself, see

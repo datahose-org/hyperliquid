@@ -113,6 +113,12 @@ class Stream(Generic[S, B]):
         record being played in a replay."""
         raise NotImplementedError
 
+    def steady(self) -> float:
+        """Now, on a clock that setting the machine's clock doesn't move: live, time.time() when
+        the program started plus the monotonic time since; a replay: :meth:`clock`. For measuring
+        how late blocks come (the proxy's stall rule, spec/proxy.md section 4)."""
+        return self.clock()
+
     def _play(self, lanes: Sequence[Stream[Any, Any]]) -> AsyncGenerator[Any]:
         """The blocks of ``lanes`` (this stream first, then the one :class:`Combined` adds), each
         lane's from its own state, in the order the transport delivers them."""

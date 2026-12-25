@@ -87,17 +87,17 @@ blocks and Tokio to run the client. Create a Cargo project and copy
 cargo new watch-market
 cd watch-market
 curl -o src/main.rs https://raw.githubusercontent.com/datahose-org/hyperliquid/main/examples/rust/watch_market.rs
-cargo add datahose-hyperliquid futures
+cargo add datahose-hyperliquid futures env_logger
 cargo add tokio --features macros,rt
 cargo run -- sample
 ```
 
 To build against a checkout instead, copy the file from it and add the client by its
-path, in place of the `cargo add datahose-hyperliquid futures` line:
+path, in place of the `cargo add datahose-hyperliquid futures env_logger` line:
 
 ```sh
 cargo add --path /path/to/hyperliquid/sources
-cargo add futures
+cargo add futures env_logger
 ```
 
 The program prints the block number and the best BTC bid and ask after each block.

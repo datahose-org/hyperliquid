@@ -3,7 +3,7 @@
 #[path = "../../sources/tests/common/mod.rs"]
 mod common;
 
-use common::{b64, l2, reference, snapshot, vector, vectors, Archive, Scratch, K_DOCUMENT};
+use common::{b64, l2, reference, snapshot, vector, vectors, Archive, Scratch, Server, K_DOCUMENT};
 use serde_json::json;
 
 fn check(args: &[&str]) -> (i32, String, String) {
@@ -269,4 +269,45 @@ fn a_refused_url_isnt_repeated() {
         err.contains("not a WebSocket address") && !err.contains("secret"),
         "{err}"
     );
+}
+
+/// A stream refused for its token (HTTP 401) stops check, record and proxy at once, exit 1:
+/// waiting can't help (the cache does the same).
+#[tokio::test(flavor = "multi_thread")]
+async fn a_refused_token_stops_the_command() {
+    let upstream = Server::start(Some((401, "token missing or invalid")), |_, _| async {}).await;
+    let scratch = Scratch::new("refused-token");
+    let out = scratch.0.display().to_string();
+    for command in [
+        &["check"][..],
+        &["record", "--minutes", "1", "--out", &out],
+        &["proxy", "--port", "0"],
+    ] {
+        let mut child = std::process::Command::new(env!("CARGO_BIN_EXE_datahose"))
+            .args(command)
+            .args(["--url", &upstream.url, "-q"])
+            .env_remove("DATAHOSE_TOKEN")
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut waited = 0;
+        while child.try_wait().unwrap().is_none() {
+            if waited == 200 {
+                child.kill().unwrap();
+                panic!("{command:?} didn't stop");
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            waited += 1;
+        }
+        let done = child.wait_with_output().unwrap();
+        let said = String::from_utf8_lossy(&done.stdout).into_owned()
+            + &String::from_utf8_lossy(&done.stderr);
+        assert_eq!(done.status.code(), Some(1), "{command:?}: {said}");
+        assert!(
+            said.contains("this stream needs a token (HTTP 401): set DATAHOSE_TOKEN"),
+            "{command:?}: {said}"
+        );
+    }
+    assert_eq!(std::fs::read_dir(&scratch.0).unwrap().count(), 0); // record: no file
 }

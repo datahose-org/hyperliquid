@@ -105,6 +105,13 @@ pub trait Stream: Send + Sync {
     /// time of the record being played in a replay.
     fn clock(&self) -> f64;
 
+    /// Now, on a clock that setting the machine's clock doesn't move: live, the current time when
+    /// the program started plus the monotonic time since; a replay: [`Stream::clock`]. For
+    /// measuring how late blocks come (the proxy's stall rule, spec/proxy.md section 4).
+    fn steady(&self) -> f64 {
+        self.clock()
+    }
+
     /// When the current connection started (a replay: its playback).
     fn connected_at(&self) -> f64;
 
@@ -220,6 +227,14 @@ pub(crate) fn now() -> f64 {
         .map_or(0.0, |d| d.as_secs_f64())
 }
 
+/// [`now`] when first asked, plus the monotonic time since: setting the machine's clock doesn't
+/// move it ([`Stream::steady`]).
+pub(crate) fn steady_now() -> f64 {
+    static START: std::sync::OnceLock<(std::time::Instant, f64)> = std::sync::OnceLock::new();
+    let (at, wall) = START.get_or_init(|| (std::time::Instant::now(), now()));
+    wall + at.elapsed().as_secs_f64()
+}
+
 /// Calls each tap; a stream's taps are locked only while they run.
 pub(crate) fn each_tap(taps: &std::sync::Mutex<Taps>, mut call: impl FnMut(&mut dyn Tap)) {
     for tap in crate::kind::lock(taps).iter_mut() {
@@ -291,7 +306,14 @@ pub fn document(stream: &str, content: &[u8]) -> Result<Vec<u8>, Error> {
 
 #[cfg(test)]
 mod tests {
-    use super::takes;
+    use super::{now, steady_now, takes};
+
+    #[test]
+    fn the_steady_clock_starts_at_the_current_time_and_never_goes_back() {
+        let first = steady_now();
+        assert!((first - now()).abs() < 5.0);
+        assert!(steady_now() >= first);
+    }
 
     #[test]
     fn owner_of_a_message() {

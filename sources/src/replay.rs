@@ -638,6 +638,11 @@ impl<K: Kind> Stream for Replay<K> {
 }
 
 impl<K: Kind> Replay<K> {
+    /// Whether the program named the markets (else they follow each file's header).
+    pub(crate) fn coins_named(&self) -> bool {
+        !self.core.recorded
+    }
+
     fn player(&self) -> Player<'_> {
         Player {
             lane: &self.lane,

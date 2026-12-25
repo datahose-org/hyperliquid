@@ -128,7 +128,7 @@ fn streams_help() -> String {
 }
 
 /// The data source flags of a command that reads any source.
-#[derive(Args)]
+#[derive(Args, Clone)]
 #[command(next_help_heading = "data source")]
 pub struct SourceFlags {
     /// where the data comes from: 'live' (the Datahose stream), 'cache' or 'cache:HOST:PORT' (a

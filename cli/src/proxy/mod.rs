@@ -4,25 +4,27 @@
 //! can't keep up is disconnected rather than slowing down the others. What the proxy doesn't
 //! serve (other subscriptions, info requests) goes to Hyperliquid over a connection of that
 //! program's own, opened when it first needs one (section 5). One port serves the WebSocket
-//! (`/` and `/ws`) and Hyperliquid's HTTP `POST /info`: the order book of a market it serves is
-//! answered from its books, everything else there goes to Hyperliquid; trading (`/exchange`)
-//! is refused.
+//! (`/` and `/ws`) and Hyperliquid's HTTP `POST /info`: the order book and the recent trades of a
+//! market it serves are answered from its books and the trades it has seen, everything else
+//! there goes to Hyperliquid; trading (`/exchange`) is refused.
 
+pub mod history;
 pub mod levels;
 pub mod render;
 
 use bytes::Bytes;
 use datahose_hyperliquid::{core::l2::Book, AnyBlock, L4Block, L4Book, Source};
 use futures::{SinkExt, StreamExt};
+use history::{TradeHistory, RECENT_TRADES};
 use http_body_util::{BodyExt, Full, Limited};
 use hyper::{body::Incoming, header, service::service_fn, Method, Request, Response, StatusCode};
 use hyper_util::rt::TokioIo;
 use indexmap::IndexMap;
 use levels::LevelBooks;
-use render::Subscription;
+use render::{Parsed, Subscription};
 use serde_json::Value;
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     convert::Infallible,
     sync::{
         atomic::{AtomicU64, Ordering},
@@ -58,6 +60,10 @@ const NO_LIMIT: usize = usize::MAX / 4;
 const MAX_MESSAGE: usize = 1 << 20;
 const TIMEOUT: Duration = Duration::from_secs(15);
 const CLOSE_TIMEOUT: Duration = Duration::from_secs(1);
+/// How often the log gets what was answered here and what was passed on.
+const REPORT: Duration = Duration::from_secs(60);
+/// Sent again unchanged with `repeat_s`.
+const REPEATED: [&str; 2] = ["l2Book", "bbo"];
 
 /// The last block: what every message of it carries.
 #[derive(Clone, Copy, Default)]
@@ -75,6 +81,8 @@ struct Client {
     closing: bool,
     /// Per subscription: what it last showed (as JSON).
     shown: HashMap<String, String>,
+    /// Per l2Book and bbo subscription: its last message's time.
+    sent: HashMap<String, i64>,
     tx: mpsc::Sender<String>,
     close: watch::Sender<Option<(u16, String)>>,
     /// To Hyperliquid, for what the proxy passes on: which connection (a count), the messages
@@ -107,24 +115,44 @@ impl Client {
 struct State {
     clients: HashMap<u64, Client>,
     now: Now,
+    /// Whether the stream has stalled (HTTP `l2Book` then goes to Hyperliquid).
+    stall: render::Stall,
     /// l4: the L2 books l2Book and bbo show.
     levels: LevelBooks,
+    /// The trades HTTP `recentTrades` answers with.
+    history: TradeHistory,
+    /// What the log has said once.
+    said: HashSet<String>,
+    /// Since the last report: answered here, passed on and why (`what` or `what\twhy`).
+    counts: HashMap<String, u64>,
 }
 
 /// What the reading loop handles between blocks.
 enum Asked {
     /// A program's message: (program, its text).
     Message(u64, String),
-    /// An HTTP `POST /info` body, and where the answer from the books goes (none: passed on).
-    Info(Bytes, oneshot::Sender<Option<Value>>),
+    /// An HTTP `POST /info` body, and where the answer from the books goes (JSON text; none:
+    /// passed on).
+    Info(Bytes, oneshot::Sender<Option<String>>),
 }
 
 /// Serves a source's markets to local programs.
 pub struct Proxy {
     source: Arc<Source>,
+    /// Whether it serves outcome markets, whose `l2Book` needs both sides' books.
+    outcome_markets: bool,
     l4: bool,
     pub hyperliquid_ws: String,
     pub hyperliquid_info: String,
+    /// Levels per side of an HTTP `l2Book` answer that doesn't say `nLevels` (none: 20, as
+    /// Hyperliquid's).
+    pub http_levels: Option<usize>,
+    /// An unchanged `l2Book` or `bbo` goes out again after that many seconds without a message
+    /// (none: never).
+    pub repeat_s: Option<f64>,
+    /// Trades kept per market for HTTP `recentTrades` (0: none, those requests go to
+    /// Hyperliquid); set before it runs.
+    pub trade_history: usize,
     state: Mutex<State>,
     ids: AtomicU64,
     /// The markets it serves, fixed at the first block (with those asked for).
@@ -139,6 +167,36 @@ pub struct Proxy {
     forwarding: tokio::sync::Semaphore,
 }
 
+/// Whether a live stream at `address` (none: the default) is Datahose's own: it carries every
+/// market it was asked for. A cache process or another relay doesn't say which markets it holds.
+pub fn datahose_stream(address: Option<&str>) -> bool {
+    address.is_none_or(|a| {
+        url::Url::parse(a).is_ok_and(|u| {
+            u.scheme() == "wss" && u.host_str().is_some_and(|h| h.ends_with(".datahose.org"))
+        })
+    })
+}
+
+/// The first five of `coins`, and how many there are in all if more.
+fn some(coins: &[String]) -> Vec<String> {
+    const SHOWN: usize = 5;
+    if coins.len() <= SHOWN {
+        return coins.to_vec();
+    }
+    let mut out = coins[..SHOWN].to_vec();
+    out.push(format!("... ({} in all)", coins.len()));
+    out
+}
+
+/// Why outcome markets `coins` aren't served from this source.
+fn outcome_refusal(coins: &[String]) -> String {
+    format!(
+        "{}: an outcome market's l2Book shows both its sides, so the proxy serves outcome markets \
+         from Datahose's live stream only (not from a cache process, another address or a recording)",
+        coins.join(", ")
+    )
+}
+
 fn lock(state: &Mutex<State>) -> MutexGuard<'_, State> {
     state.lock().unwrap_or_else(|e| e.into_inner())
 }
@@ -146,18 +204,55 @@ fn lock(state: &Mutex<State>) -> MutexGuard<'_, State> {
 impl Proxy {
     /// A proxy of an L2 or L4 source (one stream), else the reason it can't be. An L4 source
     /// keeps its events (`SourceOptions::events`, the default): its L2 books follow the book diffs.
+    /// Outcome markets only from Datahose's live stream.
     pub fn new(source: Arc<Source>) -> Result<Self, String> {
+        let outcome_markets =
+            source.transport() == "live" && datahose_stream(source.base().as_deref());
+        Self::with_outcome_markets(source, outcome_markets)
+    }
+
+    /// As [`Proxy::new`]; `outcome_markets`: whether it serves outcome markets, true only for a
+    /// source that carries both sides of every outcome market it has.
+    pub fn with_outcome_markets(
+        source: Arc<Source>,
+        outcome_markets: bool,
+    ) -> Result<Self, String> {
         let stream = source.stream();
         if !["l2", "l4"].contains(&stream) {
             return Err(format!(
                 "the proxy serves order books (l2, l4), not the {stream} stream"
             ));
         }
+        // markets the program named (live, or a replay's filter; a replay without one follows its files)
+        if let Some(coins) = source.coins().filter(|_| source.coins_named()) {
+            let outcome: Vec<String> = coins
+                .iter()
+                .filter(|c| render::other_side(c).is_some())
+                .cloned()
+                .collect();
+            if !outcome_markets && !outcome.is_empty() {
+                return Err(outcome_refusal(&outcome));
+            }
+            let lacking: Vec<String> = render::with_other_sides(&coins)
+                .into_iter()
+                .filter(|c| !coins.contains(c))
+                .collect();
+            if !lacking.is_empty() {
+                return Err(format!(
+                    "an outcome market's l2Book shows both its sides: add {} to the stream's coins",
+                    lacking.join(", ")
+                ));
+            }
+        }
         Ok(Self {
+            outcome_markets,
             l4: stream == "l4",
             source,
             hyperliquid_ws: HYPERLIQUID_WS.into(),
             hyperliquid_info: HYPERLIQUID_INFO.into(),
+            http_levels: None,
+            repeat_s: None,
+            trade_history: history::TRADE_HISTORY,
             state: Mutex::new(State::default()),
             ids: AtomicU64::new(0),
             served: Mutex::new(Vec::new()),
@@ -212,15 +307,121 @@ impl Proxy {
         }
     }
 
-    /// An HTTP `POST /info` answered from the books: `l2Book` of a market it serves, while its
-    /// books are those of a block. None: passed on to Hyperliquid.
-    fn info(&self, body: &[u8]) -> Option<Value> {
+    /// An HTTP `POST /info` answered here (JSON text): `l2Book` or `recentTrades` of a market it
+    /// serves, while its books are those of a block and the stream hasn't stalled
+    /// (`recentTrades`: with at least 10 trades held). None: passed on to Hyperliquid.
+    fn info(&self, body: &[u8]) -> Option<String> {
         let request: Value = serde_json::from_slice(body).ok()?;
-        let sub = render::info_subscription(&request)?;
-        if !self.markets().contains(&sub.coin) || !self.synced() {
+        let levels = self.http_levels.unwrap_or(render::INFO_LEVELS);
+        // l2Book or recentTrades: one of the types it answers
+        let what = format!("HTTP {}", request["type"].as_str().unwrap_or_default());
+        let what = what.as_str();
+        let sub = match render::info_subscription(&request, levels) {
+            Parsed::Other => return None, // another request: Hyperliquid's
+            Parsed::PassOn(why) => {
+                // outside the spec: an error
+                let say = format!("{what} passed on to Hyperliquid: {why}");
+                self.passed_on(what, &why, &say, log::Level::Error);
+                return None;
+            }
+            Parsed::Serve(sub) => sub,
+        };
+        if !self.markets().contains(&sub.coin) {
+            let why = format!("{} isn't served by this proxy", sub.coin);
+            let say = format!("{what} passed on to Hyperliquid: {why}");
+            self.passed_on(what, &why, &say, log::Level::Warn);
             return None;
         }
-        self.current(&sub)?.get_mut("data").map(Value::take)
+        if !self.synced() {
+            self.passed_on(what, "resync", "", log::Level::Info);
+            return None;
+        }
+        if lock(&self.state).stall.at(self.source.steady()) {
+            self.passed_on(what, "stalled", "", log::Level::Info);
+            return None;
+        }
+        if sub.kind == "recentTrades" {
+            return self.recent_trades(&sub.coin);
+        }
+        let answer = self.current(&sub)?.get_mut("data").map(Value::take)?;
+        let mut state = lock(&self.state);
+        *state.counts.entry(what.into()).or_default() += 1;
+        if self.http_levels.is_none()
+            && request.get("nLevels").is_none()
+            && state.said.insert("hint".into())
+        {
+            log::warn!(target: LOG,
+                "programs read order books over HTTP with {} levels per side, as from Hyperliquid; \
+                 start the proxy with --http-levels 100 to give them more",
+                render::INFO_LEVELS
+            );
+        }
+        Some(answer.to_string())
+    }
+
+    fn recent_trades(&self, coin: &str) -> Option<String> {
+        const WHAT: &str = "HTTP recentTrades";
+        let mut state = lock(&self.state);
+        let why = if state.history.cap == 0 {
+            "trade history off".to_owned()
+        } else if let Some(answer) = state.history.answer(coin) {
+            *state.counts.entry(WHAT.into()).or_default() += 1;
+            return Some(answer);
+        } else {
+            // Hyperliquid's has 10: ours has no fewer
+            format!("fewer than {RECENT_TRADES} trades yet")
+        };
+        drop(state);
+        self.passed_on(WHAT, &why, "", log::Level::Info);
+        None
+    }
+
+    /// Counted for the report under `what`; the log says `say` once, at `level`.
+    fn passed_on(&self, what: &str, why: &str, say: &str, level: log::Level) {
+        *lock(&self.state)
+            .counts
+            .entry(format!("{what}\t{why}"))
+            .or_default() += 1;
+        self.say(say, level);
+    }
+
+    /// `text` in the log, once.
+    fn say(&self, text: &str, level: log::Level) {
+        if !text.is_empty() && lock(&self.state).said.insert(text.to_owned()) {
+            log::log!(target: LOG, level, "{text}");
+        }
+    }
+
+    /// What was answered here and what was passed on to Hyperliquid since the last report, and
+    /// why (empty: nothing). Counting starts again.
+    pub fn report(&self) -> String {
+        let counts = std::mem::take(&mut lock(&self.state).counts);
+        if counts.is_empty() {
+            return String::new();
+        }
+        let part = |what: &str| {
+            let prefix = format!("{what}\t");
+            let mut reasons: Vec<(u64, &str)> = counts
+                .iter()
+                .filter_map(|(k, n)| k.strip_prefix(&prefix).map(|why| (*n, why)))
+                .collect();
+            reasons.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
+            let passed: u64 = reasons.iter().map(|r| r.0).sum();
+            let why = if reasons.is_empty() {
+                String::new()
+            } else {
+                let each: Vec<String> = reasons.iter().map(|(n, k)| format!("{k} {n}")).collect();
+                format!(" ({})", each.join(", "))
+            };
+            let here = counts.get(what).copied().unwrap_or(0);
+            format!("{what} here {here}, passed on {passed}{why}")
+        };
+        format!(
+            "{}; {}; {}",
+            part("HTTP l2Book"),
+            part("HTTP recentTrades"),
+            part("subscriptions")
+        )
     }
 
     /// Read the source, every block passed on: the first block within `wait` (then the markets
@@ -240,8 +441,11 @@ impl Proxy {
             .unwrap_or_else(|e| e.into_inner())
             .take()
             .ok_or("the proxy runs once")?;
+        lock(&self.state).history = TradeHistory::new(self.trade_history);
+        let mut report = tokio::time::interval_at(tokio::time::Instant::now() + REPORT, REPORT);
         loop {
-            let mut blocks = self.source.blocks();
+            // a refused token can't come right by waiting
+            let mut blocks = self.source.blocks_until_refused();
             loop {
                 let next = if first {
                     match tokio::time::timeout(wait, blocks.next()).await {
@@ -262,6 +466,13 @@ impl Proxy {
                                 Asked::Info(body, reply) => {
                                     let _ = reply.send(self.info(&body));
                                 }
+                            }
+                            continue;
+                        }
+                        _ = report.tick() => {
+                            let line = self.report();
+                            if !line.is_empty() {
+                                log::info!(target: LOG, "last minute: {line}");
                             }
                             continue;
                         }
@@ -297,15 +508,39 @@ impl Proxy {
             .coins()
             .unwrap_or_default()
             .into_iter()
-            .filter(|c| !have.contains(c))
+            // an outcome market is there when either side is: its l2Book shows both; one not
+            // served (a recording's own markets) needn't be there
+            .filter(|c| {
+                let other = render::other_side(c);
+                !have.contains(c)
+                    && !other.as_ref().is_some_and(|o| have.contains(o))
+                    && (self.outcome_markets || other.is_none())
+            })
             .collect();
         missing.sort();
         missing.dedup(); // a market named twice (--coins, or a recording's header)
         if missing.is_empty() {
             let mut served = have;
-            served.extend(self.source.coins().unwrap_or_default());
+            match self.source.coins() {
+                Some(coins) => served.extend(coins),
+                // every market: an outcome market whose own side has no orders yet too
+                None => served = render::with_other_sides(&served),
+            }
             served.sort();
             served.dedup();
+            if !self.outcome_markets {
+                let (left, rest): (Vec<String>, Vec<String>) = served
+                    .into_iter()
+                    .partition(|c| render::other_side(c).is_some());
+                served = rest;
+                if !left.is_empty() {
+                    if served.is_empty() {
+                        return Err(outcome_refusal(&some(&left)));
+                    }
+                    log::warn!(target: LOG, "left out: {}", outcome_refusal(&some(&left)));
+                }
+            }
+            lock(&self.state).history.serve(&served);
             *self.served.lock().unwrap_or_else(|e| e.into_inner()) = served;
             return Ok(());
         }
@@ -316,9 +551,9 @@ impl Proxy {
     }
 
     fn block(&self, block: &AnyBlock) {
-        let (time, height, snapshot) = match block {
-            AnyBlock::L2(b) => (b.time.as_str(), b.block, b.snapshot),
-            AnyBlock::L4(b) => (b.time.as_str(), b.block, b.snapshot),
+        let (time, height, snapshot, trades) = match block {
+            AnyBlock::L2(b) => (b.time.as_str(), b.block, b.snapshot, &b.trades),
+            AnyBlock::L4(b) => (b.time.as_str(), b.block, b.snapshot, &b.trades),
             AnyBlock::Pm(_) => return,
         };
         let diffs = match block {
@@ -335,10 +570,10 @@ impl Proxy {
         };
         {
             let mut state = lock(&self.state);
-            state.now = Now {
-                time_ms: render::block_ms(time),
-                height,
-            };
+            let time_ms = render::block_ms(time);
+            state.now = Now { time_ms, height };
+            state.stall.block(time_ms, self.source.steady()); // setting the machine's clock doesn't count
+            state.history.block(trades, snapshot);
             if self.l4 {
                 let books = self.l4_books();
                 if snapshot {
@@ -373,12 +608,20 @@ impl Proxy {
                     c.send(&render::subscription_response(&msg));
                     c.subs.insert(sub.key.clone(), sub.clone());
                     offer(c, &sub, first.as_ref(), true);
+                    *state.counts.entry("subscriptions".into()).or_default() += 1;
                     fresh.push((id, sub.key));
                 }
             }
         }
         // one message per subscription and block, shared by the programs
         let mut cache: HashMap<String, Option<Value>> = HashMap::new();
+        // what a subscription shows now, for a repeat
+        let mut now: HashMap<String, Option<Value>> = HashMap::new();
+        let (time_ms, stalled) = {
+            let state = lock(&self.state);
+            let stalled = self.repeat_s.is_some() && state.stall.at(self.source.steady());
+            (state.now.time_ms, stalled)
+        };
         let subs: Vec<(u64, Subscription)> = lock(&self.state)
             .clients
             .iter()
@@ -391,9 +634,22 @@ impl Proxy {
             if !cache.contains_key(&sub.key) {
                 cache.insert(sub.key.clone(), self.message(&sub, &view));
             }
+            let last = lock(&self.state)
+                .clients
+                .get(&id)
+                .and_then(|c| c.sent.get(&sub.key).copied());
+            let due = REPEATED.contains(&sub.kind.as_str())
+                && render::repeat_due(last, time_ms, self.repeat_s, stalled);
+            let mut msg = cache[&sub.key].as_ref();
+            if due && msg.is_none() {
+                if !now.contains_key(&sub.key) {
+                    now.insert(sub.key.clone(), self.current(&sub));
+                }
+                msg = now[&sub.key].as_ref();
+            }
             let mut state = lock(&self.state);
             if let Some(c) = state.clients.get_mut(&id) {
-                offer(c, &sub, cache[&sub.key].as_ref(), snapshot);
+                offer(c, &sub, msg, snapshot || due);
             }
         }
     }
@@ -428,7 +684,14 @@ impl Proxy {
             "untriggeredOrders" => {
                 (snapshot || triggers_changed(b.statuses, &sub.coin)).then(|| self.current(sub))?
             }
-            _ => (snapshot || changed.contains(&sub.coin)).then(|| self.current(sub))?,
+            _ => {
+                // an outcome market's l2Book shows its other side too
+                let other = (sub.kind == "l2Book")
+                    .then(|| render::other_side(&sub.coin))
+                    .flatten()
+                    .is_some_and(|o| changed.contains(&o));
+                (snapshot || changed.contains(&sub.coin) || other).then(|| self.current(sub))?
+            }
         }
     }
 
@@ -437,7 +700,17 @@ impl Proxy {
         let now = lock(&self.state).now;
         let (t, h) = (now.time_ms, now.height);
         match sub.kind.as_str() {
-            "l2Book" => Some(render::l2_book(sub, self.l2_book(&sub.coin).as_ref(), t)),
+            "l2Book" => {
+                let own = self.l2_book(&sub.coin);
+                // an outcome market: Hyperliquid's l2Book shows both sides (bbo doesn't)
+                let book = match render::other_side(&sub.coin) {
+                    Some(other) => {
+                        Some(render::merged(own.as_ref(), self.l2_book(&other).as_ref()))
+                    }
+                    None => own,
+                };
+                Some(render::l2_book(sub, book.as_ref(), t))
+            }
             "bbo" => Some(render::bbo(&sub.coin, self.l2_book(&sub.coin).as_ref(), t)),
             "l4Book" => {
                 let book = self.source.l4().and_then(|v| v.book(&sub.coin));
@@ -494,12 +767,26 @@ impl Proxy {
     fn subscription(self: &Arc<Self>, id: u64, msg: &Value, raw: &str) {
         let add = msg.get("method").and_then(Value::as_str) == Some("subscribe");
         let null = Value::Null;
-        let sub =
-            match render::parse_subscription(msg.get("subscription").unwrap_or(&null), self.l4) {
-                Err(e) => return self.send(id, &render::error(&e)),
-                Ok(None) => return self.pass_on(id, raw), // a type Hyperliquid serves
-                Ok(Some(sub)) => sub,
-            };
+        let subscription = msg.get("subscription").unwrap_or(&null);
+        let sub = match render::parse_subscription(subscription, self.l4) {
+            Err(e) => return self.send(id, &render::error(&e)),
+            Ok(Parsed::Other) => return self.pass_on(id, raw), // a type Hyperliquid serves
+            Ok(Parsed::PassOn(why)) => {
+                // one of ours, but not as we know it: Hyperliquid's answer
+                let kind = subscription["type"].as_str().unwrap_or_default();
+                let method = if add { "subscription" } else { "unsubscribe" };
+                let say = format!("{kind} {method} passed on to Hyperliquid: {why}");
+                // outside the spec: an error
+                if add {
+                    let why = format!("{kind}: {why}");
+                    self.passed_on("subscriptions", &why, &say, log::Level::Error);
+                } else {
+                    self.say(&say, log::Level::Error);
+                }
+                return self.pass_on(id, raw);
+            }
+            Ok(Parsed::Serve(sub)) => sub,
+        };
         let markets = self.markets();
         if !markets.contains(&sub.coin) {
             let text = format!(
@@ -535,9 +822,11 @@ impl Proxy {
         if !add {
             c.subs.shift_remove(&sub.key);
             c.shown.remove(&sub.key);
+            c.sent.remove(&sub.key);
         } else if !c.subs.contains_key(&sub.key) {
             c.subs.insert(sub.key.clone(), sub.clone());
             offer(c, &sub, first.as_ref(), false);
+            *state.counts.entry("subscriptions".into()).or_default() += 1;
         }
     }
 
@@ -639,6 +928,7 @@ impl Proxy {
                 waiting: IndexMap::new(),
                 closing: false,
                 shown: HashMap::new(),
+                sent: HashMap::new(),
                 tx,
                 close,
                 upstream: None,
@@ -757,6 +1047,11 @@ fn offer(c: &mut Client, sub: &Subscription, msg: Option<&Value>, again: bool) {
             return;
         }
         c.shown.insert(sub.key.clone(), now);
+    }
+    if REPEATED.contains(&sub.kind.as_str()) {
+        if let Some(t) = msg["data"]["time"].as_i64() {
+            c.sent.insert(sub.key.clone(), t);
+        }
     }
     c.send(msg);
 }
@@ -937,7 +1232,7 @@ async fn handle(proxy: Arc<Proxy>, http: reqwest::Client, mut req: Request<Incom
         if let Ok(Some(answer)) = answer.await {
             return Response::builder()
                 .header(header::CONTENT_TYPE, "application/json")
-                .body(Full::new(Bytes::from(answer.to_string())))
+                .body(Full::new(Bytes::from(answer)))
                 .expect("a valid response");
         }
         // at most FORWARDING_AT_ONCE at a time, as the Python proxy: more are turned away at once

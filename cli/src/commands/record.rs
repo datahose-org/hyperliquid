@@ -70,7 +70,8 @@ pub async fn run(args: &RecordArgs) -> Result<i32, CliError> {
         .minutes
         .and_then(|m| std::time::Duration::try_from_secs_f64(m * 60.0).ok());
     let read = async {
-        let mut stream = source.blocks();
+        // a refused token can't come right by waiting
+        let mut stream = source.blocks_until_refused();
         while let Some(block) = stream.next().await {
             let block = block.map_err(|e| CliError(e.to_string()))?;
             if let Some(why) = recorder.error() {

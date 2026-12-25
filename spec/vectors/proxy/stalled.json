@@ -1,0 +1,15 @@
+{
+  "comment": "spec/proxy.md section 4: whether the stream has stalled. Feed each case's blocks ([time, received]) in order, then ask at clock; stalled: the HTTP l2Book goes to Hyperliquid.",
+  "stall_s": 2,
+  "cases": [
+    {"name": "blocks arriving as usual", "blocks": [["1970-01-01T00:00:10.0", 10.3], ["1970-01-01T00:00:10.1", 10.4]], "clock": 10.5, "stalled": false},
+    {"name": "a stall just under the limit", "blocks": [["1970-01-01T00:00:10.0", 10.3], ["1970-01-01T00:00:10.1", 10.4]], "clock": 12.3, "stalled": false},
+    {"name": "a stall over the limit", "blocks": [["1970-01-01T00:00:10.0", 10.3], ["1970-01-01T00:00:10.1", 10.4]], "clock": 12.5, "stalled": true},
+    {"name": "the machine's clock 30 s ahead", "blocks": [["1970-01-01T00:00:10.0", 40.3], ["1970-01-01T00:00:10.1", 40.4]], "clock": 40.5, "stalled": false},
+    {"name": "the machine's clock 30 s behind", "blocks": [["1970-01-01T00:00:10.0", -19.7], ["1970-01-01T00:00:10.1", -19.6]], "clock": -19.5, "stalled": false},
+    {"name": "old blocks arriving after a reconnect", "blocks": [["1970-01-01T00:00:10.0", 10.3], ["1970-01-01T00:00:11.0", 25.0]], "clock": 25.0, "stalled": true},
+    {"name": "caught up again", "blocks": [["1970-01-01T00:00:10.0", 10.3], ["1970-01-01T00:00:11.0", 25.0], ["1970-01-01T00:00:24.8", 25.1]], "clock": 25.2, "stalled": false},
+    {"name": "a snapshot older than the blocks after it", "blocks": [["1970-01-01T00:00:05.0", 10.3], ["1970-01-01T00:00:10.1", 10.4]], "clock": 10.5, "stalled": false},
+    {"name": "no block yet", "blocks": [], "clock": 10.0, "stalled": true}
+  ]
+}

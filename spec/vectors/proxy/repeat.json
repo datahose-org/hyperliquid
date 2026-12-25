@@ -1,0 +1,77 @@
+{
+ "description": "spec/proxy.md section 3 (repeat): whether an l2Book or bbo subscription whose view hasn't changed gets its message again at a block: repeat_s (null: repeats off), the time of its last message (last_ms, null: none yet), the block's time (time_ms), whether the stream has stalled (section 4), and the answer (due).",
+ "cases": [
+  {
+   "name": "off",
+   "repeat_s": null,
+   "last_ms": 1000,
+   "time_ms": 99000,
+   "stalled": false,
+   "due": false
+  },
+  {
+   "name": "nothing sent yet",
+   "repeat_s": 1,
+   "last_ms": null,
+   "time_ms": 5000,
+   "stalled": false,
+   "due": false
+  },
+  {
+   "name": "too soon",
+   "repeat_s": 1,
+   "last_ms": 1000,
+   "time_ms": 1999,
+   "stalled": false,
+   "due": false
+  },
+  {
+   "name": "exactly then",
+   "repeat_s": 1,
+   "last_ms": 1000,
+   "time_ms": 2000,
+   "stalled": false,
+   "due": true
+  },
+  {
+   "name": "later",
+   "repeat_s": 1,
+   "last_ms": 1000,
+   "time_ms": 7300,
+   "stalled": false,
+   "due": true
+  },
+  {
+   "name": "stalled",
+   "repeat_s": 1,
+   "last_ms": 1000,
+   "time_ms": 7300,
+   "stalled": true,
+   "due": false
+  },
+  {
+   "name": "a fraction too soon",
+   "repeat_s": 0.25,
+   "last_ms": 1794592828107,
+   "time_ms": 1794592828356,
+   "stalled": false,
+   "due": false
+  },
+  {
+   "name": "a fraction",
+   "repeat_s": 0.25,
+   "last_ms": 1794592828107,
+   "time_ms": 1794592828357,
+   "stalled": false,
+   "due": true
+  },
+  {
+   "name": "seconds that are no whole number of milliseconds times 1000",
+   "repeat_s": 4.03,
+   "last_ms": 1000,
+   "time_ms": 5030,
+   "stalled": false,
+   "due": true
+  }
+ ]
+}

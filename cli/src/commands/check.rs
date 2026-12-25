@@ -190,7 +190,8 @@ async fn check(source: &Source, seconds: f64, wait: f64, say: &dyn Fn(&str)) -> 
     let started = now();
     // None: no deadline (past the clock's range)
     let mut until = deadline(wait);
-    let mut blocks = source.blocks();
+    // a refused token can't come right by waiting
+    let mut blocks = source.blocks_until_refused();
     // a replay opens at once: said before anything it plays; live, only while nothing loaded
     let mut said_connected = !live;
     if !live {
@@ -500,11 +501,6 @@ fn report(r: &Checked, source: &Source, coins: Option<&[String]>, started: f64) 
 
     if !r.stopped.is_empty() {
         problems.insert(0, r.stopped.clone());
-    } else if connected_at == 0.0 && source.refused().is_some() {
-        problems.insert(
-            0,
-            "the server refused the connection: token missing or invalid (environment variable DATAHOSE_TOKEN)".into(),
-        );
     } else if connected_at == 0.0 && !r.interrupted {
         problems.insert(
             0,

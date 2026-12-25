@@ -11,7 +11,7 @@ from typing import Any, Final
 
 from datahose.hyperliquid.cli import common
 from datahose.hyperliquid.cli.main import EXIT_OK, CliError
-from datahose.hyperliquid.live import Stopped
+from datahose.hyperliquid.live import Stopped, until_refused
 from datahose.hyperliquid.record import Recorder
 from datahose.hyperliquid.stream import Combined, Stream
 
@@ -52,7 +52,7 @@ async def _record(stream: Stream[Any, Any] | Combined, out: Path, minutes: float
     blocks = 0
     loop = asyncio.get_running_loop()
     with Recorder(stream, out) as rec:
-        source = stream.blocks()
+        source = until_refused(stream)  # a refused token can't come right by waiting
         try:
             async with asyncio.timeout(None if minutes is None else minutes * 60) as limit:
 

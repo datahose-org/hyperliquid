@@ -58,7 +58,7 @@ pub use datahose_hyperliquid_core::{
 pub use error::{ArchiveError, DecodeError, Error, ProtocolError, SourceError, Stopped};
 pub use fetch::{address_shown, allowed_outside, http_error, outside_client, Fetcher, USER_AGENT};
 pub use kind::{AnyBlock, Kind, L2Kind, L4Kind, PMKind};
-pub use live::{check_ws_address, L2Stream, L4Stream, Live, LiveOptions, PMStream};
+pub use live::{check_ws_address, token_refusal, L2Stream, L4Stream, Live, LiveOptions, PMStream};
 pub use replay::{open_replay, L2Replay, L4Replay, PMReplay, Replay, ReplayOptions};
 pub use sources::{open_source, Source, SourceOptions};
 pub use stream::{document, takes, usable, Combine, Combined, CombinedBlock, Stream, Tap, Taps};

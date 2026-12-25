@@ -2,8 +2,9 @@
 
 The stream runs on Cloudflare. DNS answers with the addresses Cloudflare assigned to the host,
 and some networks route those to a far-away Cloudflare location while other Cloudflare
-addresses enter nearby. Cloudflare serves every host name on its addresses (the TLS server
-name and the Host header pick the site), so the client can connect to any of them.
+addresses enter nearby. Cloudflare serves a host name on almost all of its addresses (the TLS
+server name and the Host header pick the site), so the client can connect to them; the few that
+answer a host with a refusal of their own are left out (:func:`served`).
 
 :func:`discover` probes one or two addresses from every block of Cloudflare's published ranges
 (fetched from Cloudflare at each search, :func:`current_ranges`), plus the DNS answer, and ranks
@@ -43,6 +44,7 @@ RANGES_MAX_AGE_S: Final[float] = 30 * 86_400.0  # a cached copy is used this lon
 MAX_CANDIDATES: Final[int] = 200  # probes per search, whatever the ranges look like
 PROBE_TIMEOUT_S: Final[float] = 3.0
 CACHE_TTL_S: Final[float] = 86_400.0
+KEEP: Final[int] = 3  # addresses tried before DNS
 # DNS is kept unless another address is faster by this much (and by this share of DNS's time)
 MIN_GAIN_MS: Final[float] = 5.0
 MIN_GAIN_SHARE: Final[float] = 0.2
@@ -139,22 +141,49 @@ async def current_ranges() -> list[str]:
     return []
 
 
-async def colo_of(host: str, ip: str, timeout: float = PROBE_TIMEOUT_S) -> str | None:
-    """The Cloudflare location that answers ``https://host/cdn-cgi/trace`` at ``ip``; None if
-    ``ip`` doesn't serve ``host``."""
+async def _get(host: str, ip: str | None, path: str, timeout: float) -> str | None:
+    """The start of the answer to ``GET https://host<path>`` at ``ip`` (None: the address DNS
+    gives); None without one."""
     try:
         async with asyncio.timeout(timeout):
-            reader, writer = await asyncio.open_connection(ip, 443, ssl=ssl.create_default_context(), server_hostname=host)
+            reader, writer = await asyncio.open_connection(ip or host, 443, ssl=ssl.create_default_context(), server_hostname=host)
             try:
-                writer.write(f"GET /cdn-cgi/trace HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
-                body = (await reader.read(4096)).decode("latin-1")
+                writer.write(f"GET {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
+                return (await reader.read(4096)).decode("latin-1")
             finally:
                 writer.close()
     except (OSError, TimeoutError, ValueError):  # ssl.SSLError is an OSError
         return None
-    if not body.startswith("HTTP/1.1 200"):
+
+
+async def colo_of(host: str, ip: str, timeout: float = PROBE_TIMEOUT_S) -> str | None:
+    """The Cloudflare location that answers ``https://host/cdn-cgi/trace`` at ``ip``; None if
+    ``ip`` doesn't answer it. Every Cloudflare address answers it, also for a host it doesn't
+    serve (:func:`served`)."""
+    body = await _get(host, ip, "/cdn-cgi/trace", timeout)
+    if body is None or not body.startswith("HTTP/1.1 200"):
         return None
     return next((line[5:] for line in body.splitlines() if line.startswith("colo=")), None)
+
+
+async def status_of(host: str, ip: str | None, timeout: float = PROBE_TIMEOUT_S) -> int | None:
+    """The HTTP status ``GET https://host/`` gets at ``ip`` (None: the address DNS gives); None
+    without an answer."""
+    head = (await _get(host, ip, "/", timeout) or "").split(None, 2)
+    return int(head[1]) if len(head) > 1 and head[0].startswith("HTTP/") and head[1].isdigit() else None
+
+
+async def served(host: str, paths: list[Route], keep: int = KEEP) -> list[Route]:
+    """``paths`` (connect order, DNS last) without the addresses that don't serve ``host``, at most
+    ``keep`` of them: some Cloudflare addresses answer every request for a host they don't serve
+    with a refusal of their own (403). An address is kept when ``GET /`` gets the status it gets at
+    the address DNS gives; without that answer only DNS is left."""
+    ips = [p for p in paths if p.ip != DNS]
+    if not ips:
+        return paths
+    want, *got = await asyncio.gather(status_of(host, None), *(status_of(host, p.ip) for p in ips))
+    kept = [p for p, status in zip(ips, got, strict=True) if want is not None and status == want]
+    return [*kept[:keep], *(p for p in paths if p.ip == DNS)]
 
 
 async def rtt_ms(ip: str, tries: int = 3, timeout: float = PROBE_TIMEOUT_S) -> float | None:
@@ -210,7 +239,7 @@ async def discover(host: str, ips: list[str] | None = None) -> list[Route]:
     return sorted(rest, key=lambda p: p.rtt_ms)
 
 
-def choose(paths: list[Route], keep: int = 3) -> list[Route]:
+def choose(paths: list[Route], keep: int = KEEP) -> list[Route]:
     """Connect order: up to ``keep`` addresses clearly faster than DNS, then DNS (always last)."""
     dns = next((p for p in paths if p.ip == DNS), None)
     if dns is None:
@@ -267,12 +296,13 @@ def forget(host: str) -> None:
 
 
 async def cached_routes(host: str) -> list[Route]:
-    """:func:`choose` over :func:`discover`, cached for :data:`CACHE_TTL_S` per host."""
+    """:func:`choose` over :func:`discover`, the addresses checked by :func:`served`, cached for
+    :data:`CACHE_TTL_S` per host."""
     now = time.time()
     paths = _read_cache(host, now)
     if paths:
         return paths
-    paths = choose(await discover(host))
+    paths = await served(host, choose(await discover(host), keep=2 * KEEP))
     _write_cache(host, paths, now)
     return paths
 
@@ -283,10 +313,15 @@ def main(argv: list[str] | None = None) -> int:
     if len(args) != 1:
         print("usage: python -m datahose.hyperliquid.routes HOST", file=sys.stderr)
         return 2
-    paths = asyncio.run(discover(args[0]))
+
+    async def search(host: str) -> tuple[list[Route], list[Route]]:
+        paths = await discover(host)
+        return paths, await served(host, choose(paths, keep=2 * KEEP))
+
+    paths, order = asyncio.run(search(args[0]))
     for p in paths:
         print(f"{p.rtt_ms:7.1f} ms  {p.colo:4}  {p.ip}")
-    print(f"{len(paths)} paths; connect order: {', '.join(p.ip for p in choose(paths))}")
+    print(f"{len(paths)} paths; connect order: {', '.join(p.ip for p in order)}")
     return 0
 
 

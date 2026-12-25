@@ -9,7 +9,10 @@
 | PositionMap (`posmap`) | Open perpetual positions by market and account, with size and entry price when known | Follow changes in exposure for a market or account |
 
 Market names are case-sensitive, for example `BTC` or `xyz:XYZ100`. Filter to the
-markets you need with `coins` in either client or `--coins BTC,ETH` on the command line.
+markets you need with `coins` in either client or `--coins BTC,ETH` on the command line;
+a key for a number of markets needs them named
+([keys for a number of markets](sources.md#connect-live)). An outcome market has two sides, each
+with a name of its own (`#14920`, `#14921`); on a key they count as one market.
 Use decimal arithmetic for prices and sizes.
 
 ## Read the book after each block

@@ -51,7 +51,7 @@ datahose = "datahose.hyperliquid.cli.main:entry"
 hyperliquid = "datahose.hyperliquid.cli"
 
 [project.optional-dependencies]
-fast = ["datahose-hyperliquid-fast==1.0.1"]
+fast = ["datahose-hyperliquid-fast==1.1.0"]
 dev = ["pytest>=8.0", "pytest-asyncio>=1.0", "mypy>=2.4.1", "ruff>=0.17.6"]
 
 [tool.pytest.ini_options]

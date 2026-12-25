@@ -12,7 +12,7 @@ use crate::{
     fetch::{connect_client, http_client, Fetcher, LiveFetch, Proxying, USER_AGENT},
     kind::{lock, sealed, AnyBlock, DynLane, Kind, L2Kind, L4Kind, Lane, PMKind, Reading},
     routes::{self, Route, DNS},
-    stream::{each_tap, now, takes, Combine, Stream, Taps},
+    stream::{each_tap, now, steady_now, takes, Combine, Stream, Taps},
     tls,
 };
 use bytes::Bytes;
@@ -55,7 +55,7 @@ const OPEN_TIMEOUT: Duration = Duration::from_secs(10);
 /// schedule), it reads for SILENCE_GRACE first.
 const SUSPENDED: Duration = Duration::from_millis(500);
 const SILENCE_GRACE: Duration = Duration::from_secs(1);
-/// Markets per subscription; leave out coins for all of them.
+/// Markets per subscription; leave out coins for all of them (on a key for all markets).
 pub(crate) const MAX_COINS: usize = 1000;
 pub(crate) const TOKEN_ENV: &str = "DATAHOSE_TOKEN";
 /// An API key: traded for a ticket at `/connect` (spec/l2.md section 1).
@@ -79,6 +79,16 @@ fn stream_address(connect: &str) -> String {
         _ => address.to_owned(),
     }
 }
+/// Why a stream refused for its token (HTTP 401) can't be read: only a token set anew helps.
+#[doc(hidden)]
+pub fn token_refusal(had_token: bool) -> String {
+    if had_token {
+        format!("the server refused the token (HTTP 401): check {TOKEN_ENV}")
+    } else {
+        format!("this stream needs a token (HTTP 401): set {TOKEN_ENV}")
+    }
+}
+
 /// What the user can do about a refusal of an API key (spec/l2.md section 1), added to
 /// `AccessRefused`'s message.
 fn access_advice(error: &str, key: Option<&str>) -> String {
@@ -98,8 +108,7 @@ fn access_advice(error: &str, key: Option<&str>) -> String {
             "the key doesn't include this stream: ask only for the streams it covers \
              (a key gives L2 with PositionMap, L4 with PositionMap, or PositionMap alone)"
         }
-        "coin_not_entitled" => "the key doesn't include all these markets: ask only for the ones it covers",
-        "too_many_coins" => "the key allows fewer markets than asked for: ask for fewer",
+        "too_many_coins" => "the key is for a number of markets: name at most that many in coins (--coins)",
         "wrong_endpoint" => "the key belongs to another Datahose address: connect to the one named",
         "superseded" => {
             "another program connected with the same key (or the same slot name) and took this connection's place; \
@@ -265,6 +274,9 @@ struct Io {
     connected_at: f64,
     /// The last connection attempt got HTTP 401: the token is missing or wrong.
     refused: bool,
+    /// A 401 ends `blocks` with `AccessRefused` (`Source::blocks_until_refused`) instead of a
+    /// slow retry.
+    stop_on_refused: bool,
     /// The way in of the current connection.
     route: Option<Route>,
     reconnects: u64,
@@ -319,7 +331,7 @@ pub(crate) fn subscribe_url(
         let coins: BTreeSet<&String> = coins.iter().collect();
         if coins.len() > MAX_COINS {
             return Err(Error::ValueError(format!(
-                "at most {MAX_COINS} markets per subscription; leave out coins to get all markets"
+                "at most {MAX_COINS} markets per subscription; leave out coins to get all markets (on a key for all markets)"
             )));
         }
         let coins: Vec<String> = coins.into_iter().map(|c| quote(c)).collect();
@@ -330,7 +342,7 @@ pub(crate) fn subscribe_url(
     if target + RESUME_MAX.len() > MAX_URL {
         // long market names: more than the server takes (and over 64 KiB, the handshake would panic)
         return Err(Error::ValueError(format!(
-            "the market names make the subscription longer than {MAX_URL} characters; leave out coins to get all markets"
+            "the market names make the subscription longer than {MAX_URL} characters; leave out coins to get all markets (on a key for all markets)"
         )));
     }
     Ok(url)
@@ -581,6 +593,13 @@ impl<K: Kind> Live<K> {
         self.io().refused
     }
 
+    /// From now on a refusal of the token (HTTP 401) ends `blocks` with `AccessRefused`
+    /// instead of a slow retry.
+    #[doc(hidden)]
+    pub fn stop_on_refused(&self) {
+        self.io().stop_on_refused = true;
+    }
+
     /// A token was given (or found in the environment).
     #[doc(hidden)]
     pub fn has_token(&self) -> bool {
@@ -740,6 +759,10 @@ impl<K: Kind> Live<K> {
     }
 
     /// Connect over the first way in that works; DNS is always last, and its error is returned.
+    /// An HTTP answer through an address of our own isn't taken for the server's: some Cloudflare
+    /// addresses answer every request for a host they don't serve with a refusal of their own
+    /// (403), so the next way is tried, and once one connects the addresses that refused are
+    /// dropped. When DNS refuses too, its answer is the server's and the addresses stay.
     async fn open(&self, resume: Option<u64>) -> Result<(Ws, Route), Refused> {
         let url = match resume {
             None => self.url.clone(),
@@ -751,27 +774,43 @@ impl<K: Kind> Live<K> {
             Some(key) => Some(self.ticket(key).await?),
             None => self.token.clone(),
         };
+        let mut refused_by: Vec<(Route, u16)> = Vec::new();
         for route in ways {
             let result = timeout(OPEN_TIMEOUT, self.connect(&url, &route, bearer.as_deref()))
                 .await
                 .unwrap_or_else(|_| Err(Refused::Failed("timed out".into())));
             match result {
-                Ok(ws) => return Ok((ws, route)),
-                // the server answered, so this way in works
+                Ok(ws) => {
+                    for (bad, status) in &refused_by {
+                        log::warn!(target: LOG, "{} answered HTTP {status} for {} without serving it: not used again", bad.ip, self.host);
+                        self.drop_route(bad);
+                    }
+                    return Ok((ws, route));
+                }
+                Err(Refused::Status(status, _)) if route.ip != DNS => {
+                    log::info!(target: LOG, "via {} the answer was HTTP {status}, trying the next way", route.ip);
+                    refused_by.push((route, status));
+                }
+                // the server's own answer
                 Err(
                     refused @ (Refused::Status(..) | Refused::Connect(..) | Refused::Stopped(_)),
                 ) => return Err(refused),
                 Err(refused) if route.ip == DNS => return Err(refused),
                 Err(Refused::Failed(e)) => {
                     log::warn!(target: LOG, "could not connect via {} ({e}), trying the next way", route.ip);
-                    self.io().routes.retain(|r| r != &route);
-                    if self.route_search {
-                        routes::forget(&self.host); // look again next time
-                    }
+                    self.drop_route(&route);
                 }
             }
         }
         Err(Refused::Failed("no way to connect".into()))
+    }
+
+    /// Stop using a way in that didn't work; a searched one is looked for again next time.
+    fn drop_route(&self, route: &Route) {
+        self.io().routes.retain(|r| r != route);
+        if self.route_search {
+            routes::forget(&self.host);
+        }
     }
 
     /// The blocks of `lanes` (this stream's first, then the one `Combined` adds), each lane's
@@ -830,6 +869,10 @@ impl<K: Kind> Live<K> {
                             log::error!(target: LOG, "the server refused the token (HTTP 401): check {TOKEN_ENV}");
                         } else {
                             log::error!(target: LOG, "this stream needs a token (HTTP 401): set the {TOKEN_ENV} environment variable");
+                        }
+                        if self.io().stop_on_refused {
+                            let message = token_refusal(self.token.is_some());
+                            Err(Error::Stopped(Stopped::AccessRefused { error: "unauthorized".into(), message }))?;
                         }
                     }
                     Err(Refused::Status(status, _)) => {
@@ -1258,6 +1301,10 @@ impl<K: Kind> Stream for Live<K> {
         now()
     }
 
+    fn steady(&self) -> f64 {
+        steady_now()
+    }
+
     fn connected_at(&self) -> f64 {
         self.io().connected_at
     }
@@ -1423,6 +1470,7 @@ pub(crate) mod tests {
             let value = case["value"].as_str().unwrap();
             let made = L2Stream::new(LiveOptions {
                 connect_ip: Some(value.into()),
+                token: Some(String::new()),
                 ..LiveOptions::default()
             });
             match (made, case["ip"].as_str()) {

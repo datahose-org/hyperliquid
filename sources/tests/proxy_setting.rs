@@ -22,6 +22,7 @@ async fn an_unusable_proxy_stops_the_stream() {
     // a stream made before the setting: each stream reads it for itself, none for the process
     let _before = L2Stream::new(LiveOptions {
         url: Some("wss://stream.example".into()),
+        token: Some(String::new()),
         ..LiveOptions::default()
     })
     .unwrap();

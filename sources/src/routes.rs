@@ -1,11 +1,12 @@
 //! Finding the fastest way into Cloudflare's network for the stream's host name.
 //!
-//! The stream runs on Cloudflare, which serves every host name on each of its addresses (the
-//! TLS server name and the Host header pick the site), and some networks route the addresses
-//! DNS gives to a far-away Cloudflare location. `discover` probes one or two addresses from
-//! every block of Cloudflare's published ranges, plus the DNS answer, and ranks them by
-//! round-trip time. Results are cached (`cached_routes`) in the same file the Python package
-//! uses; the DNS path always stays the last fallback.
+//! The stream runs on Cloudflare, which serves a host name on almost all of its addresses (the
+//! TLS server name and the Host header pick the site; the few that answer a host with a refusal
+//! of their own are left out, `served`), and some networks route the addresses DNS gives to a
+//! far-away Cloudflare location. `discover` probes one or two addresses from every block of
+//! Cloudflare's published ranges, plus the DNS answer, and ranks them by round-trip time.
+//! Results are cached (`cached_routes`) in the same file the Python package uses; the DNS path
+//! always stays the last fallback.
 
 use crate::{stream::now, tls};
 use ipnet::IpNet;
@@ -38,6 +39,8 @@ const RANGES_MAX_AGE_S: f64 = 30.0 * 86_400.0;
 const MAX_CANDIDATES: usize = 200;
 const PROBE_TIMEOUT: Duration = Duration::from_secs(3);
 pub(crate) const CACHE_TTL: Duration = Duration::from_secs(86_400);
+/// Addresses tried before DNS.
+const KEEP: usize = 3;
 /// DNS is kept unless another address is faster by this much (and by this share of DNS's time).
 const MIN_GAIN_MS: f64 = 5.0;
 const MIN_GAIN_SHARE: f64 = 0.2;
@@ -200,19 +203,22 @@ async fn current_ranges(http: &reqwest::Client) -> Vec<IpNet> {
     Vec::new()
 }
 
-/// The Cloudflare location that answers `https://host/cdn-cgi/trace` at `ip`; none if `ip`
-/// doesn't serve `host`.
-async fn colo_of(host: &str, ip: IpAddr) -> Option<String> {
+/// The start of the answer to `GET https://host<path>` at `ip` (none: the address DNS gives);
+/// none without one.
+async fn get(host: &str, ip: Option<IpAddr>, path: &str) -> Option<String> {
     let config = tls::client_config().ok()?;
     let name = rustls::pki_types::ServerName::try_from(host.to_owned()).ok()?;
     let body = timeout(PROBE_TIMEOUT, async {
-        let tcp = TcpStream::connect((ip, 443)).await.ok()?;
+        let tcp = match ip {
+            Some(ip) => TcpStream::connect((ip, 443)).await,
+            None => TcpStream::connect((host, 443)).await,
+        }
+        .ok()?;
         let mut tls = tokio_rustls::TlsConnector::from(config)
             .connect(name, tcp)
             .await
             .ok()?;
-        let request =
-            format!("GET /cdn-cgi/trace HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n");
+        let request = format!("GET {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n");
         tls.write_all(request.as_bytes()).await.ok()?;
         let mut body = Vec::new();
         let mut chunk = [0; 4096];
@@ -226,12 +232,70 @@ async fn colo_of(host: &str, ip: IpAddr) -> Option<String> {
     })
     .await
     .ok()??;
-    let body: String = body.iter().map(|&b| char::from(b)).collect();
+    Some(body.iter().map(|&b| char::from(b)).collect())
+}
+
+/// The Cloudflare location that answers `https://host/cdn-cgi/trace` at `ip`; none if `ip`
+/// doesn't answer it. Every Cloudflare address answers it, also for a host it doesn't serve
+/// (`served`).
+async fn colo_of(host: &str, ip: IpAddr) -> Option<String> {
+    let body = get(host, Some(ip), "/cdn-cgi/trace").await?;
     if !body.starts_with("HTTP/1.1 200") {
         return None;
     }
     body.lines()
         .find_map(|line| line.strip_prefix("colo=").map(str::to_owned))
+}
+
+/// The HTTP status `GET https://host/` gets at `ip` (none: the address DNS gives); none without
+/// an answer.
+async fn status_of(host: &str, ip: Option<IpAddr>) -> Option<u16> {
+    let head = get(host, ip, "/").await?;
+    let mut words = head.split_whitespace();
+    if !words.next()?.starts_with("HTTP/") {
+        return None;
+    }
+    let status = words.next()?;
+    status
+        .bytes()
+        .all(|b| b.is_ascii_digit())
+        .then(|| status.parse().ok())
+        .flatten()
+}
+
+/// `paths` (connect order, DNS last) without the addresses that don't serve `host`, at most
+/// `keep` of them: some Cloudflare addresses answer every request for a host they don't serve
+/// with a refusal of their own (403). An address is kept when `GET /` gets the status it gets at
+/// the address DNS gives; without that answer only DNS is left.
+async fn served(host: &str, paths: Vec<Route>, keep: usize) -> Vec<Route> {
+    let ips: Vec<&Route> = paths.iter().filter(|p| p.ip != DNS).collect();
+    if ips.is_empty() {
+        return paths;
+    }
+    let (want, got) = tokio::join!(
+        status_of(host, None),
+        futures::future::join_all(ips.iter().map(|p| async move {
+            match p.ip.parse() {
+                Ok(ip) => status_of(host, Some(ip)).await,
+                Err(_) => None,
+            }
+        }))
+    );
+    kept(&paths, want, &got, keep)
+}
+
+/// `served`'s choice: the addresses of `paths` whose status (`got`, in their order) is `want`,
+/// at most `keep`, then DNS.
+fn kept(paths: &[Route], want: Option<u16>, got: &[Option<u16>], keep: usize) -> Vec<Route> {
+    let ips = paths.iter().filter(|p| p.ip != DNS);
+    let mut out: Vec<Route> = ips
+        .zip(got)
+        .filter(|(_, status)| want.is_some() && **status == want)
+        .map(|(p, _)| p.clone())
+        .take(keep)
+        .collect();
+    out.extend(paths.iter().filter(|p| p.ip == DNS).cloned());
+    out
 }
 
 /// Fastest of `tries` TCP connects to `ip`:443 (one round trip each).
@@ -401,13 +465,13 @@ pub(crate) fn forget(host: &str) {
     write_cache(host, &[], 0.0);
 }
 
-/// `choose` over `discover`, cached for `CACHE_TTL` per host.
+/// `choose` over `discover`, the addresses checked by `served`, cached for `CACHE_TTL` per host.
 pub(crate) async fn cached_routes(host: &str, http: &reqwest::Client) -> Vec<Route> {
     let at = now();
     if let Some(paths) = read_cache(host, at).filter(|p| !p.is_empty()) {
         return paths;
     }
-    let paths = choose(&discover(host, http).await, 3);
+    let paths = served(host, choose(&discover(host, http).await, 2 * KEEP), KEEP).await;
     write_cache(host, &paths, at);
     paths
 }
@@ -488,5 +552,27 @@ mod tests {
             choose(&paths[..1], 3),
             [route("192.0.2.1", 5.0), Route::plain(DNS)]
         );
+    }
+
+    /// An address is kept when `GET /` gets DNS's status there: 198.51.100.2 plays a Cloudflare
+    /// address that answers the host with its own 403 (seen 2026-12-21).
+    #[test]
+    fn served_keeps_the_addresses_that_answer_like_dns() {
+        let mut paths: Vec<Route> = (1..=5)
+            .map(|i| Route {
+                ip: format!("198.51.100.{i}"),
+                colo: "NRT".into(),
+                rtt_ms: 0.4,
+            })
+            .collect();
+        paths.push(Route::plain(DNS));
+        let got = [Some(404), Some(403), None, Some(404), Some(404)];
+        let ips = |r: Vec<Route>| r.into_iter().map(|r| r.ip).collect::<Vec<_>>();
+        assert_eq!(
+            ips(kept(&paths, Some(404), &got, 2)),
+            ["198.51.100.1", "198.51.100.4", DNS]
+        );
+        // DNS's address didn't answer: nothing to compare with, DNS alone
+        assert_eq!(ips(kept(&paths, None, &got, 3)), [DNS]);
     }
 }

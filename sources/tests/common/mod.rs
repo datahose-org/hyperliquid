@@ -455,6 +455,43 @@ impl Server {
     }
 }
 
+/// An address that answers every request with Cloudflare's own 403 page, as a Cloudflare address
+/// does for a host it doesn't serve: listens at `ip`:`port` (none if it can't, e.g. no IPv6
+/// loopback), keeps each request's `Authorization` header.
+pub async fn cloudflare_refusal(ip: &str, port: u16) -> Option<Arc<Mutex<Vec<Option<String>>>>> {
+    let listener = TcpListener::bind((ip, port)).await.ok()?;
+    let seen: Arc<Mutex<Vec<Option<String>>>> = Arc::default();
+    let got = seen.clone();
+    tokio::spawn(async move {
+        while let Ok((mut socket, _)) = listener.accept().await {
+            let got = got.clone();
+            tokio::spawn(async move {
+                let mut request = [0; 4096];
+                let n = socket.read(&mut request).await.unwrap_or(0);
+                let head = String::from_utf8_lossy(&request[..n]).into_owned();
+                got.lock().unwrap().push(head.lines().find_map(|l| {
+                    let (k, v) = l.split_once(':')?;
+                    k.eq_ignore_ascii_case("authorization")
+                        .then(|| v.trim().to_owned())
+                }));
+                let body = "<html>403 Forbidden cloudflare</html>\n";
+                let answer = format!(
+                    "HTTP/1.1 403 Forbidden\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = socket.write_all(answer.as_bytes()).await;
+                let _ = socket.shutdown().await;
+            });
+        }
+    });
+    Some(seen)
+}
+
+/// The port of a local server's `ws://127.0.0.1:<port>` address.
+pub fn port_of(url: &str) -> u16 {
+    url.rsplit(':').next().unwrap().parse().unwrap()
+}
+
 pub async fn send_text(ws: &mut Ws, text: &str) {
     let _ = ws.send(Message::Text(text.into())).await;
 }

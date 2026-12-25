@@ -7,7 +7,7 @@ Both clients can read the same sources. The Python `open_source(name, ...)` and 
 | Source name | What it reads |
 |---|---|
 | `live` | Datahose, with an access token |
-| `cache` or `cache:HOST:PORT` | A Datahose cache, with no token |
+| `cache`, `cache:HOST` or `cache:HOST:PORT` | A Datahose cache, with no token |
 | `replay:FILE` | An archive file, comma-separated files, or a folder |
 | `sample` | A sample archive downloaded on first use, with no token |
 
@@ -35,7 +35,14 @@ other out.
 
 **Market limit.** Passing more than 1,000 distinct market names in `coins` to a live
 stream constructor raises `ValueError` in Python and returns `Error::ValueError`
-in Rust. Both checks run before connecting. Omit `coins` to subscribe to all markets.
+in Rust. Both checks run before connecting. Omit `coins` to subscribe to all markets; that
+needs a key for all markets.
+
+**Keys for a number of markets.** A key for 3 or 10 markets covers that many on each
+connection, and the program names them in `coins` (or `--coins`). Leaving `coins` out, or
+naming more, is refused with `too_many_coins`. Which markets is up to the program: to switch,
+stop the stream and start a new one with the new `coins`. An outcome market counts as one
+market, whether you name one of its sides (`#14920`) or both (`#14921` is its other side).
 
 To check the connection and read one market, use:
 

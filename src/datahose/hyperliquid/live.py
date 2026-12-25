@@ -463,7 +463,7 @@ SILENCE_S: Final[float] = 30.0  # no message for this long: the connection is de
 SUSPENDED_S: Final[float] = 0.5
 SILENCE_GRACE_S: Final[float] = 1.0
 CLOSE_TIMEOUT_S: Final[float] = 2.0  # leaving a connection: wait this long for the close handshake (websockets: 10 s)
-MAX_COINS: Final[int] = 1000  # markets per subscription; leave out coins for all of them
+MAX_COINS: Final[int] = 1000  # markets per subscription; leave out coins for all of them (on a key for all markets)
 # the longest subscription request target, path and query as sent (as Rust's): Cloudflare in front of the
 # server takes URLs up to 16 KB, the cache takes as much (cache/server.py)
 MAX_URL: Final[int] = 16_000
@@ -483,8 +483,7 @@ ACCESS_ADVICE: Final[dict[str, str]] = {
     "not_yet_valid": "the subscription behind this key hasn't started yet: try again once it has",
     "stream_not_entitled": "the key doesn't include this stream: ask only for the streams it covers"
     " (a key gives L2 with PositionMap, L4 with PositionMap, or PositionMap alone)",
-    "coin_not_entitled": "the key doesn't include all these markets: ask only for the ones it covers",
-    "too_many_coins": "the key allows fewer markets than asked for: ask for fewer",
+    "too_many_coins": "the key is for a number of markets: name at most that many in coins (--coins)",
     "wrong_endpoint": "the key belongs to another Datahose address: connect to the one named",
     "superseded": "another program connected with the same key (or the same slot name) and took this connection's place;"
     " to run more programs than the key allows connections, let them share one through a cache process (datahose cache)",
@@ -579,10 +578,10 @@ def check_ws_address(url: str) -> None:
 def subscribe_url(base: str, streams: Iterable[str], coins: Iterable[str] | None) -> str:
     """Subscriber URL of ``streams`` (one, or two on one connection); market names are
     percent-encoded (outcome markets start with '#'). More than :data:`MAX_COINS` markets raise
-    ValueError: subscribe to all of them instead."""
+    ValueError: subscribe to all of them instead (on a key for all markets)."""
     url = f"{base.rstrip('/')}/subscribe?streams=" + ",".join(quote(x, safe="") for x in streams)  # an address may end in /
     if coins and len(set(coins)) > MAX_COINS:
-        raise ValueError(f"at most {MAX_COINS} markets per subscription; leave out coins to get all markets")
+        raise ValueError(f"at most {MAX_COINS} markets per subscription; leave out coins to get all markets (on a key for all markets)")
     if coins:
         url += "&coins=" + ",".join(quote(c, safe="") for c in sorted(set(coins)))
     try:  # as sent: websockets percent-encodes what the base's path holds beyond ASCII
@@ -590,7 +589,10 @@ def subscribe_url(base: str, streams: Iterable[str], coins: Iterable[str] | None
     except websockets.InvalidURI:  # its message repeats the address
         raise ValueError(f"not a WebSocket address (ws:// or wss://): {_shown(base)}") from None
     if len(target + _RESUME_MAX) > MAX_URL:  # long market names: more than the server takes (as Rust), resuming too
-        raise ValueError(f"the market names make the subscription longer than {MAX_URL} characters; leave out coins to get all markets")
+        raise ValueError(
+            f"the market names make the subscription longer than {MAX_URL} characters;"
+            " leave out coins to get all markets (on a key for all markets)"
+        )
     return url
 
 
@@ -944,6 +946,9 @@ def _cancel(*tasks: asyncio.Task[Any] | None) -> None:
         t.cancel()
 
 
+_STEADY_BASE: Final[float] = time.time() - time.monotonic()  # Stream.steady(): the wall clock at the start
+
+
 class LiveStream(Stream[S, B]):
     """Reconnecting WebSocket client of one stream (exponential backoff with jitter). Its
     kind defines the rules and how snapshots load; :meth:`fetch` how they're fetched."""
@@ -1014,6 +1019,7 @@ class LiveStream(Stream[S, B]):
         self.slot = slot or f"py-{secrets.token_hex(8)}"
         self._streams = [self.STREAM]
         self.refused = False  # the last connection attempt got HTTP 401: token missing or invalid
+        self.stop_on_refused = False  # a 401 ends blocks() with AccessRefused (until_refused) instead of a slow retry
         self.route: routes.Route | None = None  # the way in of the current connection
         self._routes: list[routes.Route] = []
         self._routes_at = 0.0
@@ -1022,6 +1028,9 @@ class LiveStream(Stream[S, B]):
 
     def clock(self) -> float:
         return time.time()
+
+    def steady(self) -> float:
+        return _STEADY_BASE + time.monotonic()
 
     async def _route_list(self) -> list[routes.Route]:
         stale = time.monotonic() - self._routes_at > routes.CACHE_TTL_S
@@ -1056,7 +1065,11 @@ class LiveStream(Stream[S, B]):
         return min(synced) if synced else None
 
     async def _open(self, resume: int | None = None) -> ClientConnection:
-        """Connect over the first way in that works; DNS is always last, and its error is raised."""
+        """Connect over the first way in that works; DNS is always last, and its error is raised.
+        An HTTP answer through an address of our own isn't taken for the server's: some Cloudflare
+        addresses answer every request for a host they don't serve with a refusal of their own
+        (403), so the next way is tried, and once one connects the addresses that refused are
+        dropped. When DNS refuses too, its answer is the server's and the addresses stay."""
         url = self.url if resume is None else f"{self.url}&from={resume}"
         ways = list(await self._route_list())  # first: a route search must not use up the ticket's minute
         headers = self._headers
@@ -1066,6 +1079,7 @@ class LiveStream(Stream[S, B]):
                 2 * FETCH_TIMEOUT_S,  # its own timeout first: a refusal whose body stalls still counts as one
             )
             headers = {"Authorization": f"Bearer {got['ticket']}"}
+        refused: list[tuple[routes.Route, int]] = []
         for r in ways:
             extra: dict[str, Any] = {} if r.ip == routes.DNS else {"host": r.ip}  # same host name for TLS and the Host header
             try:
@@ -1083,19 +1097,30 @@ class LiveStream(Stream[S, B]):
                     user_agent_header=USER_AGENT,
                     **extra,
                 )
-            except websockets.InvalidStatus:
-                raise  # the server answered, so this way in works
+            except websockets.InvalidStatus as e:
+                if r.ip == routes.DNS:
+                    raise  # the server's own answer
+                log.info("via %s the answer was HTTP %d, trying the next way", r.ip, e.response.status_code)
+                refused.append((r, e.response.status_code))
+                continue
             except (TimeoutError, OSError, websockets.WebSocketException) as e:
                 if r.ip == routes.DNS:
                     raise
                 log.warning("could not connect via %s (%s), trying the next way", r.ip, e)
-                self._routes.remove(r)
-                if self.route_search:
-                    routes.forget(self.host)  # look again next time
+                self._drop_route(r)
                 continue
+            for bad, status in refused:
+                log.warning("%s answered HTTP %d for %s without serving it: not used again", bad.ip, status, self.host)
+                self._drop_route(bad)
             self.route = r
             return ws
         raise OSError("no way to connect")  # unreachable: DNS is always in the list
+
+    def _drop_route(self, r: routes.Route) -> None:
+        """Stop using a way in that didn't work; a searched one is looked for again next time."""
+        self._routes.remove(r)
+        if self.route_search:
+            routes.forget(self.host)
 
     def _refetch(self, fetch: asyncio.Task[Any] | None, ref: SnapshotRef | None) -> tuple[asyncio.Task[Any] | None, SnapshotRef | None]:
         """Download what the rules fetch now: cancel a download they dropped (a resync, or a gap
@@ -1127,6 +1152,7 @@ class LiveStream(Stream[S, B]):
                     # read the stream while a snapshot downloads: its messages are buffered meanwhile;
                     # a download per stream the connection carries
                     recv: asyncio.Task[str | bytes] | None = None
+                    acking: asyncio.Task[None] | None = None
                     fetch: list[asyncio.Task[Any] | None] = [None] * len(carried)
                     ref: list[SnapshotRef | None] = [None] * len(carried)
                     names = [lane.STREAM for lane in carried]
@@ -1178,14 +1204,20 @@ class LiveStream(Stream[S, B]):
                             last = max((lane.state.received for lane in carried if lane.state.received is not None), default=None)
                             if last is not None and time.monotonic() - acked_at >= ACK_EVERY_S:
                                 acked_at = time.monotonic()
-                                await ws.send(ack(last))
+                                # alongside the blocks: they are taken (B moved on, a resume starts after
+                                # them), so the program gets them even while the send waits for a closing
+                                # connection or fails; a close it ran into counts after them
+                                acking = asyncio.create_task(ws.send(ack(last)))
                             for g in got:
                                 if g is not None and not isinstance(g, (SnapshotRef, Notice)):
                                     backoff = 1.0
                                     yield g
                                     heard = time.monotonic()  # time the program spent with the block isn't silence
+                            if acking is not None:
+                                sending, acking = acking, None
+                                await sending
                     finally:
-                        _cancel(recv, *fetch)
+                        _cancel(recv, acking, *fetch)
             except _ConnectRefused as e:
                 if e.status == 400:
                     why = f"the server refused the request (/connect, HTTP 400): {e.message}"
@@ -1205,7 +1237,7 @@ class LiveStream(Stream[S, B]):
                     why = "the server refused the request (HTTP 400): " + printable((e.response.body or b"").decode("utf-8", "replace"))
                     log.error("%s", why)
                     raise RequestRefused(why) from e
-                if e.response.status_code == 401 and self._key:  # the ticket expired or was used: a new one, at the usual pace
+                if e.response.status_code == 401 and self._key:  # the ticket expired: a new one, at the usual pace
                     log.warning("the server refused the ticket (HTTP 401), getting a new one")
                 elif e.response.status_code != 401:
                     log.warning("disconnected: %s", e)
@@ -1216,6 +1248,8 @@ class LiveStream(Stream[S, B]):
                         log.error("the server refused the token (HTTP 401): check %s", TOKEN_ENV)
                     else:
                         log.error("this stream needs a token (HTTP 401): set the %s environment variable", TOKEN_ENV)
+                    if self.stop_on_refused:
+                        raise AccessRefused(token_refusal(self.has_token), "unauthorized") from e
             except websockets.ConnectionClosed as e:
                 if e.rcvd is not None and e.rcvd.code == CLOSE_TOO_OLD:  # reconnecting won't help
                     why = f"datahose-hyperliquid {__version__} can no longer read the stream; please update it"
@@ -1287,3 +1321,21 @@ class PMStream(PMKind, LiveStream[PMStreamState, PMBlock]):
         return await _fetching(
             "keyframe", ref.url, partial(fetch_pm_keyframe, plain=self.insecure_plain, raw=self.state._rust_backend), self.coins
         )
+
+
+def token_refusal(has_token: bool) -> str:
+    """Why a stream refused for its token (HTTP 401) can't be read: only a token set anew helps."""
+    if has_token:
+        return f"the server refused the token (HTTP 401): check {TOKEN_ENV}"
+    return f"this stream needs a token (HTTP 401): set {TOKEN_ENV}"
+
+
+def until_refused(source: Stream[Any, Any] | Combined) -> AsyncGenerator[Any]:
+    """``source.blocks()``, ending with :class:`AccessRefused` when a live source is refused for
+    its token (HTTP 401). The stream itself keeps trying, slowly, as a program may wait for a
+    token set anew on the server's side; the commands and the proxy stop instead, as waiting
+    can't help them. It stays so for the source's later reads."""
+    carrier = source.main if isinstance(source, Combined) else source
+    if isinstance(carrier, LiveStream):
+        carrier.stop_on_refused = True
+    return source.blocks()

@@ -221,6 +221,7 @@ async fn silence_counts_as_dead() {
 async fn plain_off_this_machine_and_too_many_markets_refused() {
     let refused = L2Stream::new(LiveOptions {
         url: Some("ws://192.0.2.7:8766".into()),
+        token: Some(String::new()),
         ..LiveOptions::default()
     });
     assert!(matches!(refused, Err(Error::ValueError(why)) if why.contains("insecure_plain")));
@@ -228,6 +229,7 @@ async fn plain_off_this_machine_and_too_many_markets_refused() {
     assert!(matches!(
         L2Stream::new(LiveOptions {
             coins: Some(many),
+            token: Some(String::new()),
             ..LiveOptions::default()
         }),
         Err(Error::ValueError(_))
@@ -393,6 +395,7 @@ async fn open_source_by_name() {
             coins: Some(vec!["BTC".into()]),
             url: Some("wss://example.test".into()),
             route_search: false,
+            token: Some(String::new()),
             ..SourceOptions::default()
         },
     )
@@ -403,6 +406,7 @@ async fn open_source_by_name() {
         "live",
         SourceOptions {
             streams: Some("l2,l4".into()),
+            token: Some(String::new()),
             ..SourceOptions::default()
         },
     )
@@ -507,6 +511,80 @@ async fn statuses_alone_are_not_silence() {
     drop(blocks);
     assert_eq!(stream.reconnects(), 0);
     assert_eq!(stream.status().map(|s| s.state), Some(StatusState::Delayed));
+}
+
+/// ::1 plays a Cloudflare address that answers the host with its own 403 (seen 2026-12-21): the
+/// client goes on to DNS with the same ticket, and after connecting there drops the address for
+/// the reconnects, which get a ticket each.
+#[tokio::test]
+async fn a_way_in_that_refuses_is_passed_over() {
+    let docs = Documents::start().await;
+    let url = docs.add("/l2/10", snapshot(10));
+    let server = Server::with_connect(None, vec![ticket(1), ticket(2)], move |n, mut ws| {
+        let url = url.clone();
+        async move {
+            if n == 0 {
+                send_binary(&mut ws, &l2(11, json!({}))).await;
+                send_text(&mut ws, &reference("l2", 10, &url)).await;
+                pause(300).await;
+                let _ = ws.close(None).await;
+            } else {
+                send_binary(&mut ws, &l2(12, json!({}))).await;
+                pause(5000).await;
+            }
+        }
+    })
+    .await;
+    let Some(refused) = cloudflare_refusal("::1", port_of(&server.url)).await else {
+        eprintln!("skipped: no IPv6 loopback (::1) on this machine");
+        return;
+    };
+    let stream = L2Stream::new(LiveOptions {
+        connect_ip: Some("::1".into()),
+        ..keyed(&server.url)
+    })
+    .unwrap();
+    let blocks = first(&stream, 3).await.unwrap();
+    assert_eq!(
+        blocks.iter().map(|b| b.block).collect::<Vec<_>>(),
+        [10, 11, 12]
+    );
+    assert_eq!(server.connects.lock().unwrap().len(), 2);
+    assert_eq!(
+        *refused.lock().unwrap(),
+        [Some("Bearer dht1.t1".to_owned())]
+    );
+    let served: Vec<Option<String>> = server
+        .handshakes()
+        .into_iter()
+        .map(|h| h.authorization)
+        .collect();
+    assert_eq!(
+        served,
+        [Some("Bearer dht1.t1".into()), Some("Bearer dht1.t2".into())]
+    );
+    assert_eq!(stream.way_in().map(|w| w.0), Some(None), "via DNS");
+}
+
+#[tokio::test]
+async fn when_every_way_refuses_dnss_answer_counts() {
+    let server = Server::start(Some((400, "unknown streams")), |_, _| async {}).await;
+    let Some(refused) = cloudflare_refusal("::1", port_of(&server.url)).await else {
+        eprintln!("skipped: no IPv6 loopback (::1) on this machine");
+        return;
+    };
+    let stream = L2Stream::new(LiveOptions {
+        connect_ip: Some("::1".into()),
+        ..options(&server.url)
+    })
+    .unwrap();
+    match first(&stream, 1).await {
+        Err(Error::Stopped(Stopped::RequestRefused(why))) => {
+            assert!(why.contains("unknown streams"), "{why}")
+        }
+        other => panic!("{:?}", other.map(|b| b.len())),
+    }
+    assert_eq!(refused.lock().unwrap().len(), 1);
 }
 
 #[tokio::test]
@@ -674,6 +752,34 @@ async fn an_api_key_refused_at_connect() {
     }
     assert_eq!(stream.reconnects(), 1);
     assert!(server.handshakes().is_empty(), "no ticket, no connection");
+}
+
+#[tokio::test]
+async fn a_key_for_some_markets_must_name_them() {
+    let server = Server::with_connect(
+        None,
+        vec![(403, json!({"error": "too_many_coins", "message": "this key is for 3 markets: name at most 3 in coins"}))],
+        |_, _| async {},
+    )
+    .await;
+    let stream = L2Stream::new(keyed(&server.url)).unwrap();
+    match first(&stream, 1).await {
+        Err(Error::Stopped(Stopped::AccessRefused { error, message })) => {
+            assert_eq!(error, "too_many_coins");
+            assert!(
+                message.ends_with(
+                    "name at most 3 in coins. What to do: the key is for a number of markets: name at most that many in coins (--coins)"
+                ),
+                "{message}"
+            );
+        }
+        other => panic!("{:?}", other.map(|b| b.len())),
+    }
+    assert_eq!(stream.reconnects(), 0);
+    assert!(
+        server.connects.lock().unwrap()[0].1.get("coins").is_none(),
+        "none named: every market"
+    );
 }
 
 #[tokio::test]

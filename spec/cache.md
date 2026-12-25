@@ -106,6 +106,11 @@ Otherwise (the window starts after `B` + 1, or is empty) the program joins as ab
 receives messages starting after a gap, which is how it learns to resync (l2.md section 5,
 rule 6), and the reference that follows brings it back.
 
+`from` belongs to the same markets (l2.md section 5, rule 10). A cache process can't tell
+when the markets a program gets from it changed under the program's `B`: a restart with other
+markets, or a program that moved to another cache process serving others. The program, or its
+operator, restarts it then, with fresh books and without `from`.
+
 **After a gap upstream** every program connected sees the gap too: the cache process passes on
 the message after it as it came. The window starts again there, and each document fetched
 after that, as soon as it is usable, is announced to every connected program with a reference

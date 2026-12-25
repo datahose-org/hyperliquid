@@ -7,7 +7,7 @@
 pub mod relay;
 pub mod server;
 
-use datahose_hyperliquid::{Source, StreamName, Tap};
+use datahose_hyperliquid::{token_refusal, Source, StreamName, Tap};
 use datahose_hyperliquid_core::{Envelope, SnapshotRef};
 use futures::StreamExt;
 use relay::Relay;
@@ -72,11 +72,7 @@ impl Cache {
                 },
                 _ = check.tick() => {
                     if let Some(had_token) = self.source.refused() {
-                        return self.stop(if had_token {
-                            "the server refused the token (HTTP 401): check DATAHOSE_TOKEN"
-                        } else {
-                            "this stream needs a token (HTTP 401): set DATAHOSE_TOKEN"
-                        });
+                        return self.stop(&token_refusal(had_token));
                     }
                 }
             }

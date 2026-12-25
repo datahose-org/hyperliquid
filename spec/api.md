@@ -213,7 +213,7 @@ before every connection (l2.md section 1); `slot` names the connection among the
 raises `ValueError`). `blocks()` raises
 `ClientTooOld` (the server no longer serves this version), `RequestRefused` (the server
 refused the request for good), `AccessRefused` (the API key doesn't give the stream: its
-`error` is the server's code, e.g. `revoked`, `subscription_expired`, `coin_not_entitled`,
+`error` is the server's code, e.g. `revoked`, `subscription_expired`, `too_many_coins`,
 or `superseded` when another connection of a one-connection key took over) or
 `UnknownVersion` (a format version this client doesn't read): reconnecting won't help, the
 program must stop. All four are `Stopped`, as is a plain `Stopped` for a proxy set in the
@@ -265,16 +265,25 @@ files in the folder `out` (archive.md section 3); used as a context manager, or 
 blocks. The files hold the messages as they arrived; the source's markets go into each
 header.
 
-**`Proxy(stream, loop=False)`** serves an L2 or L4 stream, live or replayed, to local programs
-in Hyperliquid's WebSocket protocol, and answers HTTP `POST /info` for its order books
-(proxy.md sections 4 and 5); any other source (PositionMap, a `Combined`), and an L4
-stream opened with `events=False` (its L2 books follow the book diffs), raises `ProxyError`. `await start()` waits for the books, `async with serve(host, port, ...)`
+**`Proxy(stream, loop=False, *, http_levels=None, repeat_s=None, trade_history=10000, outcome_markets=None)`** serves an
+L2 or L4 stream, live or replayed, to local programs in Hyperliquid's WebSocket protocol, and
+answers HTTP `POST /info` for its order books and recent trades (proxy.md sections 4 and 5);
+`http_levels`: levels per side of an HTTP `l2Book` answer without `nLevels` (None: 20),
+`repeat_s`: repeats of an unchanged `l2Book` or `bbo` (proxy.md section 3; None: off),
+`trade_history`: trades kept per market for HTTP `recentTrades` (0: none; otherwise at least 10,
+else `ProxyError`), `outcome_markets`: whether it serves outcome markets (None: from Datahose's
+live stream only, proxy.md section 1; True only for a source that holds both sides of every
+outcome market it has); any other source (PositionMap, a `Combined`), and an L4
+stream opened with `events=False` (its L2 books follow the book diffs), raises `ProxyError`, as
+does a stream whose `coins` (live, or a replay's filter) name one side of an outcome market but
+not the other (its `l2Book` shows both, proxy.md section 3), or name one it doesn't serve. `await start()` waits for the books, `async with serve(host, port, ...)`
 accepts programs (giving the port), `await run()` passes every block on until the source ends.
 Raises `ProxyError` with a message for the user.
 
 **`Cache(streams)`** serves live streams (at most one of each stream) again to any number of
 programs (cache.md): `async with serve(host, port, ...)` and `await run()`. A `Combined` in
-`streams` is its two streams on one upstream connection.
+`streams` is its two streams on one upstream connection. It serves the markets its streams
+carry. A proxy reading it serves no outcome markets (proxy.md section 1).
 
 ## 9. The Rust backend
 

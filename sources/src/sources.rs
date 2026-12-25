@@ -157,6 +157,23 @@ impl Source {
         }
     }
 
+    /// [`Source::blocks`], ending with `AccessRefused` when a live source is refused for its
+    /// token (HTTP 401). The stream itself keeps trying, slowly, as a program may wait for a
+    /// token set anew on the server's side; the commands and the proxy stop instead, as waiting
+    /// can't help them. It stays so for the source's later reads.
+    #[doc(hidden)]
+    pub fn blocks_until_refused(&self) -> BoxStream<'_, Result<AnyBlock, Error>> {
+        match self {
+            Self::L2Stream(s) => s.stop_on_refused(),
+            Self::L4Stream(s) => s.stop_on_refused(),
+            Self::PMStream(s) => s.stop_on_refused(),
+            Self::L2Combined(c) => c.main().stop_on_refused(),
+            Self::L4Combined(c) => c.main().stop_on_refused(),
+            _ => {}
+        }
+        self.blocks()
+    }
+
     /// The stream, or both as `streams` names them (`l2,posmap`).
     pub fn stream(&self) -> &'static str {
         fn of<S: Stream>(_: &S) -> &'static str {
@@ -203,6 +220,20 @@ impl Source {
     #[doc(hidden)]
     pub fn coins(&self) -> Option<Vec<String>> {
         each!(self, s => s.coins(), c => c.main().coins())
+    }
+
+    /// Whether the program named the markets the source keeps: a live source's, or a replay's
+    /// filter (a replay without one follows each file's header).
+    #[doc(hidden)]
+    pub fn coins_named(&self) -> bool {
+        match self {
+            Self::L2Replay(s) => s.coins_named(),
+            Self::L4Replay(s) => s.coins_named(),
+            Self::PMReplay(s) => s.coins_named(),
+            Self::L2CombinedReplay(c) => c.main().coins_named(),
+            Self::L4CombinedReplay(c) => c.main().coins_named(),
+            _ => true,
+        }
     }
 
     /// A live source's address, without its query; none for a replay.
@@ -321,6 +352,11 @@ impl Source {
     /// Now, in seconds since 1970-01-01 UTC as `received` counts it.
     pub fn clock(&self) -> f64 {
         each!(self, s => s.clock(), c => c.main().clock())
+    }
+
+    /// Now, on a clock that setting the machine's clock doesn't move ([`Stream::steady`]).
+    pub fn steady(&self) -> f64 {
+        each!(self, s => s.steady(), c => c.main().steady())
     }
 
     /// When the current connection started (a replay: its playback).

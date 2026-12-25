@@ -101,6 +101,7 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
         (["check", "--seconds", "0"], "'0' is not a number of seconds above 0"),
         (["check", "-v", "-q"], "not allowed with argument"),
         (["record", "--slot", ""], "'' is not a connection name: 1 to 64 characters"),
+        (["proxy", "--trade-history", "5"], "'5' is not 0 or a number of trades of at least 10"),
     ],
 )
 def test_usage_errors(capsys: pytest.CaptureFixture[str], argv: list[str], error: str) -> None:
@@ -361,18 +362,23 @@ def test_check_cannot_connect(capsys: pytest.CaptureFixture[str]) -> None:
     assert "connected  no" in out and "could not connect to the stream within 0.3 s" in out and err == ""
 
 
-async def test_check_token_refused(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize("command", [["check"], ["record", "--minutes", "1"], ["proxy", "--port", "0"]])
+async def test_token_refused(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str], command: list[str]
+) -> None:
+    """A stream refused for its token (HTTP 401) stops the command at once, exit 1: waiting can't help."""
     monkeypatch.delenv("DATAHOSE_TOKEN", raising=False)
 
     async def handler(ws: ServerConnection) -> None:
         raise AssertionError("not reached")
 
     async with serve(handler, "localhost", 0, process_request=lambda ws, _: ws.respond(401, "token missing or invalid\n")) as server:
-        port = server.sockets[0].getsockname()[1]
-        code = await asyncio.to_thread(run, ["check", "--url", f"ws://localhost:{port}", "--wait", "0.5", "-q"])
+        argv = [*command, "--url", f"ws://localhost:{server.sockets[0].getsockname()[1]}", "-q"]
+        code = await asyncio.wait_for(asyncio.to_thread(run, argv + (["--out", str(tmp_path)] if command[0] == "record" else [])), 20)
     out, err = capsys.readouterr()
     assert code == 1
-    assert "token missing or invalid (environment variable DATAHOSE_TOKEN)" in out and "needs a token" in err
+    assert "this stream needs a token (HTTP 401): set DATAHOSE_TOKEN" in out + err
+    assert not list(tmp_path.iterdir())  # record: no file
 
 
 @pytest.mark.parametrize("command", [["check"], ["record", "--minutes", "1"], ["proxy", "--port", "0"]])
@@ -393,6 +399,32 @@ async def test_api_key_refused(
     out, err = capsys.readouterr()
     assert code == 1 and asked == ["desk"]
     assert "the server refused the API key (revoked): API key revoked. What to do: this key no longer works" in out + err
+
+
+@pytest.mark.parametrize(
+    ("command", "coins"),
+    [
+        (["proxy", "--port", "0", "--url", "wss://l2.datahose.org"], ["BTC", "#14921", "#14920", "#7", "#6"]),
+        (["cache", "--port", "0", "--url", "ws://localhost:1"], ["BTC", "#14921", "#14920", "#7"]),
+    ],
+)
+async def test_both_sides_of_an_outcome_market_asked_for(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], command: list[str], coins: list[str]
+) -> None:
+    """The proxy on Datahose's live stream asks for an outcome market's other side too (one market
+    on a key); the cache asks for what it was told (an L4 reader names the cache's markets exactly)."""
+    asked: list[Any] = []
+
+    def connect_ticket(base: str, key: str, streams: list[str], coins: Any, slot: str, plain: bool) -> Any:
+        asked.append(coins)
+        raise live._ConnectRefused(401, "revoked", "API key revoked")
+
+    monkeypatch.setenv("DATAHOSE_TOKEN", "dh_k")
+    monkeypatch.setattr(live, "connect_ticket", connect_ticket)
+    argv = [*command, "--no-route-search", "-q", "--coins", "BTC,#14921,#14920,#7"]
+    code = await asyncio.to_thread(run, argv)
+    capsys.readouterr()
+    assert code == 1 and asked and list(asked[0]) == coins
 
 
 async def test_check_too_old_and_notice(capsys: pytest.CaptureFixture[str]) -> None:

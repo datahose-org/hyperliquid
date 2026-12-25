@@ -1,0 +1,373 @@
+{
+ "description": "spec/proxy.md sections 2 to 5: what the proxy does with a subscription (l4: whether it reads the L4 stream) or an HTTP POST /info request (info: l2Book or recentTrades), for a market it serves: served (answered by the proxy), passed on (to Hyperliquid, which answers it) or error (an error message to the program). It serves only what it recognises exactly.",
+ "cases": [
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": null,
+    "mantissa": null,
+    "nLevels": 100
+   },
+   "l4": false,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 5,
+    "mantissa": 2
+   },
+   "l4": false,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "bbo",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "trades",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nlevels": 50
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "aggregation": 1
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 7
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 5.0
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 4,
+    "mantissa": 2
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 0
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 1.5
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": true
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book"
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": ""
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l2Book",
+    "coin": 7
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "bbo",
+    "coin": "BTC",
+    "nLevels": 5
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "trades",
+    "coin": "BTC",
+    "user": "0x1111111111111111111111111111111111111111"
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "allMids"
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "candle",
+    "coin": "BTC",
+    "interval": "1m"
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "l4Book",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "error"
+  },
+  {
+   "subscription": {
+    "type": "untriggeredOrders",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "error"
+  },
+  {
+   "subscription": {
+    "type": "l4Book",
+    "coin": "BTC"
+   },
+   "l4": true,
+   "result": "served"
+  },
+  {
+   "subscription": {
+    "type": "l4Book"
+   },
+   "l4": true,
+   "result": "error"
+  },
+  {
+   "subscription": "l2Book",
+   "l4": false,
+   "result": "error"
+  },
+  {
+   "subscription": {
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "error"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC"
+   },
+   "result": "served"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 5
+   },
+   "result": "served"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": null,
+    "mantissa": null
+   },
+   "result": "served"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nlevels": 5
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "user": "0x1111111111111111111111111111111111111111"
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nSigFigs": 7
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "l2Book",
+    "coin": "BTC",
+    "nLevels": 0
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "l2Book"
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "recentTrades",
+    "coin": "BTC"
+   },
+   "result": "served"
+  },
+  {
+   "info": {
+    "coin": "BTC",
+    "type": "recentTrades"
+   },
+   "result": "served"
+  },
+  {
+   "info": {
+    "type": "recentTrades",
+    "coin": "BTC",
+    "limit": 100
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "recentTrades",
+    "coin": "BTC",
+    "startTime": 1794592807000
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "recentTrades"
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "recentTrades",
+    "coin": ""
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "recentTrades",
+    "coin": 1
+   },
+   "result": "passed on"
+  },
+  {
+   "subscription": {
+    "type": "recentTrades",
+    "coin": "BTC"
+   },
+   "l4": false,
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": "meta"
+   },
+   "result": "passed on"
+  },
+  {
+   "info": [
+    "l2Book"
+   ],
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": [
+     "recentTrades"
+    ],
+    "coin": "BTC"
+   },
+   "result": "passed on"
+  },
+  {
+   "info": {
+    "type": {
+     "l2Book": 1
+    },
+    "coin": "BTC"
+   },
+   "result": "passed on"
+  }
+ ]
+}

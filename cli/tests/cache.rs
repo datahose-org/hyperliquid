@@ -50,6 +50,7 @@ fn relay() -> Arc<Relay> {
     let upstream = L2Stream::new(LiveOptions {
         url: Some("ws://127.0.0.1:1".into()),
         route_search: false,
+        token: Some(String::new()),
         ..LiveOptions::default()
     })
     .unwrap();
@@ -182,6 +183,7 @@ async fn a_program_follows_the_stream_through_the_cache() {
         SourceOptions {
             url: Some(upstream.url.clone()),
             route_search: false,
+            token: Some(String::new()),
             ..SourceOptions::default()
         },
     )
@@ -264,6 +266,17 @@ async fn cache_of(
     coins: Option<&[&str]>,
     limits: Option<Limits>,
 ) -> (u16, Arc<Cache>) {
+    cache_with_token(upstream, streams, coins, limits, "").await
+}
+
+/// A cache process with this token ("": none).
+async fn cache_with_token(
+    upstream: &str,
+    streams: &str,
+    coins: Option<&[&str]>,
+    limits: Option<Limits>,
+    token: &str,
+) -> (u16, Arc<Cache>) {
     let coins: Option<Vec<String>> = coins.map(|c| c.iter().map(|c| (*c).to_owned()).collect());
     let source = open_source(
         "live",
@@ -272,6 +285,7 @@ async fn cache_of(
             coins: coins.clone(),
             url: Some(upstream.into()),
             route_search: false,
+            token: Some(token.into()), // never DATAHOSE_TOKEN: a key's ticket exchange gets no answer from the test servers
             ..SourceOptions::default()
         },
     )
@@ -369,9 +383,12 @@ async fn a_cache_of_some_markets_serves_only_those() {
 async fn resume_with_from_continues_after_that_block() {
     let upstream = markets_upstream().await;
     let (port, cache) = cache_of(&upstream.url, "l2", None, None).await;
-    while cache.relay("l2").unwrap().newest().is_none_or(|b| b < 5) {
-        pause(20).await;
-    }
+    let filled = async {
+        while cache.relay("l2").unwrap().newest().is_none_or(|b| b < 5) {
+            pause(20).await;
+        }
+    };
+    timeout(Duration::from_secs(5), filled).await.unwrap();
     let mut program = connect(port, "streams=l2&from=2").await;
     assert_eq!(next_block(&mut program).await.0, 3);
     assert_eq!(next_block(&mut program).await.0, 4);
@@ -407,18 +424,23 @@ async fn a_program_that_never_acks_or_falls_behind_is_closed() {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn upstream_refusing_the_token_stops_the_stream() {
-    let upstream = Server::start(Some((401, "no")), |_, _| async {}).await;
-    let (port, cache) = cache_of(&upstream.url, "l2", None, None).await;
-    for _ in 0..100 {
-        if cache.relay("l2").unwrap().stopped().is_some() {
-            break;
+    for (token, says) in [("", "needs a token"), ("secret", "refused the token")] {
+        let upstream = Server::start(Some((401, "no")), |_, _| async {}).await;
+        let (port, cache) = cache_with_token(&upstream.url, "l2", None, None, token).await;
+        for _ in 0..100 {
+            if cache.relay("l2").unwrap().stopped().is_some() {
+                break;
+            }
+            pause(50).await;
         }
-        pause(50).await;
+        let why = cache.relay("l2").unwrap().stopped().unwrap();
+        assert!(
+            why.contains("HTTP 401") && why.contains(says),
+            "{token}: {why}"
+        );
+        let mut program = connect(port, "streams=l2").await;
+        assert_eq!(closed_with(&mut program).await, Some(1013));
     }
-    let why = cache.relay("l2").unwrap().stopped().unwrap();
-    assert!(why.contains("HTTP 401"), "{why}");
-    let mut program = connect(port, "streams=l2").await;
-    assert_eq!(closed_with(&mut program).await, Some(1013));
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -484,6 +506,7 @@ fn a_relay_of_no_blocks_is_refused() {
     let upstream = L2Stream::new(LiveOptions {
         url: Some("ws://127.0.0.1:1".into()),
         route_search: false,
+        token: Some(String::new()),
         ..LiveOptions::default()
     })
     .unwrap();
@@ -564,6 +587,7 @@ async fn a_cache_of_no_blocks_is_refused() {
         SourceOptions {
             url: Some("ws://127.0.0.1:1".into()),
             route_search: false,
+            token: Some(String::new()),
             ..SourceOptions::default()
         },
     )
