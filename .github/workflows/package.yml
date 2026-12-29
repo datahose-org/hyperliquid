@@ -156,7 +156,7 @@ jobs:
           for dir in programs/program-*; do
             name="datahose-hyperliquid-${GITHUB_REF_NAME//[^A-Za-z0-9._-]/-}-${dir#programs/program-}"
             mkdir "$name"
-            cp "$dir"/* LICENSE-MIT LICENSE-APACHE "$name/"
+            cp "$dir"/* LICENSE-MIT LICENSE-APACHE fast/LICENSE-THIRD-PARTY.txt "$name/"
             if [[ -e "$name/datahose.exe" ]]; then
               zip -qr "downloads/$name.zip" "$name"
             else
@@ -231,6 +231,7 @@ jobs:
             uv pip install --python "$python" --find-links dist-fast "${wheels[0]}[fast]"
             "$python" -I -c "from datahose.hyperliquid import backend; assert backend == 'rust'"
             "$python" -I tools/wheel_smoke.py spec
+            "$python" -I -c "from importlib.metadata import files; assert any(f.name == 'LICENSE-THIRD-PARTY.txt' for f in files('datahose-hyperliquid-fast'))"
             # the datahose command hands over to the Rust program, unless told to stay Python
             command="$(dirname "$python")/datahose"
             "$command" --version | grep -q "(Rust)"

@@ -35,6 +35,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: cargo fmt --all --check
+      - name: The third-party licenses are those of Cargo.lock
+        run: python3 tools/third_party_licenses.py --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked -p datahose-hyperliquid-core -p datahose-hyperliquid -p datahose-hyperliquid-cli
       - name: The oldest Rust the crates declare (rust-version) builds them

@@ -9,7 +9,7 @@ description = "Optional Rust backend for the Datahose Hyperliquid Python client"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-THIRD-PARTY.txt"]
 
 [project.urls]
 Homepage = "https://datahose.org"

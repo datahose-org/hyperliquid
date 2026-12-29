@@ -19,7 +19,12 @@ uv run --locked --extra dev mypy
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked -p datahose-hyperliquid-core -p datahose-hyperliquid -p datahose-hyperliquid-cli
+python3 tools/third_party_licenses.py --check
 ```
+
+The wheels and program downloads carry the licenses of the third-party code compiled into
+them, in `fast/LICENSE-THIRD-PARTY.txt`. After a change of `Cargo.lock`, write it again with
+`python3 tools/third_party_licenses.py`.
 
 From a checkout, `uv sync --extra fast` builds and installs the Rust backend. Keep
 `--extra fast` on subsequent `uv run` commands that use it.
