@@ -231,7 +231,7 @@ jobs:
             uv pip install --python "$python" --find-links dist-fast "${wheels[0]}[fast]"
             "$python" -I -c "from datahose.hyperliquid import backend; assert backend == 'rust'"
             "$python" -I tools/wheel_smoke.py spec
-            "$python" -I -c "from importlib.metadata import files; assert any(f.name == 'LICENSE-THIRD-PARTY.txt' for f in files('datahose-hyperliquid-fast'))"
+            "$python" -I -c "from importlib.metadata import distribution; assert distribution('datahose-hyperliquid-fast').read_text('licenses/LICENSE-THIRD-PARTY.txt')"
             # the datahose command hands over to the Rust program, unless told to stay Python
             command="$(dirname "$python")/datahose"
             "$command" --version | grep -q "(Rust)"
